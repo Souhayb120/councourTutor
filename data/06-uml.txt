@@ -1,0 +1,355 @@
+@id uml
+@name UML
+@icon 📐
+@desc Diagrammes UML, cas d'utilisation, classes, séquence, activité, relations
+
+Q: UML est :
+D: 1
+- La partie « données » de la méthode MERISE
+- Un standard de communication
+- Un type de port
++ Un langage de modélisation
+E: UML (Unified Modeling Language) is a graphical modelling LANGUAGE, not a method. It is standardised by the OMG.
+S: QCM général / Santé 2021
+
+Q: UML est :
+D: 2
+- Un langage objet
+- Un langage orienté objet
++ Un langage de modélisation orientée objet
+- Une méthode pour la programmation orientée objet
+E: UML is a modelling notation for object-oriented systems. It is not a programming language and not a method (methods like RUP or 2TUP use UML).
+S: Équipement 2016
+
+Q: En UML, une interface est :
+D: 2
+- Une classe abstraite
++ Un stéréotype de classe
+- Un composant graphique
+- Une agrégation composite
+E: In UML an interface is shown as a class with the stereotype «interface». It only declares operations, unlike an abstract class which can contain implementation and attributes.
+S: Santé 2021 / QCM dev
+
+Q: Quel énoncé est vrai à propos des diagrammes UML ?
+D: 3
+- Le diagramme de séquence rassemble les cas d'utilisation
++ La composition est un cas particulier de l'association
+- Un diagramme de cas d'utilisation est un scénario de tests
+- Dans l'agrégation, quand on détruit un composé A, tous les composants B sont détruits
+E: Composition (black diamond) is a strong form of aggregation, which is itself a special association. The destruction of parts with the whole is a property of COMPOSITION, not aggregation (empty diamond).
+S: Santé 2021 / QCM dev
+
+Q: Pourquoi utilise-t-on des interfaces UML ?
+D: 2
+- Pour attribuer le stéréotype <<interface>> aux classes concrètes
+- Pour programmer en Java et en C++ mais pas en C#
++ Pour spécifier des services dont ont besoin certains types d'objets
+- Les trois propositions sont fausses
+E: An interface specifies a contract: a set of operations (services) that implementing classes must provide.
+S: Santé 2021
+
+Q: Dans un diagramme d'activité : a11 → fork → {a22, a33, a44} ; a33 et a44 → join → décision [x>5] → fork {a55, a66} / [x<=5] → a77 ; a22 va directement à la jointure finale. Lesquelles de ces activités peuvent avoir lieu simultanément ?
+D: 3
+- a44 et a66
++ a44, a33 et a22
++ a22 et a77
+- a77 et a66
+E: After the first fork a22, a33, a44 run in parallel. a22 keeps running until the final join, so it can overlap a77 (or a55/a66). a44 must finish before a66 can start (join), and a77 vs a66 are on mutually exclusive branches of the decision.
+S: Santé 2021
+
+Q: En UML, quelle cardinalité (multiplicité) n'existe pas ?
+D: 2
+- 0..1
+- 1
++ N..1
+- M..N
+E: Valid multiplicities: 1, 0..1, *, 0..*, 1..*, m..n (with m ≤ n). "N..1" has a lower bound greater than the upper bound, so it is invalid.
+S: Équipement 2016
+
+Q: Une relation « extends » pour les « use case » signifie :
+D: 2
++ Peut être complété par
+- Doit être complété par
+- N'est pas complété par
+- Est complété par
+E: «extend» = optional behaviour: the base use case MAY be extended under a condition. «include» = mandatory: the base use case ALWAYS includes the other.
+S: Équipement 2016
+
+Q: Une relation « include » entre deux cas d'utilisation signifie :
+D: 2
++ Le cas de base inclut obligatoirement le cas inclus
+- Le cas inclus est optionnel
+- Les deux cas sont identiques
+- Il s'agit d'un héritage
+E: «include» is mandatory and systematic (e.g. "Retirer argent" includes "S'authentifier"). The arrow goes from the base case to the included case.
+S: Classique concours
+
+Q: Quel diagramme n'est ni structurel ni comportemental ?
+D: 3
+- Diagramme de timing
+- Diagramme de paquetage
++ Diagramme de profil
+- Diagramme de structure composite
+E: In UML 2.x, the profile diagram is a special extension mechanism diagram. Timing is behavioural (interaction); package and composite structure are structural.
+S: QCM dev
+
+Q: Combien de diagrammes compte UML 2.x ?
+D: 2
+- 9
+- 10
++ 14
+- 20
+E: UML 2.5 has 14 diagrams: 7 structural (class, object, component, deployment, package, composite structure, profile) and 7 behavioural (use case, activity, state machine, sequence, communication, timing, interaction overview). UML 1.x had 9.
+S: Classique concours
+
+Q: Quel diagramme montre les interactions entre objets ordonnées dans le temps ?
+D: 1
+- Diagramme de classes
++ Diagramme de séquence
+- Diagramme de déploiement
+- Diagramme de cas d'utilisation
+E: The sequence diagram shows lifelines and messages exchanged in chronological order (top to bottom).
+S: Classique concours
+
+Q: Quel diagramme représente les fonctionnalités du système vues par les acteurs ?
+D: 1
++ Diagramme de cas d'utilisation
+- Diagramme de classes
+- Diagramme d'états-transitions
+- Diagramme de composants
+E: The use case diagram shows actors (users, external systems) and what the system lets them do. It is used in requirements analysis.
+S: Classique concours
+
+Q: Quel diagramme décrit la structure statique du système (classes, attributs, méthodes, relations) ?
+D: 1
++ Diagramme de classes
+- Diagramme de séquence
+- Diagramme d'activité
+- Diagramme de communication
+E: The class diagram is the main structural diagram: classes, attributes, operations, associations, inheritance, multiplicities.
+S: Classique concours
+
+Q: Quel diagramme montre la répartition physique des composants logiciels sur le matériel (serveurs, nœuds) ?
+D: 2
+- Diagramme de composants
++ Diagramme de déploiement
+- Diagramme de paquetage
+- Diagramme d'objets
+E: The deployment diagram shows nodes (hardware, servers) and the artefacts deployed on them.
+S: Classique concours
+
+Q: Quel diagramme décrit les différents états d'un objet et les transitions entre eux ?
+D: 1
+- Diagramme d'activité
++ Diagramme d'états-transitions
+- Diagramme de séquence
+- Diagramme d'objets
+E: The state machine diagram models the life cycle of an object (e.g. Commande: créée → validée → livrée → payée).
+S: Classique concours
+
+Q: En UML, le losange noir (plein) représente :
+D: 1
+- Une agrégation
++ Une composition
+- Un héritage
+- Une dépendance
+E: Filled diamond = composition (parts die with the whole: Maison ◆— Pièce). Empty diamond = aggregation (parts can live alone: Équipe ◇— Joueur).
+S: Classique concours
+
+Q: En UML, la flèche avec un triangle vide (creux) représente :
+D: 1
++ La généralisation (héritage)
+- La composition
+- L'association simple
+- La dépendance
+E: A solid line with a hollow triangle = generalisation/inheritance. A dashed line with a hollow triangle = realisation (class implements interface). A dashed arrow = dependency.
+S: Classique concours
+
+Q: Dans un diagramme de classes, le symbole « - » devant un attribut signifie :
+D: 1
++ Privé
+- Public
+- Protégé
+- Package
+E: Visibility: + public, - private, # protected, ~ package.
+S: Classique concours
+
+Q: Le symbole « # » devant un attribut UML signifie :
+D: 1
+- Public
+- Privé
++ Protégé
+- Statique
+E: # = protected (visible in the class and its subclasses). Static members are underlined.
+S: Classique concours
+
+Q: Dans un diagramme de cas d'utilisation, un acteur est :
+D: 1
++ Une entité externe (personne ou système) qui interagit avec le système
+- Une classe interne au système
+- Une méthode
+- Une base de données interne
+E: Actors are outside the system boundary: users with a role, or other systems (e.g. "Banque", "Système de paiement").
+S: Classique concours
+
+Q: Laquelle n'est pas qualifiée comme une méthode de modélisation d'un système ?
+D: 3
+- AXIAL
+- MDA
+- MERISE
++ OCL
+E: OCL (Object Constraint Language) is a language to write constraints on UML models, not a modelling method. AXIAL and MERISE are French methods; MDA is OMG's Model Driven Architecture approach.
+S: Santé 2021 / QCM dev
+
+Q: Quel diagramme UML est le plus proche du MCD de Merise ?
+D: 2
++ Diagramme de classes
+- Diagramme de séquence
+- Diagramme de cas d'utilisation
+- Diagramme de déploiement
+E: The class diagram (without methods) plays the same role as the Merise MCD: entities ↔ classes, associations ↔ associations, cardinalities ↔ multiplicities (but written on the opposite side!).
+S: Classique concours
+
+Q: Dans un diagramme de séquence, un message synchrone est représenté par :
+D: 2
++ Une flèche à pointe pleine
+- Une flèche à pointe ouverte
+- Une ligne pointillée sans flèche
+- Un losange
+E: Synchronous call = solid line with filled arrowhead (sender waits). Asynchronous = open arrowhead. Return message = dashed line.
+S: Classique concours
+
+Q: Une classe association en UML sert à :
+D: 2
++ Porter des attributs propres à une association
+- Remplacer l'héritage
+- Représenter une interface
+- Créer un objet unique
+E: Example: Étudiant *—* Cours with an association class Inscription(note, date). Equivalent to an association carrying properties in Merise.
+S: Classique concours
+
+Q: Le processus unifié (UP/RUP) est :
+D: 2
++ Itératif et incrémental, piloté par les cas d'utilisation et centré sur l'architecture
+- Un processus séquentiel en cascade
+- Un langage de programmation
+- Une norme ISO de qualité
+E: UP/RUP uses UML; its 4 phases are Inception (lancement), Elaboration, Construction, Transition.
+S: Classique concours
+
+Q: Dans un diagramme de classes, la multiplicité « * » signifie :
+D: 1
++ Zéro ou plusieurs
+- Exactement un
+- Un ou plusieurs
+- Au plus un
+E: * = 0..* (any number). 1..* = at least one. 0..1 = optional. 1 = exactly one.
+S: Classique concours
+
+Q: La multiplicité « 1..* » signifie :
+D: 1
++ Au moins un
+- Zéro ou un
+- Exactement un
+- Zéro ou plusieurs
+E: 1..* = one or more. It is the UML equivalent of a Merise 1,n cardinality.
+S: Classique concours
+
+Q: Dans un diagramme de classes, un attribut souligné est :
+D: 2
++ Statique (attribut de classe)
+- Privé
+- Abstrait
+- Dérivé
+E: Underlined = static (shared by all instances). Private is marked with "-", derived attributes with "/".
+S: Classique concours
+
+Q: Comment écrit-on le nom d'une classe abstraite en UML ?
+D: 2
++ En italique (ou avec la contrainte {abstract})
+- Souligné
+- En gras uniquement
+- Entre guillemets « »
+E: Abstract classes and abstract operations are written in italics. Guillemets are used for stereotypes such as the interface stereotype.
+S: Classique concours
+
+Q: Quel diagramme montre des instances concrètes et leurs liens à un instant donné ?
+D: 2
++ Le diagramme d'objets
+- Le diagramme de classes
+- Le diagramme de séquence
+- Le diagramme de paquetages
+E: The object diagram is a snapshot: objects (written objet : Classe, underlined) with actual attribute values.
+S: Classique concours
+
+Q: La relation « Voiture ◆— Moteur » signifie :
+D: 2
++ Le moteur fait partie de la voiture et disparaît avec elle (composition)
+- La voiture hérite du moteur
+- Le moteur peut appartenir à plusieurs voitures à la fois
+- Une simple dépendance
+E: The filled diamond (on the whole's side) is a composition: strong ownership, a part belongs to one whole and shares its life cycle.
+S: Classique concours
+
+Q: La classe Carré hérite de la classe Forme. Comment la représenter ?
+D: 2
++ Un trait plein avec un triangle vide allant de Carré vers Forme
+- Un triangle vide allant de Forme vers Carré
+- Un losange plein du côté de Forme
+- Une flèche pointillée de Forme vers Carré
+E: Generalisation points from the child (subclass) to the parent (superclass), with the hollow triangle touching the parent.
+S: Classique concours
+
+Q: Dans un diagramme de séquence, la ligne verticale pointillée sous chaque objet s'appelle :
+D: 2
++ La ligne de vie
+- Le focus de contrôle
+- La garde
+- Le fragment
+E: The lifeline shows the object exists over time. The thin rectangle on it is the activation (focus of control).
+S: Classique concours
+
+Q: Dans un diagramme de séquence, le fragment combiné « alt » représente :
+D: 3
++ Une alternative (si / sinon)
+- Une boucle
+- Des traitements en parallèle
+- Une option sans « sinon »
+E: alt = if/else with several guarded operands; opt = optional (if without else); loop = repetition; par = parallel.
+S: Classique concours
+
+Q: Dans un diagramme d'états-transitions, une garde [condition] sur une transition signifie :
+D: 3
++ La transition n'est franchie que si la condition est vraie
+- C'est l'état final
+- C'est une boucle infinie
+- L'événement est facultatif
+E: Syntax on a transition: événement [garde] / action. The guard is checked when the event occurs.
+S: Classique concours
+
+Q: Quel diagramme organise les éléments du modèle en groupes logiques (espaces de noms) ?
+D: 2
++ Le diagramme de paquetages
+- Le diagramme de composants
+- Le diagramme de déploiement
+- Le diagramme d'objets
+E: Packages (paquetages) group classes, like Java packages or namespaces, and show dependencies between groups.
+S: Classique concours
+
+Q: L'acteur Administrateur hérite de l'acteur Utilisateur. Cela signifie :
+D: 3
++ L'administrateur peut faire tout ce que fait l'utilisateur, plus ses propres cas d'utilisation
+- Les deux acteurs sont identiques
+- L'utilisateur peut faire tout ce que fait l'administrateur
+- Les deux acteurs ne peuvent pas interagir avec le système
+E: Generalisation between actors: the child actor inherits all the parent's use cases and adds its own.
+S: Classique concours
+
+Q: Quel organisme normalise UML ?
+D: 1
++ L'OMG (Object Management Group)
+- Microsoft
+- Oracle
+- Le W3C
+E: UML is an OMG standard (also published by ISO). The W3C standardises web technologies.
+S: Classique concours

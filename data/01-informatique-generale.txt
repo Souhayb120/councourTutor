@@ -1,0 +1,519 @@
+@id general
+@name Informatique générale
+@icon 🔢
+@desc Numération (binaire, hexa), unités, acronymes, bureautique, culture informatique
+
+Q: Le nombre binaire 1011 vaut en décimal :
+D: 1
+- 7
+- 9
+- 33
++ 11
+E: 1×8 + 0×4 + 1×2 + 1×1 = 11.
+S: QCM général
+
+Q: Le nombre qui suit le nombre 4 en base 5 est :
+D: 2
++ 10
+- 5
+- 0
+- A
+E: Base 5 only has the digits 0-4. After 4 you carry: 4 + 1 = "10" (one five, zero units), just like 9 + 1 = 10 in base 10.
+S: QCM général
+
+Q: Le nombre binaire 1001 vaut en hexadécimal :
+D: 1
+- F3
++ 9
+- 1A
+- F4
+E: 1001 = 8 + 1 = 9, and 9 is written 9 in hexadecimal too. One hex digit = 4 bits.
+S: Équipement 2016
+
+Q: L'addition binaire 0011 + 1001 donne :
+D: 2
++ 1100
+- 011 1001
+- 1110
+- 1010
+E: 0011 (3) + 1001 (9) = 12 = 1100. Binary rules: 1+1 = 0 carry 1.
+S: Équipement 2016
+
+Q: Lequel de ces nombres hexadécimaux donne 3416 en décimal ?
+D: 3
+- C58
+- B58
++ D58
+- 58H
+E: D58 = 13×256 + 5×16 + 8 = 3328 + 80 + 8 = 3416. Hex digits: A=10, B=11, C=12, D=13, E=14, F=15.
+S: Pupitreur 2016
+
+Q: Comment s'écrit en décimal le nombre binaire 1111101 ?
+D: 2
+- 106
+- 111
+- 124
+- 127
++ Aucune de ces propositions
+E: 64+32+16+8+4+0+1 = 125, which is not listed. Tip: 1111111 = 127, minus 2 (the 0 is in the 2s place) = 125.
+S: Pupitreur 2016
+
+Q: Comment s'écrit en binaire sur 8 bits le nombre décimal 34 ?
+D: 2
++ 00100010
+- 00010010
+- 01000100
+- 10000010
+E: 34 = 32 + 2 → bits 5 and 1 set: 0010 0010.
+S: Pupitreur 2016
+
+Q: Combien de valeurs peut-on coder avec un nombre binaire de 16 bits ?
+D: 2
+- 256
+- 1024
+- 4096
+- 32768
++ 65536
+E: n bits encode 2^n values: 2^16 = 65,536 (0 to 65,535). 8 bits → 256.
+S: Pupitreur 2016
+
+Q: Combien y a-t-il d'octets dans un Ko (kilo-octet) ?
+D: 1
+- 1000
++ 1024
+- 1048
+- 2048
+E: In the classic binary convention used in concours, 1 Ko = 2^10 = 1024 octets. (Strictly, the IEC now calls 1024 bytes a KiB and 1 kB = 1000 bytes.)
+S: QCM général
+
+Q: Combien de bytes y a-t-il dans un Giga-octet ?
+D: 2
+- 1.000.000
+- 1.048.576.000
++ 1.073.741.824
+- 1.024.024.024
+E: 1 Go = 1024³ = 2^30 = 1,073,741,824 bytes (binary convention). A byte = octet = 8 bits.
+S: QCM général
+
+Q: Quelle est l'unité d'information fondamentale en informatique ?
+D: 1
++ Le bit
+- Le byte
+- L'octet
+- Le binaire
+E: The bit (binary digit, 0 or 1) is the smallest unit. A byte/octet = 8 bits.
+S: Équipement 2016
+
+Q: Le code ASCII peut être assimilé à un tableau de correspondance entre :
+D: 1
+- Une valeur et son adresse
++ Un caractère et sa valeur numérique
+- Un nombre et son inverse
+- Une adresse mémoire et un contenu mémoire
+E: ASCII maps characters to numbers (7 bits, 128 codes): 'A' = 65, 'a' = 97, '0' = 48. Unicode/UTF-8 extends it to all languages.
+S: Équipement 2016
+
+Q: Sur combien de bits est codé le code ASCII standard ?
+D: 2
++ 7 bits
+- 8 bits
+- 16 bits
+- 32 bits
+E: Standard ASCII uses 7 bits (128 characters). "Extended ASCII" uses 8 bits (256). Unicode UTF-16 uses 16 bits per unit.
+S: Classique concours
+
+Q: Que vaut 0xFF en décimal ?
+D: 2
+- 15
+- 256
++ 255
+- 16
+E: FF = 15×16 + 15 = 255, the biggest value stored in one byte.
+S: Classique concours
+
+Q: Le nombre décimal 10 s'écrit en octal :
+D: 2
+- 10
++ 12
+- 8
+- A
+E: Octal is base 8: 10 = 1×8 + 2 → 12.
+S: Classique concours
+
+Q: Un clavier français est un clavier :
+D: 1
++ AZERTY
+- QWERTY
+- Type 12
+- Type 02
+E: France (and Morocco) use AZERTY; English-speaking countries use QWERTY; Germany uses QWERTZ.
+S: QCM général
+
+Q: Qu'est-ce qu'un upgrade ?
+D: 1
++ Une mise à jour (vers une version supérieure)
+- Le chargement d'un fichier vers un autre ordinateur
+- Un diplôme d'informaticien
+- Un système d'exploitation
+E: Upgrade = moving to a newer/better version (software or hardware). Uploading a file is "upload".
+S: QCM général
+
+Q: TIFF est un format :
+D: 1
++ D'images
+- De base de données
+- De terminal informatique de type FF
+- De protocole internet
+E: TIFF (Tagged Image File Format) is a lossless image format. Others: JPEG (lossy), PNG (lossless, transparency), GIF (256 colours, animation), BMP.
+S: QCM général
+
+Q: Qu'est-ce que le MP3 ?
+D: 1
+- Une méthode de protection de fichiers audio
+- Un protocole d'échange de fichiers audio
++ Un format de compression de données audio
+E: MP3 (MPEG-1 Audio Layer 3) is a lossy audio compression format.
+S: QCM général / Santé 2021
+
+Q: Un fichier PowerPoint est un fichier d'extension :
+D: 2
+- .ppq
+- .ppr
++ .pps
++ .ppt
+E: .ppt (presentation, and .pptx since Office 2007) and .pps (slide show that opens directly in presentation mode, .ppsx) are both PowerPoint files. .ppq and .ppr do not exist.
+S: Santé 2021
+
+Q: La cellule A1 contient 15. En B1 est écrite la formule Excel =SI(A1>=10;"éliminé";"reçu"). En B1, je vois :
+D: 1
++ éliminé
+- reçu
+- Rien
+E: SI(condition; value_if_true; value_if_false). 15 >= 10 is TRUE → "éliminé".
+S: Finances 2014
+
+Q: Qu'est-ce que la casse d'un mot ?
+D: 1
+- La coupure de mot en fin de ligne
++ Le fait d'être en majuscules ou en minuscules
+- La méthode utilisée pour déprotéger un document
+E: "Respecter la casse" = case-sensitive: "Maroc" ≠ "maroc".
+S: Finances 2014
+
+Q: Qu'est-ce que la Netiquette ?
+D: 1
+- Un système de recommandations pour les meilleurs sites web
++ Une charte de bon comportement sur Internet
+- Un règlement pour un bon style de programmation
+- Une adresse numérique liée à chaque site web
+E: Netiquette (net + étiquette) = good manners online: don't write in CAPITALS (= shouting), don't spam, respect others.
+S: Pupitreur 2016
+
+Q: GED signifie :
+D: 1
+- Global Ethernet Dataweb
++ Gestion Électronique de Documents
+- Génie logiciel d'Exploitation de Données
+E: GED (EDM in English) = digitising, indexing, storing and retrieving documents.
+S: Pupitreur 2016
+
+Q: Qu'est-ce qu'une interface homme-machine ?
+D: 2
+- La partie du logiciel directement perçue par son utilisateur
++ L'ensemble des moyens qui assure le dialogue entre l'ordinateur et l'utilisateur
+- L'ensemble des matériels que voit l'utilisateur
+E: HMI/IHM = all the means (screens, keyboard, mouse, GUI, voice…) used for the human-computer dialogue, both software and hardware.
+S: Pupitreur 2016
+
+Q: Qu'est-ce qu'un ERP ?
+D: 1
++ Un progiciel de gestion intégré
+- Un réacteur pressurisé européen
+- Une méthode de réduction des processus en entreprise
+- Un environnement robuste de programmation
+E: ERP (Enterprise Resource Planning) = PGI: one integrated software with a single database for finance, HR, stock, sales… (SAP, Odoo, Oracle).
+S: Équipement 2016
+
+Q: Les PERT et les GANTT sont :
+D: 1
+- Des langages
++ Des outils de planification
+- Des protocoles réseau
+- Des protocoles internet
+E: PERT (network of tasks, critical path) and GANTT (bar chart over time) are project planning tools.
+S: Équipement 2016
+
+Q: Dans une architecture client/serveur :
+D: 3
++ Il est possible de supprimer ou rajouter des clients sans perturber le fonctionnement du réseau
++ Il peut gérer des ressources communes à tous les utilisateurs, comme une base de données centralisée
+- Les « clients » peuvent fonctionner entre eux de manière autonome
+- Les clients fonctionnent normalement même si le serveur est endommagé
+E: Clients depend on the central server: if the server is down, clients can't work. Centralisation avoids redundancy, and clients can be added/removed freely.
+S: Équipement 2016
+
+Q: Qu'est-ce qu'une architecture n-tiers ?
+D: 2
+- Une architecture avec n clients lourds connectés à une base de données
++ Une architecture logique divisée en couches : présentation, métier et accès aux données
+- Une organisation qui externalise l'exploitation des serveurs
+E: 3-tier = presentation (UI) / business logic (application server) / data (DBMS). Each tier can be on a separate machine.
+S: Finances 2014
+
+Q: Qu'est-ce que le B2B ?
+D: 1
+- Une pratique Internet adoptée par des associations
+- Une pratique commerciale Internet s'adressant aux particuliers
+- Une connexion directe entre deux ordinateurs
++ Une pratique commerciale Internet s'adressant aux entreprises
+E: B2B = Business to Business. B2C = Business to Consumer. C2C = Consumer to Consumer. B2G = Business to Government.
+S: QCM dev
+
+Q: Laquelle est qualifiée comme une extension du système d'information de l'entreprise à des partenaires distants ?
+D: 2
+- Infonet
+- Internet
+- Intranet
++ Extranet
+E: Intranet = internal private network using web tech. Extranet = part of the intranet opened to external partners (suppliers, clients) with authentication.
+S: QCM dev
+
+Q: Peut-il exister un système d'information sans équipement informatique ?
+D: 2
+- Oui, car les données sont toujours sauvegardées
+- Non, car une base de données est nécessaire
++ Oui, car on a longtemps échangé des informations pour travailler sans disposer d'informatique
+- Non, car on ne peut pas échanger d'informations sans informatique
+E: An information system (SI) is the organisation of people, procedures and information. The computer system (SII) is only the automated part of it: paper files and phones are also an SI.
+S: QCM dev
+
+Q: Un logiciel de création de site web doit permettre avant tout de :
+D: 2
++ Créer ou modifier des pages
+- Gérer les liens entre les pages uniquement
+- Créer ou modifier des images
+- Gérer l'arborescence du site uniquement
+E: A web authoring tool (Dreamweaver, WordPress…) is above all made to create and edit pages; links and site structure are secondary features.
+S: Équipement 2016
+
+Q: Que signifie « open source » ?
+D: 1
++ Le code source est disponible et peut être étudié, modifié et redistribué selon la licence
+- Le logiciel est forcément gratuit et sans licence
+- Le logiciel n'a pas d'auteur
+- Le logiciel fonctionne sans système d'exploitation
+E: Open source/free software comes with its source code and a licence (GPL, MIT, Apache) granting rights. It has authors and is not necessarily free of charge.
+S: Pupitreur 2016
+
+Q: Quelles affirmations s'appliquent aux logiciels libres ?
+D: 3
++ Ils sont diffusés avec leurs sources
++ Ils peuvent être librement modifiés par toute personne ayant acquis une copie
+- Ils n'ont pas d'auteur
+- Ils sont gratuits
+E: The 4 freedoms (FSF): run, study (source code), redistribute, modify. "Free" means freedom, not price: a free software can be sold, and it always has authors/copyright.
+S: Pupitreur 2016
+
+Q: Un format est dit « ouvert » quand :
+D: 2
+- Son auteur est décédé depuis plus de 70 ans
++ Sa spécification est publique
+- Il est répertorié par la CNIL
+- Il n'existe pas de logiciel payant qui l'utilise
+E: An open format has publicly documented specifications that anyone can implement (ODT, PNG, HTML, PDF/ISO).
+S: Pupitreur 2016
+
+Q: Qu'est-ce que la licence d'un logiciel ?
+D: 2
+- Un texte définissant les droits et devoirs de l'utilisateur uniquement
+- Un texte définissant les droits et devoirs du propriétaire uniquement
++ Un texte définissant les droits et devoirs du propriétaire et de l'utilisateur quant à son usage et sa distribution
+E: A licence is a contract binding both parties (author/publisher and user).
+S: Pupitreur 2016
+
+Q: Le système de nom de domaine (DNS) est géré au niveau mondial par :
+D: 3
+- Le gouvernement fédéral américain
+- IANA
++ ICANN
+- La Commission Européenne
+E: ICANN (Internet Corporation for Assigned Names and Numbers) coordinates domain names; IANA is a function operated under ICANN. In Morocco, .ma is managed by the ANRT.
+S: Pupitreur 2016
+
+Q: Développez l'acronyme « ITIL » :
+D: 2
+- Information and Technical Investigation Library
+- Inquiry Technology Infrastructure Link
++ Information Technology Infrastructure Library
+E: ITIL is a library of best practices for IT service management (incidents, problems, changes…).
+S: Pupitreur 2016
+
+Q: Qu'est-ce qu'une page web dynamique ?
+D: 2
++ Une page dont le contenu peut changer selon le contexte
+- Une page contenant des animations graphiques
+- Une page dont le contenu est attrayant
+- Une page composée de liens hypertextes
+E: A dynamic page is generated on demand (PHP, ASP.NET, JSP + database) so its content depends on the user, the time, the data… Animations don't make a page dynamic.
+S: Pupitreur 2016
+
+Q: Que signifie le sigle « Wi-Fi » dans l'usage courant ?
+D: 1
++ Un nom commercial désignant les réseaux locaux sans fil IEEE 802.11
+- Wireless Firewall
+- Wide Fiber
+- Windows Fidelity
+E: Wi-Fi is a trademark of the Wi-Fi Alliance for products certified IEEE 802.11.
+S: Classique concours
+
+Q: Que signifie « Cloud computing » ?
+D: 1
++ L'utilisation de ressources informatiques (serveurs, stockage, logiciels) à distance via Internet, à la demande
+- Un logiciel de météo
+- Un réseau local sans fil
+- Un type de processeur
+E: Service models: IaaS (infrastructure), PaaS (platform), SaaS (software, e.g. Gmail).
+S: Classique concours
+
+Q: Le système d'exploitation d'un ordinateur fait partie :
+D: 1
+- Du hardware
++ Du software
+- Des applications de bases de données
+- Les propositions sont fausses
+E: Software = programs (OS, applications). Hardware = physical components.
+S: Santé 2021
+
+Q: Un système d'exploitation est :
+D: 1
+- L'ensemble des composants matériels d'un ordinateur
++ L'ensemble de logiciels permettant l'utilisation d'un ordinateur
+- La carte électronique régulant la gestion de la mémoire
+E: The OS manages hardware resources (CPU, memory, files, devices) and provides an interface for users and applications.
+S: Pupitreur 2016
+
+Q: Le nombre décimal 200 s'écrit en hexadécimal :
+D: 2
++ C8
+- B8
+- C2
+- 12C
+E: 200 = 12 × 16 + 8. 12 is C in hex, so 200 = C8. Check: C8 = 12×16 + 8 = 200.
+S: Classique concours
+
+Q: Que vaut le nombre binaire 11111111 en décimal ?
+D: 1
++ 255
+- 256
+- 127
+- 511
+E: 128+64+32+16+8+4+2+1 = 255, the biggest value of one byte. Tip: 8 ones = 2^8 − 1.
+S: Classique concours
+
+Q: Le nombre hexadécimal 2F s'écrit en binaire :
+D: 2
++ 0010 1111
+- 0010 1110
+- 1111 0010
+- 0101 1111
+E: Convert each hex digit to 4 bits: 2 = 0010, F = 1111 → 0010 1111 (= 47).
+S: Classique concours
+
+Q: Le produit binaire 1010 × 11 donne :
+D: 3
++ 11110
+- 10101
+- 1111
+- 11010
+E: 1010 = 10 and 11 = 3, so the product is 30 = 16+8+4+2 = 11110. Check in decimal when multiplying in binary.
+S: Classique concours
+
+Q: Sur 8 bits en complément à 2, le nombre −1 s'écrit :
+D: 3
++ 11111111
+- 10000001
+- 00000001
+- 11111110
+E: Two's complement: write +1 (00000001), invert every bit (11111110), then add 1 → 11111111. 10000001 would be "sign and magnitude", not two's complement.
+S: Classique concours
+
+Q: Sur 8 bits signés (complément à 2), quelle est la plage des valeurs représentables ?
+D: 3
++ −128 à +127
+- −127 à +127
+- 0 à 255
+- −255 à +255
+E: n bits in two's complement cover −2^(n−1) to 2^(n−1) − 1. For 8 bits: −128 to +127 (still 256 values). 0 to 255 is the unsigned range.
+S: Classique concours
+
+Q: Combien de Ko y a-t-il dans 1 Mo (convention binaire) ?
+D: 1
++ 1024
+- 1000
+- 512
+- 8192
+E: Each step is ×1024: 1 Mo = 1024 Ko, 1 Go = 1024 Mo.
+S: Classique concours
+
+Q: Le nombre octal 17 vaut en décimal :
+D: 2
++ 15
+- 17
+- 23
+- 7
+E: Octal is base 8: 1 × 8 + 7 = 15.
+S: Classique concours
+
+Q: Combien de bits faut-il au minimum pour coder 100 valeurs différentes ?
+D: 3
+- 6
++ 7
+- 8
+- 10
+E: 6 bits give 2^6 = 64 values (not enough); 7 bits give 2^7 = 128 ≥ 100. Find the smallest n with 2^n ≥ the number of values.
+S: Classique concours
+
+Q: Quel codage de caractères permet de représenter toutes les langues (arabe, chinois, etc.) ?
+D: 1
++ Unicode (UTF-8)
+- ASCII
+- EBCDIC
+- BCD
+E: Unicode assigns a code to every character of every script; UTF-8 is its most used encoding on the web. ASCII only covers 128 English characters.
+S: Classique concours
+
+Q: Que signifie l'acronyme CPU ?
+D: 1
++ Central Processing Unit
+- Computer Personal Unit
+- Central Program Utility
+- Control Power Unit
+E: The CPU (processeur / unité centrale de traitement) executes program instructions.
+S: Classique concours
+
+Q: Dans Excel, quelle formule calcule la moyenne des cellules A1 à A10 ?
+D: 2
++ =MOYENNE(A1:A10)
+- =MOYENNE(A1;A10)
+- =MOY(A1-A10)
+- =AVERAGE A1:A10
+E: The colon ":" means a RANGE (A1 to A10). A semicolon ";" separates single arguments, so =MOYENNE(A1;A10) averages only the two cells A1 and A10.
+S: Classique concours
+
+Q: Le nombre binaire 0,1 (avec une virgule) vaut en décimal :
+D: 3
++ 0,5
+- 0,1
+- 0,2
+- 1
+E: After the binary point the weights are 1/2, 1/4, 1/8… The first position is worth 2^−1 = 0.5. So 0,11 = 0.75.
+S: Classique concours
+
+Q: Dans un tableur, la référence $A$1 est :
+D: 2
++ Une référence absolue
+- Une référence relative
+- Une référence mixte
+- Une référence circulaire
+E: $ freezes what follows it when you copy the formula. $A$1 = absolute (column and row fixed); A$1 or $A1 = mixed; A1 = relative.
+S: Classique concours

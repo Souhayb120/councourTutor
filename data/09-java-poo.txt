@@ -1,0 +1,611 @@
+@id java
+@name Java & POO
+@icon ☕
+@desc Programmation orientée objet, Java : sorties de programmes, héritage, exceptions
+
+Q: Que va afficher à la console le programme ci-dessous ?
+D: 2
+```
+public static void main(String[] args) {
+    int x = 0;
+    x = x++ + 2;
+    System.out.println(x);
+}
+```
+- 1
++ 2
+- 3
+- Erreur de compilation
+E: x++ returns the OLD value (0) and then increments x to 1. But the assignment happens last: x = 0 + 2 = 2, overwriting the increment. (The exam wrote it "x = x+++2", which Java parses as x++ + 2.)
+S: Santé 2021
+
+Q: Qu'affiche le programme à la console ?
+D: 3
+```
+public static void main(String[] args) {
+    int value = 0;
+    try {
+        value = 1;
+        value = compute(value);
+        value = 2;
+    } catch (ArithmeticException e) {
+        value = value + 10;
+    } catch (RuntimeException e) {
+        value = value + 20;
+    }
+    System.out.println(value);
+}
+private static int compute(int value) {
+    return value / (value - 1);
+}
+```
++ 11
+- 21
+- 31
+- Erreur de compilation
+E: value = 1, then compute(1) does 1 / 0 → ArithmeticException (integer division by zero). value stays 1 (the assignment never happens, value = 2 is skipped). The first matching catch runs: 1 + 10 = 11. Only one catch block executes.
+S: Santé 2021
+
+Q: Que se passe-t-il quand on exécute ce programme sans argument ?
+D: 2
+```
+class Test {
+    public static void main(String args[]) {
+        if (args.length > 0)
+            System.out.println(args.length);
+    }
+}
+```
++ Le programme n'affiche rien
+- Le programme affiche 0
+- Le programme affiche 2
+E: Without command-line arguments args is an empty array (length 0, not null). The condition is false, so nothing is printed.
+S: Finances 2014
+
+Q: Quel est le résultat ?
+D: 3
+```
+class Oeufs {
+    int doX(Long x, Long y) { return 1; }
+    int doX(long... x) { return 2; }
+    int doX(Integer x, Integer y) { return 3; }
+    int doX(Number n, Number m) { return 4; }
+    public static void main(String[] args) { new Oeufs().go(); }
+    void go() {
+        short s = 7;
+        System.out.print(doX(s, s) + " ");
+        System.out.println(doX(7, 7));
+    }
+}
+```
+- 2 1
+- 3 3
++ 4 3
+E: Java picks overloads in 3 phases: (1) widening only, (2) boxing, (3) varargs. doX(s,s): no primitive (short/int/long) 2-arg method, so boxing: short → Short, which IS-A Number → 4 (Short is not a Long or Integer). doX(7,7): int → Integer → 3 (more specific than Number). Varargs (2) is only used as a last resort.
+S: Finances 2014
+
+Q: Quel est le résultat du programme Java suivant ?
+D: 3
+```
+class Question {
+    static int ii = 2, jj = 5;
+    static {
+        display(ii);
+    }
+    public static void main(String[] args) {
+        display(jj);
+    }
+    static void display(int m) {
+        System.out.print(m);
+    }
+}
+```
+- 2
++ 25
+- 5
+E: A static block runs once when the class is loaded, BEFORE main. So it prints 2, then main prints 5 → "25" (print, not println, so on the same line).
+S: Finances 2014
+
+Q: Que va afficher le programme suivant ?
+D: 2
+```
+char[] t = {'a','b','c','d','e','f'};
+int i, j;
+for (i = 0, j = 5; i < j; i++, j--) {
+    char car = t[i];
+    t[i] = t[j];
+    t[j] = car;
+}
+System.out.println(String.valueOf(t));
+```
+- abcdef
++ fedcba
+- acebdf
+E: Two indexes move toward the middle and swap: (0,5), (1,4), (2,3). This reverses the array → "fedcba".
+S: Finances 2014
+
+Q: Combien d'instances de la classe A crée le code suivant ?
+D: 2
+```
+A x, u, v;
+x = new A();
+A y = x;
+A z = new A();
+```
+- Une
++ Deux
+- Trois
+- Aucune
+E: Only "new" creates objects. Declaring references (x, u, v) creates nothing, and "A y = x" copies a reference to the SAME object. 2 × new = 2 instances.
+S: Équipement 2016
+
+Q: Qu'affichera le code suivant ?
+D: 3
+```
+class A {
+    public int x;
+    public A() { x = 5; }
+}
+class B extends A {
+    public B() { x++; }
+    public B(int i) { this(); x = x + i; }
+    public B(String s) { super(); x--; }
+}
+B b1 = new B(); B b2 = new B(2003); B b3 = new B("Bonjour");
+System.out.println(b1.x + " et " + b2.x + " et encore " + b3.x);
+```
++ 6 et 2009 et encore 4
+- 1 et 2004 et encore 4
+- 1 et 2004 et encore 2003
+- Autre chose
+E: A child constructor always calls the parent constructor first. b1: A() → 5, then x++ → 6. b2: this() → B() → 6, then 6 + 2003 = 2009. b3: super() → 5, then x-- → 4.
+S: Équipement 2016
+
+Q: En Java, quelle assertion est vraie ?
+D: 2
++ Une classe peut implémenter plusieurs interfaces, mais doit étendre une seule classe
+- Une classe peut implémenter plusieurs classes, mais doit étendre une seule interface
+- Une classe peut implémenter plusieurs classes et peut étendre plusieurs interfaces
+- Une classe doit implémenter une seule interface et étendre une seule classe
+E: Java has single inheritance of classes and multiple implementation of interfaces. Every class extends exactly one class (java.lang.Object if you write nothing), and can implement as many interfaces as it wants. You "implement" interfaces and "extend" classes, never the reverse.
+S: Équipement 2016
+
+Q: Une interface est :
+D: 1
+- Une classe abstraite
+- Une classe abstraite qui interagit avec l'utilisateur
++ Une classe dont toutes les méthodes sont abstraites
+- Une classe imaginaire
+E: Classically an interface only has abstract methods (and constants). Since Java 8 it can also have default and static methods, but the concours answer is "all methods abstract".
+S: Équipement 2016
+
+Q: Les attributs d'une classe abstraite :
+D: 3
+- Doivent être private ou protected
+- Doivent être « null »
+- Ne peuvent être modifiés que par les méthodes des classes dérivées
++ Peuvent être « static » ou « public »
+E: An abstract class is a normal class that cannot be instantiated: its attributes can have any visibility and can be static.
+S: Équipement 2016
+
+Q: L'interprétation des programmes Java est effectuée par :
+D: 1
+- L'API
+- Le JDK
++ La JVM
+- AWT
+E: javac compiles .java into bytecode (.class); the JVM (Java Virtual Machine) interprets/JIT-compiles the bytecode. JDK = development kit (javac + JRE), AWT = old GUI library.
+S: Santé 2021
+
+Q: En Java, quelle classe n'a pas de classe mère ?
+D: 1
+- Orpheline
+- String
++ Object
+- Une classe abstraite
+E: java.lang.Object is the root of the class hierarchy. Every other class implicitly extends Object.
+S: Santé 2021
+
+Q: Comment peut-on différencier un constructeur ?
+D: 1
++ Il n'a aucun type de retour (même pas void) et porte le nom de la classe
+- Il a la même valeur pour tous les objets
+- Grâce au mot-clé abstract
+- Les trois propositions sont fausses
+E: A constructor has the same name as the class and no return type. If you add "void", it becomes a regular method!
+S: Santé 2021
+
+Q: Un constructeur a pour rôle :
+D: 1
++ De regrouper une série d'opérations qui sera répétée pour chaque objet créé (initialisation)
+- De protéger les données pour faciliter le débogage
+- De stocker une ou plusieurs informations
+- De stocker une seule information
+E: The constructor runs at each "new" and initialises the object's state.
+S: Santé 2021
+
+Q: Quel mot-clé utilise-t-on pour spécifier qu'une classe A hérite d'une classe B ?
+D: 1
+- new
+- this
+- public
++ extends
+E: class A extends B { }. "implements" is used for interfaces.
+S: Santé 2021
+
+Q: Comment peut-on connaître les paramètres à fournir pour créer un nouvel objet ? En consultant…
+D: 1
++ Les constructeurs
+- Les méthodes
+- Les packages
+- Les librairies
+E: The parameters of "new MyClass(...)" are defined by the class's constructors.
+S: Santé 2021
+
+Q: Lorsque plusieurs méthodes ont le même nom (surcharge), comment Java sait-il laquelle invoquer ?
+D: 2
+- Il les essaie une à une et prend la première qui fonctionne
+- Il faut lui spécifier lors de la compilation
+- On indique le numéro de la méthode
++ Il se base sur le nombre et les types des paramètres
+E: Overloading is resolved at compile time from the method signature (number, types and order of parameters). The return type alone cannot distinguish overloads.
+S: Santé 2021
+
+Q: Quelles affirmations sont vraies à propos de JDBC ?
+D: 3
+- JDBC est une API pour se connecter à des sources de données relationnelles, objets ou XML
++ JDBC vient de Java DataBase Connectivity
++ JDBC est une API qui permet d'accéder à des bases relationnelles, des feuilles de tableurs et des fichiers texte
+- JDBC est une API pour contourner la discordance objet-relationnel
+E: JDBC = Java DataBase Connectivity: a standard API to access tabular data (relational DBs, and via drivers spreadsheets/flat files). Solving the object-relational mismatch is the job of ORMs (JPA/Hibernate), not JDBC.
+S: Santé 2021
+
+Q: Dans quelle situation utilise-t-on la séquence try-catch-finally ?
+D: 1
++ Pour traiter les exceptions
+- Pour sortir du programme
+- Pour déboguer le code
+- Pour tester le programme
+E: try contains risky code, catch handles the exception, finally ALWAYS runs (closing files/connections).
+S: Équipement 2016
+
+Q: Avec lequel de ces langages développe-t-on des « clients lourds » ?
+D: 2
+- XHTML
+- PHP
++ Java
+- HTML
+E: A thick (heavy) client is a desktop application installed on the PC (Java Swing/JavaFX, C#, C++). HTML/PHP produce thin web clients (browser).
+S: Équipement 2016
+
+Q: Parmi ces caractéristiques, laquelle ne correspond pas aux concepts de l'approche objet ?
+D: 1
+- Agrégation
+- Encapsulation
++ Similitude
+E: OOP concepts: class, object, encapsulation, inheritance, polymorphism, abstraction, aggregation/composition. "Similitude" is not one.
+S: Finances 2014
+
+Q: Que signifie l'encapsulation dans l'orienté objet ?
+D: 2
++ Les données et procédures liées sont groupées dans une classe, et le comportement et la structure internes sont cachés pour le monde extérieur
+- Les objets ne peuvent accéder qu'à leurs propres attributs
+- L'encapsulation fixe l'implémentation de sorte qu'on ne puisse plus l'adapter
+- Autre que ces propositions
+E: Encapsulation = data + methods in one unit, with internal details hidden (private attributes accessed through public getters/setters).
+S: Santé 2021
+
+Q: Quel terme décrit le mécanisme d'une fonction qui s'appelle elle-même ?
+D: 1
+- Encapsulation
+- Polymorphisme
+- Héritage
++ Récursivité
+E: A recursive function calls itself and needs a stop (base) case, e.g. factorial(n) = n * factorial(n-1), factorial(0) = 1.
+S: Santé 2021
+
+Q: Qu'est-ce que le polymorphisme ?
+D: 2
++ La capacité d'un même appel de méthode à avoir des comportements différents selon le type réel de l'objet
+- Le fait de cacher les attributs
+- Le fait d'avoir plusieurs constructeurs uniquement
+- La création de plusieurs objets
+E: Example: Animal a = new Chien(); a.crier(); calls Chien's version (dynamic binding / overriding). Overloading is sometimes called "ad hoc" polymorphism.
+S: Classique concours
+
+Q: Quelle est la différence entre surcharge (overloading) et redéfinition (overriding) ?
+D: 2
++ Surcharge : même nom, paramètres différents dans la même classe ; Redéfinition : même signature dans une sous-classe
+- Ce sont deux synonymes
+- Surcharge : dans la sous-classe ; Redéfinition : dans la même classe
+- La redéfinition change le nom de la méthode
+E: Overloading is resolved at compile time; overriding is resolved at runtime (polymorphism), and uses @Override in Java.
+S: Classique concours
+
+Q: Une classe déclarée « final » en Java :
+D: 2
++ Ne peut pas être héritée
+- Ne peut pas être instanciée
+- N'a que des méthodes abstraites
+- Est obligatoirement statique
+E: final class → no subclass (e.g. String). final method → cannot be overridden. final variable → constant. abstract class → cannot be instantiated.
+S: Classique concours
+
+Q: Que retourne l'expression suivante en Java ?
+D: 2
+```
+String a = new String("bonjour");
+String b = new String("bonjour");
+System.out.println(a == b);
+System.out.println(a.equals(b));
+```
+- true puis true
++ false puis true
+- true puis false
+- false puis false
+E: == compares references (two different objects created with new → false). equals() compares content → true. Always use equals() for strings.
+S: Classique concours
+
+Q: Quelle est la valeur affichée ?
+D: 1
+```
+int a = 7, b = 2;
+System.out.println(a / b);
+System.out.println(a % b);
+```
++ 3 puis 1
+- 3.5 puis 1
+- 3 puis 0
+- 3.5 puis 0.5
+E: int / int is integer division (truncated) → 3. % is the remainder → 7 = 2*3 + 1 → 1.
+S: Classique concours
+
+Q: Qu'affiche ce code ?
+D: 3
+```
+int i = 5;
+int j = ++i + i++;
+System.out.println(i + " " + j);
+```
+- 6 11
++ 7 12
+- 7 11
+- 6 12
+E: ++i → i = 6, value 6. Then i++ → value 6, then i = 7. j = 6 + 6 = 12, i = 7.
+S: Classique concours
+
+Q: Le mot-clé « static » appliqué à un attribut signifie :
+D: 2
++ L'attribut est partagé par toutes les instances de la classe
+- L'attribut ne peut pas changer
+- L'attribut est privé
+- L'attribut est hérité obligatoirement
+E: A static attribute belongs to the class, not to each object (one copy shared). Accessed via ClassName.attr. Constant = static final.
+S: Classique concours
+
+Q: Que se passe-t-il à la compilation ?
+D: 2
+```
+abstract class Forme { abstract double aire(); }
+Forme f = new Forme();
+```
++ Erreur : on ne peut pas instancier une classe abstraite
+- Un objet Forme est créé
+- aire() retourne 0
+- Erreur à l'exécution seulement
+E: An abstract class cannot be instantiated with new. You must instantiate a concrete subclass: Forme f = new Cercle();
+S: Classique concours
+
+Q: Quelle collection Java n'accepte pas les doublons ?
+D: 2
+- ArrayList
+- LinkedList
++ HashSet
+- Vector
+E: A Set (HashSet, TreeSet) holds unique elements. Lists allow duplicates and keep order. A Map stores key → value pairs with unique keys.
+S: Classique concours
+
+Q: Quelle exception est levée par l'accès à t[5] dans un tableau de 5 éléments ?
+D: 2
+- NullPointerException
++ ArrayIndexOutOfBoundsException
+- ArithmeticException
+- ClassCastException
+E: Indexes go from 0 to length-1 (0..4). t[5] is out of bounds.
+S: Classique concours
+
+Q: Quel mot-clé permet d'appeler le constructeur de la classe mère ?
+D: 1
+- this()
++ super()
+- parent()
+- base()
+E: super(...) calls the parent constructor (must be the first instruction). this(...) calls another constructor of the same class. C# uses base().
+S: Classique concours
+
+Q: Quel modificateur rend un membre visible uniquement dans sa classe, ses sous-classes et son package ?
+D: 2
+- private
+- public
++ protected
+- (aucun / package)
+E: private = class only; (default) = package; protected = package + subclasses; public = everywhere.
+S: Classique concours
+
+Q: Quel est le type de retour de la méthode main en Java ?
+D: 1
++ void
+- int
+- String
+- static
+E: public static void main(String[] args). static is a modifier, not a return type.
+S: Classique concours
+
+Q: Qu'affiche ce code Java ?
+D: 3
+```
+String s = "Java";
+s.toUpperCase();
+System.out.println(s);
+```
++ Java
+- JAVA
+- java
+- Erreur de compilation
+E: Strings are immutable: toUpperCase() returns a NEW string, and here the result is thrown away. You would need s = s.toUpperCase();
+S: Classique concours
+
+Q: Qu'affiche ce code Java ?
+D: 1
+```
+int[] t = {3, 5, 7};
+int s = 0;
+for (int x : t) s += x;
+System.out.println(s);
+```
++ 15
+- 357
+- 3
+- Erreur de compilation
+E: The for-each loop visits 3, 5 and 7 and adds them: 3 + 5 + 7 = 15.
+S: Classique concours
+
+Q: Qu'affiche ce code Java ?
+D: 3
+```
+System.out.println(1 + 2 + "3" + 4 + 5);
+```
++ 3345
+- 12345
+- 339
+- 15
+E: Evaluation goes left to right: 1 + 2 = 3 (numbers), then 3 + "3" = "33" (string), then "33" + 4 = "334", then "334" + 5 = "3345". Once a String appears, + means concatenation.
+S: Classique concours
+
+Q: Qu'affiche ce code Java ?
+D: 3
+```
+int x = 10;
+if (x > 5)
+    if (x > 20) System.out.println("A");
+else System.out.println("B");
+```
++ B
+- A
+- Rien
+- AB
+E: The "dangling else": an else always belongs to the NEAREST if, whatever the indentation. So else goes with if (x > 20), which is false → prints B.
+S: Classique concours
+
+Q: Qu'affiche ce code Java ?
+D: 3
+```
+switch (2) {
+    case 1: System.out.print("un");
+    case 2: System.out.print("deux");
+    case 3: System.out.print("trois");
+    default: System.out.print("fin");
+}
+```
++ deuxtroisfin
+- deux
+- deuxfin
+- Erreur de compilation
+E: Without break, execution "falls through": it starts at case 2 and continues into every following case, including default.
+S: Classique concours
+
+Q: Quelle est la valeur par défaut d'un attribut de type int non initialisé dans une classe Java ?
+D: 2
++ 0
+- null
+- Indéfinie (erreur de compilation)
+- -1
+E: Attributes (fields) get default values: 0 for numbers, false for boolean, null for objects. LOCAL variables have no default and must be initialised before use.
+S: Classique concours
+
+Q: Quelle est la valeur par défaut d'un attribut de type String non initialisé dans une classe ?
+D: 2
++ null
+- "" (chaîne vide)
+- 0
+- "null"
+E: Every object reference field defaults to null. Calling a method on it would throw a NullPointerException.
+S: Classique concours
+
+Q: Qu'affiche ce code Java ?
+D: 3
+```
+Integer a = 127, b = 127;
+Integer c = 128, d = 128;
+System.out.println((a == b) + " " + (c == d));
+```
++ true false
+- true true
+- false false
+- false true
+E: Java caches Integer objects from -128 to 127, so a and b are the SAME object (== is true). 128 is outside the cache: c and d are two different objects (== is false). Always compare wrappers with equals().
+S: Classique concours
+
+Q: Quelle interface faut-il implémenter pour créer un thread sans hériter de la classe Thread ?
+D: 2
++ Runnable
+- Serializable
+- Comparable
+- Cloneable
+E: Implement Runnable (its run() method) and pass it to new Thread(r).start(). Calling run() directly would NOT start a new thread.
+S: Classique concours
+
+Q: Quel mot-clé lance (déclenche) une exception en Java ?
+D: 2
++ throw
+- throws
+- try
+- catch
+E: throw new Exception("...") raises an exception. throws (with an s) only DECLARES in a method signature that it may raise one.
+S: Classique concours
+
+Q: Une exception « vérifiée » (checked), comme IOException, doit être :
+D: 3
++ Attrapée avec try/catch ou déclarée avec throws
+- Ignorée par le compilateur
+- Toujours relancée
+- Déclarée static
+E: The compiler forces you to handle checked exceptions. Unchecked exceptions (RuntimeException and subclasses: NullPointerException, ArithmeticException…) are not checked by the compiler.
+S: Classique concours
+
+Q: Qu'affiche ce code Java ?
+D: 2
+```
+StringBuilder sb = new StringBuilder("abc");
+sb.reverse();
+System.out.println(sb);
+```
++ cba
+- abc
+- bca
+- Erreur de compilation
+E: Unlike String, StringBuilder is mutable: reverse() changes the object itself.
+S: Classique concours
+
+Q: En Java, le mot-clé « this » désigne :
+D: 1
++ L'objet courant
+- La classe mère
+- La classe statique
+- Le constructeur parent
+E: this refers to the current instance (e.g. this.nom = nom). super refers to the parent class.
+S: Classique concours
+
+Q: Qu'affiche ce code Java ?
+D: 1
+```
+List<Integer> l = new ArrayList<>();
+l.add(5); l.add(3); l.add(5);
+System.out.println(l.size());
+```
++ 3
+- 2
+- 5
+- Erreur de compilation
+E: A List keeps duplicates, so it holds 5, 3, 5 → size 3. A HashSet would only keep 2 elements.
+S: Classique concours

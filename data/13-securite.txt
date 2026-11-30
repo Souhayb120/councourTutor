@@ -1,0 +1,403 @@
+@id securite
+@name Sécurité informatique
+@icon 🔐
+@desc Virus, attaques, chiffrement, pare-feu, authentification, PCA/PRA
+
+Q: Comment s'appelle la technique utilisée par des fraudeurs qui consiste à dérober vos informations personnelles en se faisant passer pour votre banque via un e-mail ou un site falsifié ?
+D: 1
+- Spam
+- Backdoor
++ Phishing
+E: Phishing (hameçonnage) imitates a trusted organisation to steal credentials. Spam = unsolicited bulk mail. Backdoor = hidden access left in a system.
+S: Finances 2014
+
+Q: Une technique consistant à voler des informations aux utilisateurs par courrier électronique, téléphone, contact direct ou un site web falsifié s'appelle :
+D: 3
+- Phishing
+- Spamming
+- Scam
++ Ingénierie sociale
+E: Social engineering manipulates PEOPLE through any channel (phone, face-to-face, email, fake site). Phishing is only one of its techniques (email/website).
+S: QCM dev
+
+Q: Un firewall (pare-feu), trouver l'affirmation fausse :
+D: 2
+- Il peut bloquer les intrusions sur votre ordinateur
++ Il vous protège des virus
+- Il peut interdire l'accès à certains sites
+E: A firewall filters network traffic (ports, IPs, protocols). Detecting viruses in files is the antivirus's job.
+S: QCM général / Finances 2014
+
+Q: Dans un intranet, un pare-feu permet de :
+D: 2
+- Détecter les virus polymorphes
++ Interdire l'accès extérieur à un ordinateur
+- Filtrer les pourriels et les scams
+- Détecter et bloquer les spams
+E: The firewall controls connections between networks (blocks external access). Spam filtering is done by anti-spam gateways.
+S: QCM dev
+
+Q: Qu'est-ce qu'un antivirus ?
+D: 1
++ Un logiciel qui protège l'ordinateur contre l'intrusion de virus
+- Un programme qui permet de formater votre ordinateur
+- Un filtre entre l'ordinateur et Internet
+- Un logiciel corrigeant les anomalies des fichiers
+E: An antivirus detects (signatures, heuristics) and removes malware. The filter between PC and Internet is the firewall.
+S: Santé 2021
+
+Q: Lequel de ces programmes ne se réplique pas lui-même ?
+D: 2
+- Ver
+- Virus
++ Cheval de Troie
+- Aucun des trois
+E: A Trojan hides inside a legitimate-looking program but does not self-replicate. A virus infects other files; a worm spreads alone across the network.
+S: Santé 2021
+
+Q: Pour un système informatique, l'authentification d'un utilisateur est la procédure qui consiste à :
+D: 2
+- Établir une correspondance entre le pseudo et son véritable nom
+- Garder la trace de la visite de l'utilisateur
++ Vérifier l'identité de l'utilisateur avant de lui donner accès à des ressources
+- Demander d'entrer son mot de passe à intervalles réguliers
+E: Identification = saying who you are (login). Authentication = proving it (password, fingerprint, OTP). Authorisation = what you are allowed to do. Logging visits = traceability/audit.
+S: Santé 2021
+
+Q: En informatique, qu'est-ce qu'un SSO ?
+D: 2
+- Un service d'identification
+- Un service d'autorisation
++ Un service d'authentification
+- Un service de confidentialité
+E: SSO (Single Sign-On): authenticate once, then access several applications without logging in again.
+S: QCM dev
+
+Q: Le flooding est :
+D: 2
++ Une attaque qui sature le réseau
+- Une mise en place d'un sniffeur
+- Une usurpation d'adresse IP interne venant de l'extérieur
+E: Flooding sends huge volumes of requests (SYN flood, ping flood) → denial of service. Sniffing = traffic capture. IP spoofing = forged addresses.
+S: Pupitreur 2016
+
+Q: Quelle différence y a-t-il entre un chiffrement symétrique et un chiffrement asymétrique ?
+D: 2
+- Le symétrique nécessite une paire de clés publique/privée alors que l'asymétrique a besoin d'un hash MD5
++ Le symétrique nécessite une clé secrète partagée, l'asymétrique une paire de clés (publique/privée)
+- Il n'y a aucune différence
+E: Symmetric (AES, DES, 3DES): same secret key to encrypt and decrypt, fast. Asymmetric (RSA, ECC): encrypt with the public key, decrypt with the private key; used for key exchange and signatures.
+S: Pupitreur 2016
+
+Q: Comment un poste de travail peut-il être infecté par un virus ?
+D: 2
++ Par l'ouverture d'une pièce jointe à un courriel
++ Par l'utilisation d'un disque amovible
++ Par l'utilisation d'une clé USB
++ Par l'exécution d'un programme infecté
+E: All of these are infection vectors. Any executable content from an untrusted source is risky.
+S: Pupitreur 2016
+
+Q: Qu'est-ce qu'un hoax ?
+D: 1
+- Un virus qui détruit les fichiers système
+- Un logiciel espion
++ Un courriel contenant un canular
+E: A hoax is a fake alert/chain message ("forward to 10 people"). Spyware = logiciel espion.
+S: Pupitreur 2016
+
+Q: Selon l'ISO, la non-répudiation est :
+D: 2
+- La garantie que les données transmises n'ont pas été altérées
++ La preuve de qui est à l'origine de l'envoi et que le destinataire l'a bien reçu
+- L'assurance que l'information ne peut être lue par une tierce personne
+E: Non-repudiation = nobody can deny sending/receiving (digital signatures). Unaltered data = integrity. Unreadable by others = confidentiality.
+S: Pupitreur 2016
+
+Q: Dans un SI, le choix de mots de passe faibles et la transmission de données sur des réseaux non protégés sont des exemples de :
+D: 3
++ Vulnérabilités
+- Menaces
+- Impacts
+- Failles
+E: A vulnerability is a weakness. A threat is what could exploit it (a hacker, malware). Risk = threat × vulnerability × impact.
+S: QCM dev
+
+Q: Quelle est la différence entre PRA et PCA ?
+D: 3
++ Le PCA permet d'éviter une interruption de service qui engendrerait un PRA (reprise)
+- Le PRA demande une surveillance pour fournir une continuité de service
+- Le PRA permet d'éviter une interruption de service qui engendrerait un PCA
+- Le PRA ne tolère aucune interruption alors que le PCA intervient après l'interruption
+E: PCA (Plan de Continuité d'Activité) keeps the service running despite an incident (redundancy). PRA (Plan de Reprise d'Activité) restores service AFTER an interruption (backups, recovery site).
+S: QCM dev
+
+Q: Pour vérifier un serveur web, un administrateur devrait estimer le risque d'accès non autorisé à des informations confidentielles au plus haut niveau s'il y a utilisation de :
+D: 3
+- Applets
+- Webservices
+- Composants Java d'entreprise (EJB)
++ Scripts utilisant des composants (CGI)
+E: CGI scripts run directly on the server with its privileges, and poorly written ones allow command injection, so they are the highest risk.
+S: QCM dev
+
+Q: Quelle propriété de sécurité garantit que l'information n'est accessible qu'aux personnes autorisées ?
+D: 1
++ La confidentialité
+- L'intégrité
+- La disponibilité
+- La traçabilité
+E: The CIA triad (DIC in French): Confidentiality, Integrity (not modified), Availability (accessible when needed).
+S: Classique concours
+
+Q: Qu'est-ce qu'une attaque DDoS ?
+D: 1
++ Une attaque par déni de service distribuée, provenant de nombreuses machines
+- Un vol de mot de passe par e-mail
+- Une injection SQL
+- Un virus de boot
+E: DDoS floods a target from many machines (often a botnet) to make it unavailable.
+S: Classique concours
+
+Q: Qu'est-ce qu'une injection SQL ?
+D: 2
++ L'insertion de code SQL malveillant via une entrée utilisateur non filtrée
+- Une mise à jour de la base de données
+- Un type de sauvegarde
+- Un index mal défini
+E: Example: login ' OR '1'='1. Protection: prepared statements / parameterised queries, input validation, least privilege.
+S: Classique concours
+
+Q: Une fonction de hachage (MD5, SHA-256) sert principalement à :
+D: 2
++ Vérifier l'intégrité des données
+- Chiffrer des données de manière réversible
+- Compresser des fichiers
+- Accélérer le réseau
+E: A hash is a one-way fingerprint: any change in the data changes the hash. It can't be decrypted. Passwords are stored hashed (with salt). MD5 and SHA-1 are now considered broken.
+S: Classique concours
+
+Q: Lequel est un algorithme de chiffrement asymétrique ?
+D: 2
+- AES
+- DES
++ RSA
+- 3DES
+E: RSA (and ECC, Diffie-Hellman for key exchange) are asymmetric. AES, DES, 3DES are symmetric.
+S: Classique concours
+
+Q: Qu'est-ce qu'un certificat numérique ?
+D: 2
++ Un document électronique liant une clé publique à une identité, signé par une autorité de certification
+- Un diplôme en informatique
+- Un mot de passe chiffré
+- Une licence de logiciel
+E: Certificates (X.509) are issued by a CA (Certificate Authority) and used by HTTPS to prove a site's identity.
+S: Classique concours
+
+Q: Une DMZ est :
+D: 2
++ Une zone réseau intermédiaire hébergeant les serveurs accessibles depuis Internet
+- Un type de virus
+- Un protocole de messagerie
+- Un câble réseau blindé
+E: The DMZ (demilitarized zone) sits between the Internet and the internal LAN, separated by firewalls; public web/mail servers go there.
+S: Classique concours
+
+Q: Un VPN permet :
+D: 1
++ De créer un tunnel chiffré pour accéder à un réseau à travers Internet
+- D'accélérer la connexion Internet
+- De remplacer l'antivirus
+- D'attribuer des adresses IP
+E: VPN (Virtual Private Network): remote users or sites connect securely over a public network (IPsec, SSL/TLS, WireGuard).
+S: Classique concours
+
+Q: Qu'est-ce qu'un ransomware (rançongiciel) ?
+D: 1
++ Un logiciel malveillant qui chiffre les données et exige une rançon
+- Un logiciel publicitaire
+- Un antivirus gratuit
+- Un logiciel de sauvegarde
+E: Best protection: offline backups (3-2-1 rule), updates, user awareness.
+S: Classique concours
+
+Q: Un logiciel espion qui enregistre les frappes au clavier s'appelle :
+D: 1
++ Un keylogger
+- Un firewall
+- Un sniffer réseau
+- Un proxy
+E: A keylogger records keystrokes to steal passwords. A sniffer captures network packets.
+S: Classique concours
+
+Q: L'authentification forte (à deux facteurs) consiste à :
+D: 2
++ Combiner au moins deux facteurs différents : ce que je sais, ce que je possède, ce que je suis
+- Utiliser deux mots de passe
+- Changer de mot de passe deux fois par an
+- Se connecter depuis deux ordinateurs
+E: Example: password (knowledge) + SMS code/token (possession) or fingerprint (inherence). Two passwords are still one factor.
+S: Classique concours
+
+Q: Quel organisme marocain est chargé de la protection des données à caractère personnel ?
+D: 2
++ La CNDP
+- L'ANRT
+- La DGSN
+- L'ADD
+E: CNDP (Commission Nationale de contrôle de la protection des Données à caractère Personnel), created by law 09-08. The French equivalent is the CNIL. ANRT regulates telecoms; DGSSI handles state cybersecurity.
+S: Classique concours
+
+Q: La loi marocaine relative à la protection des personnes physiques à l'égard du traitement des données à caractère personnel est la loi :
+D: 3
++ 09-08
+- 05-20
+- 53-05
+- 31-08
+E: Loi 09-08 (2009) = personal data protection (CNDP). Loi 05-20 = cybersecurity. Loi 53-05 = electronic exchange of legal data (e-signature). Loi 31-08 = consumer protection.
+S: Classique concours
+
+Q: Pour quels types de traitement doit-on faire une déclaration ou demander une autorisation auprès de l'autorité de protection des données (CNIL / CNDP) ?
+D: 3
++ Le traitement de données à risque ou sensibles
++ Le traitement de données à caractère personnel
+- Le traitement de données métiers non personnelles
++ Le traitement de données anodines qui, par recoupement, permettent d'en déduire des données personnelles
+E: Any processing of personal data (directly or indirectly identifying a person) falls under the law; sensitive data (health, religion…) requires prior authorisation.
+S: Pupitreur 2016
+
+Q: Une sauvegarde incrémentale copie :
+D: 2
++ Uniquement les fichiers modifiés depuis la dernière sauvegarde (quelle qu'elle soit)
+- Tous les fichiers à chaque fois
+- Les fichiers modifiés depuis la dernière sauvegarde complète
+- Uniquement les fichiers système
+E: Full = everything. Differential = changes since the last FULL backup. Incremental = changes since the last backup of any type (fastest, but restoring needs the whole chain).
+S: Classique concours
+
+Q: Une attaque « de l'homme du milieu » (man-in-the-middle) consiste à :
+D: 2
++ S'interposer entre deux interlocuteurs pour intercepter ou modifier leurs échanges
+- Saturer un serveur de requêtes
+- Deviner un mot de passe
+- Envoyer du spam
+E: The attacker sits between victim and server (fake Wi-Fi, ARP spoofing). HTTPS with valid certificates protects against it.
+S: Classique concours
+
+Q: Une attaque par « force brute » consiste à :
+D: 1
++ Essayer toutes les combinaisons possibles d'un mot de passe
+- Envoyer un faux e-mail
+- Intercepter le trafic réseau
+- Injecter du code SQL
+E: Defences: long passwords, account lockout after several failures, delays, two-factor authentication. A dictionary attack only tries common words.
+S: Classique concours
+
+Q: Une attaque XSS (Cross-Site Scripting) consiste à :
+D: 3
++ Injecter du JavaScript malveillant dans une page vue par d'autres utilisateurs
+- Injecter du code SQL dans une requête
+- Saturer le réseau
+- Voler un disque dur
+E: Example: a comment containing <script> that steals the cookies of every visitor. Protection: escape all user output (htmlspecialchars in PHP) and use a Content Security Policy.
+S: Classique concours
+
+Q: Quelle mesure protège le mieux une application contre les injections SQL ?
+D: 2
++ Les requêtes préparées (paramétrées)
+- Un pare-feu réseau
+- Un antivirus
+- Un mot de passe administrateur long
+E: Prepared statements send the SQL and the data separately, so user input can never change the query structure.
+S: Classique concours
+
+Q: Pour signer numériquement un document, l'expéditeur utilise :
+D: 3
++ Sa propre clé privée
+- Sa propre clé publique
+- La clé publique du destinataire
+- Une clé symétrique partagée
+E: Signing = encrypting a hash with your PRIVATE key; anyone can verify it with your PUBLIC key. That gives authenticity, integrity and non-repudiation.
+S: Classique concours
+
+Q: Pour envoyer un message chiffré que seul Ali pourra lire (chiffrement asymétrique), on utilise :
+D: 3
++ La clé publique d'Ali
+- La clé privée d'Ali
+- Sa propre clé privée
+- Sa propre clé publique
+E: Encrypt with the recipient's PUBLIC key; only his PRIVATE key can decrypt. (For signatures it is the opposite: sign with your private key.)
+S: Classique concours
+
+Q: Le « salage » (salt) des mots de passe sert à :
+D: 3
++ Rendre chaque empreinte unique, pour contrer les tables précalculées (rainbow tables)
+- Chiffrer le mot de passe de manière réversible
+- Raccourcir le mot de passe
+- Accélérer la connexion
+E: A random salt is added before hashing, so two users with the same password get different hashes and precomputed tables become useless. Use slow algorithms like bcrypt or Argon2.
+S: Classique concours
+
+Q: Un « botnet » est :
+D: 2
++ Un réseau de machines infectées contrôlées à distance par un pirate
+- Un antivirus collaboratif
+- Un robot de nettoyage de disque
+- Un pare-feu matériel
+E: Infected "zombie" machines receive orders from a command-and-control server, typically to launch DDoS attacks or send spam.
+S: Classique concours
+
+Q: La règle de sauvegarde « 3-2-1 » signifie :
+D: 3
++ 3 copies des données, sur 2 supports différents, dont 1 hors site
+- 3 sauvegardes par jour, 2 par semaine, 1 par mois
+- 3 disques en RAID, 2 serveurs, 1 onduleur
+- 3 mots de passe, 2 facteurs, 1 administrateur
+E: Keeping one copy off-site (or offline) protects against fire, theft and ransomware.
+S: Classique concours
+
+Q: Un IDS est :
+D: 2
++ Un système de détection d'intrusion
+- Un antivirus de messagerie
+- Un serveur DNS
+- Un type de câble réseau
+E: An IDS (Intrusion Detection System) analyses traffic and raises alerts. An IPS (Intrusion Prevention System) can also block the attack.
+S: Classique concours
+
+Q: Quel protocole remplace Telnet de manière sécurisée ?
+D: 1
++ SSH
+- FTP
+- HTTP
+- SNMP
+E: Telnet (port 23) sends everything in clear text, including passwords. SSH (port 22) encrypts the session.
+S: Classique concours
+
+Q: Un mot de passe robuste doit contenir :
+D: 1
++ Une longueur suffisante (12 caractères ou plus) et un mélange de majuscules, minuscules, chiffres et symboles
+- Le prénom et la date de naissance
+- Un mot du dictionnaire
+- 6 chiffres
+E: Length matters most. Personal information and dictionary words are guessed first by attackers.
+S: Classique concours
+
+Q: Le principe du « moindre privilège » consiste à :
+D: 2
++ Donner à chaque utilisateur uniquement les droits nécessaires à son travail
+- Donner tous les droits aux utilisateurs expérimentés
+- Supprimer tous les comptes inactifs
+- Désactiver le pare-feu pour les administrateurs
+E: Fewer rights = less damage if an account is compromised. It also applies to programs and database users.
+S: Classique concours
+
+Q: Au Maroc, quel organisme est chargé de la sécurité des systèmes d'information de l'État ?
+D: 3
++ La DGSSI
+- La CNDP
+- L'ANRT
+- L'ADD
+E: DGSSI (Direction Générale de la Sécurité des Systèmes d'Information), with its CERT (maCERT). CNDP = personal data protection; ANRT = telecoms regulator; ADD = Agence de Développement du Digital.
+S: Classique concours

@@ -1,0 +1,346 @@
+@id sgbd
+@name SGBD & bases de données
+@icon 🏛️
+@desc Concepts SGBD, clés, intégrité, transactions ACID, Oracle, architecture
+
+Q: Une clé primaire :
+D: 2
++ C'est un champ (ou groupe de champs) qui n'accepte pas de doublon
++ Permet d'identifier de façon unique un enregistrement dans une table
+- Est le premier enregistrement dans une table
+- C'est un identificateur de la table
+E: A primary key uniquely identifies each ROW: it is unique and NOT NULL. It does not identify the table itself and has nothing to do with row order.
+S: Santé 2021
+
+Q: Une clé étrangère est :
+D: 1
++ Une colonne qui fait référence à la clé primaire d'une autre table
+- Une clé primaire composée
+- Une clé utilisée pour chiffrer la base
+- Une colonne toujours unique
+E: A foreign key enforces referential integrity: its values must exist in the referenced primary key (or be NULL).
+S: Classique concours
+
+Q: Mettez dans l'ordre, suivant la règle « contient » ou « gère » (Oracle) :
+D: 3
+- Instance - Tablespace - Database - Table - Rows
++ Instance - Database - Tablespace - Table - Rows
+- Instance - Database - Table - Tablespace - Rows
+- Database - Instance - Tablespace - Table - Rows
+E: In Oracle the instance (memory + background processes) manages the database; the database contains tablespaces; a tablespace contains tables (segments); tables contain rows.
+S: Équipement 2016
+
+Q: Que signifie l'acronyme SGBD ?
+D: 1
++ Système de Gestion de Bases de Données
+- Serveur Général de Bases de Données
+- Système Global de Base Distribuée
+- Structure de Gestion des Bases Dynamiques
+E: A DBMS (SGBD) stores, manages and secures data: MySQL, Oracle, SQL Server, PostgreSQL.
+S: Classique concours
+
+Q: Que signifie l'acronyme ACID pour les transactions ?
+D: 1
++ Atomicité, Cohérence, Isolation, Durabilité
+- Accès, Contrôle, Intégrité, Disponibilité
+- Atomicité, Contrôle, Indexation, Durabilité
+- Accès, Cohérence, Isolation, Distribution
+E: Atomicity (all or nothing), Consistency (constraints respected), Isolation (concurrent transactions don't interfere), Durability (committed data survives crashes).
+S: Classique concours
+
+Q: L'atomicité d'une transaction signifie :
+D: 1
++ Toutes les opérations sont exécutées, ou aucune
+- La transaction est très rapide
+- La transaction ne concerne qu'une seule table
+- La transaction ne peut pas être annulée
+E: Example: a bank transfer debits A and credits B; if anything fails, ROLLBACK cancels both.
+S: Classique concours
+
+Q: Une base de données ne doit pas être :
+D: 1
++ Redondante (avec des données dupliquées inutilement)
+- Partagée
+- Sécurisée
+- Structurée
+E: Redundancy wastes space and causes inconsistencies. A good database is structured, shared, secure and non-redundant.
+S: Santé 2010
+
+Q: Qu'est-ce que l'intégrité référentielle ?
+D: 2
++ La garantie qu'une clé étrangère fait toujours référence à une ligne existante
+- Le chiffrement des références
+- Le fait qu'une table n'a pas de clé
+- La sauvegarde automatique
+E: You can't insert an order for a non-existent client, nor delete a client who still has orders (unless CASCADE / SET NULL).
+S: Classique concours
+
+Q: Quel modèle de données représente les données sous forme de tables (relations) ?
+D: 1
++ Le modèle relationnel
+- Le modèle hiérarchique
+- Le modèle réseau
+- Le modèle orienté documents
+E: Relational model (Codd, 1970) = tables, rows (tuples), columns (attributes). Hierarchical = tree, network = graph, NoSQL document = JSON (MongoDB).
+S: Classique concours
+
+Q: Le cardinal d'une relation (table) est :
+D: 2
++ Le nombre de lignes (tuples)
+- Le nombre de colonnes
+- Le nombre de clés
+- Le nombre de tables
+E: Cardinality = number of tuples (rows). Degree (arity) = number of attributes (columns).
+S: Classique concours
+
+Q: Le degré d'une relation est :
+D: 2
+- Le nombre de lignes
++ Le nombre d'attributs (colonnes)
+- Le nombre de clés étrangères
+- La taille en octets
+E: Degree = number of columns; cardinality = number of rows.
+S: Classique concours
+
+Q: En algèbre relationnelle, la sélection (restriction) permet de :
+D: 2
++ Choisir des lignes selon une condition
+- Choisir des colonnes
+- Joindre deux tables
+- Trier une table
+E: Selection σ = rows (WHERE). Projection π = columns (SELECT col). Join ⋈ combines tables.
+S: Classique concours
+
+Q: En algèbre relationnelle, la projection permet de :
+D: 2
+- Choisir des lignes
++ Choisir des colonnes
+- Faire la somme
+- Supprimer une table
+E: Projection keeps only some attributes (SELECT nom, prenom).
+S: Classique concours
+
+Q: Le dictionnaire de données d'un SGBD (Oracle) contient :
+D: 2
++ Les métadonnées : description des tables, colonnes, utilisateurs, privilèges
+- Les données des utilisateurs uniquement
+- Les traductions des messages d'erreur
+- Les sauvegardes
+E: The data dictionary (USER_TABLES, ALL_TAB_COLUMNS, DBA_USERS…) stores data about the data (metadata). It is read-only for users.
+S: Classique concours
+
+Q: Qu'est-ce qu'une procédure stockée ?
+D: 2
++ Un ensemble d'instructions SQL compilées et enregistrées dans la base, appelées par leur nom
+- Une table temporaire
+- Une sauvegarde de la base
+- Un index
+E: Stored procedures (PL/SQL, T-SQL) reduce network traffic, centralise logic and improve security.
+S: Classique concours
+
+Q: Le langage procédural d'Oracle est :
+D: 2
++ PL/SQL
+- T-SQL
+- PL/pgSQL
+- SQL*Plus
+E: Oracle = PL/SQL, SQL Server = T-SQL (Transact-SQL), PostgreSQL = PL/pgSQL. SQL*Plus is Oracle's command-line client.
+S: Classique concours
+
+Q: Lequel est un SGBD NoSQL ?
+D: 1
++ MongoDB
+- MySQL
+- Oracle Database
+- SQL Server
+E: MongoDB (documents), Redis (key-value), Cassandra (columns), Neo4j (graphs) are NoSQL. The others are relational.
+S: Classique concours
+
+Q: Qu'est-ce qu'un entrepôt de données (data warehouse) ?
+D: 2
++ Une base centralisée de données historiques intégrées, orientée analyse et décision
+- Une base pour les transactions quotidiennes
+- Un serveur de fichiers
+- Un disque dur externe
+E: OLTP = day-to-day transactions. OLAP / data warehouse = analysis, reporting, decision support (Business Intelligence), fed by ETL.
+S: Classique concours
+
+Q: Que signifie ETL ?
+D: 2
++ Extract, Transform, Load
+- Edit, Test, Launch
+- Export, Transfer, Link
+- Enter, Type, List
+E: ETL extracts data from sources, transforms/cleans it, and loads it into the data warehouse.
+S: Classique concours
+
+Q: Qu'est-ce qu'un ORM ?
+D: 2
++ Un outil faisant la correspondance entre objets d'un langage et tables d'une base relationnelle
+- Un type d'index
+- Un protocole réseau
+- Une méthode Merise
+E: ORMs (Hibernate/JPA, Entity Framework, Doctrine, Eloquent) map classes to tables and solve the object-relational impedance mismatch.
+S: Classique concours
+
+Q: Que permet la commande TRUNCATE TABLE ?
+D: 2
++ Supprimer toutes les lignes rapidement en conservant la structure
+- Supprimer la table et sa structure
+- Supprimer certaines lignes avec une condition
+- Renommer la table
+E: TRUNCATE is DDL: fast, no WHERE, resets AUTO_INCREMENT, generally can't be rolled back (in Oracle/MySQL). DELETE is DML, row by row, with WHERE and rollback.
+S: Classique concours
+
+Q: Qu'est-ce qu'une sauvegarde à chaud (hot backup) ?
+D: 2
++ Une sauvegarde réalisée pendant que la base reste en service
+- Une sauvegarde après arrêt de la base
+- Une sauvegarde sur un disque chaud
+- La copie du BIOS
+E: Hot backup = database online (Oracle RMAN in ARCHIVELOG mode, mysqldump --single-transaction). Cold backup = database stopped.
+S: Classique concours
+
+Q: Quel outil en ligne de commande exporte une base MySQL en fichier SQL ?
+D: 2
++ mysqldump
+- mysqlexport
+- sqlplus
+- pg_dump
+E: mysqldump -u root -p base > base.sql. pg_dump is PostgreSQL's equivalent; sqlplus is Oracle's client.
+S: Classique concours
+
+Q: Un niveau d'isolation qui empêche les « lectures sales » (dirty reads) est :
+D: 3
++ READ COMMITTED
+- READ UNCOMMITTED
+- NO LOCK
+- WRITE ONLY
+E: Isolation levels from weakest to strongest: READ UNCOMMITTED (dirty reads possible) < READ COMMITTED < REPEATABLE READ (MySQL InnoDB default) < SERIALIZABLE.
+S: Classique concours
+
+Q: Une transaction lit deux fois la même ligne et obtient deux valeurs différentes, car une autre transaction l'a modifiée entre-temps. Ce phénomène s'appelle :
+D: 3
++ Une lecture non répétable
+- Une lecture sale
+- Une lecture fantôme
+- Un interblocage
+E: Dirty read = reading uncommitted data. Non-repeatable read = the same row changes between two reads. Phantom read = new ROWS appear between two runs of the same query.
+S: Classique concours
+
+Q: Une « lecture fantôme » (phantom read) se produit quand :
+D: 3
++ De nouvelles lignes apparaissent entre deux exécutions de la même requête dans une transaction
+- On lit une donnée non encore validée
+- Deux transactions se bloquent mutuellement
+- Une table est supprimée pendant la lecture
+E: Example: SELECT COUNT(*) gives 10, another transaction INSERTs and commits, the same SELECT now gives 11. Only SERIALIZABLE fully prevents it.
+S: Classique concours
+
+Q: Quel est le niveau d'isolation le plus strict ?
+D: 2
++ SERIALIZABLE
+- READ COMMITTED
+- REPEATABLE READ
+- READ UNCOMMITTED
+E: SERIALIZABLE makes transactions behave as if they ran one after another: safest, but slowest. READ UNCOMMITTED is the weakest.
+S: Classique concours
+
+Q: Une clé candidate est :
+D: 3
++ Un ensemble minimal d'attributs qui identifie chaque ligne et pourrait servir de clé primaire
+- Une clé étrangère
+- Une clé qui accepte les doublons
+- Un index secondaire
+E: A table may have several candidate keys (e.g. numEtudiant and CIN). One is chosen as the primary key; the others are alternate keys (often declared UNIQUE).
+S: Classique concours
+
+Q: Une clé composée (composite) est :
+D: 1
++ Une clé formée de plusieurs colonnes
+- Une clé chiffrée
+- Une clé étrangère multiple
+- Une clé auto-incrémentée
+E: Example: LIGNE_COMMANDE(numCmd, idProduit) has a primary key made of two columns together.
+S: Classique concours
+
+Q: En algèbre relationnelle, la jointure naturelle relie deux tables :
+D: 3
++ Sur les colonnes qui portent le même nom
+- Sans aucune condition
+- Uniquement sur les clés primaires
+- Sur toutes les colonnes, même de noms différents
+E: NATURAL JOIN automatically joins on every column with the same name and keeps one copy of each. Dangerous if two unrelated columns share a name (e.g. "nom").
+S: Classique concours
+
+Q: Quelle opération d'algèbre relationnelle donne les lignes de R qui ne sont pas dans S ?
+D: 2
++ La différence
+- L'union
+- L'intersection
+- Le produit cartésien
+E: R − S = difference (EXCEPT / MINUS in SQL). R ∪ S = union, R ∩ S = intersection.
+S: Classique concours
+
+Q: À quoi sert le journal des transactions (log, redo log) d'un SGBD ?
+D: 2
++ À restaurer la base après une panne en rejouant ou annulant les transactions
+- À stocker les mots de passe des utilisateurs
+- À accélérer les requêtes SELECT
+- À remplacer les index
+E: Every change is written to the log first (write-ahead logging). After a crash the DBMS replays committed work and undoes uncommitted work: that is how Durability and Atomicity are guaranteed.
+S: Classique concours
+
+Q: Une base de données répartie (distribuée) est :
+D: 2
++ Une base dont les données sont stockées sur plusieurs sites reliés par un réseau
+- Une base sans index
+- Une base en lecture seule
+- Forcément une base NoSQL
+E: The data is split or replicated across several servers, but users see one logical database.
+S: Classique concours
+
+Q: Quel est le rôle d'un DBA (administrateur de base de données) ?
+D: 1
++ Installer, sauvegarder, sécuriser et optimiser la base de données
+- Développer les pages web du site
+- Réparer le matériel informatique
+- Gérer la paie du personnel
+E: The DBA manages installation, users and rights, backups and restores, performance tuning and monitoring.
+S: Classique concours
+
+Q: Une contrainte NOT NULL :
+D: 1
++ Oblige une colonne à toujours contenir une valeur
+- Interdit les doublons
+- Crée automatiquement un index
+- Ajoute une clé étrangère
+E: NOT NULL = mandatory value. UNIQUE = no duplicates. PRIMARY KEY = both.
+S: Classique concours
+
+Q: Que signifie ON DELETE SET NULL sur une clé étrangère ?
+D: 2
++ Supprimer la ligne parente met la clé étrangère des lignes enfants à NULL
+- Supprimer le parent supprime aussi les enfants
+- Il est interdit de supprimer le parent
+- La table enfant est supprimée
+E: CASCADE deletes the children, SET NULL keeps them but cuts the link, RESTRICT / NO ACTION refuses the deletion.
+S: Classique concours
+
+Q: Que signifie ON DELETE RESTRICT (ou NO ACTION) ?
+D: 2
++ On ne peut pas supprimer une ligne parente qui a encore des lignes enfants
+- Les lignes enfants sont supprimées
+- Les clés étrangères deviennent NULL
+- Aucune vérification n'est faite
+E: It is the default behaviour: the DBMS raises an error to protect referential integrity.
+S: Classique concours
+
+Q: L'indépendance physique des données dans un SGBD signifie :
+D: 3
++ On peut modifier l'organisation physique du stockage sans modifier les programmes
+- Les données sont stockées sur plusieurs disques
+- Les données sont chiffrées
+- Chaque utilisateur possède sa propre base
+E: ANSI/SPARC 3 levels: external (views), conceptual (schema), internal (storage). Physical independence = change indexes, files or disks without touching applications. Logical independence = change the schema without touching external views.
+S: Classique concours

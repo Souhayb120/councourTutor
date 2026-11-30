@@ -1,0 +1,21 @@
+{
+  "name": "qcm-concours-informatique",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "data": "python build.py",
+    "dev": "python build.py && vite",
+    "build": "python build.py && vite build",
+    "preview": "vite preview",
+    "test": "node src/quiz.test.js"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.2.0",
+    "vite": "^7.3.8"
+  }
+}

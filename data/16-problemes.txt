@@ -1,0 +1,710 @@
+@id problemes
+@name Problèmes types (cas pratiques)
+@icon 🧩
+@desc Études de cas comme à l'écrit : algorithmes à écrire, SQL sur un schéma, données, sous-réseaux, Merise, Java
+
+Q: [Cas DGSN 2011 — saisie contrôlée] On veut demander un nombre compris entre 1 et 3 jusqu'à ce que la réponse convienne. Quelle version est correcte ?
+D: 1
+```
+Version 1 :  Lire n
+             Tant que n < 1 OU n > 3
+                 Lire n
+             FinTantQue
+
+Version 2 :  Lire n
+             Tant que n < 1 ET n > 3
+                 Lire n
+             FinTantQue
+
+Version 3 :  Répéter
+                 Lire n
+             Jusqu'à n < 1 OU n > 3
+
+Version 4 :  Lire n
+             Si n < 1 OU n > 3 Alors Lire n
+```
++ La version 1
+- La version 2
+- La version 3
+- La version 4
+E: Keep asking WHILE the answer is invalid: invalid = n < 1 OR n > 3. Version 2 uses AND, which is never true (a number can't be both < 1 and > 3), so it never asks again. Version 3 stops as soon as the answer is INVALID (reversed). Version 4 re-asks only once: a "Si" is not a loop.
+S: DGSN 2011 (adapté)
+
+Q: [Cas DGSN 2011 — saisie avec message] On demande un nombre entre 10 et 20 jusqu'à ce que la réponse convienne ; si le nombre est supérieur à 20 on affiche « Plus petit ! », s'il est inférieur à 10 « Plus grand ! ». Quelle version est correcte ?
+D: 2
+```
+Version 1 :  Répéter
+                 Lire n
+                 Si n > 20 Alors Ecrire("Plus petit !")
+                 Sinon Si n < 10 Alors Ecrire("Plus grand !")
+             Jusqu'à n >= 10 ET n <= 20
+
+Version 2 :  Répéter
+                 Lire n
+                 Si n > 20 Alors Ecrire("Plus grand !")
+                 Sinon Si n < 10 Alors Ecrire("Plus petit !")
+             Jusqu'à n >= 10 ET n <= 20
+
+Version 3 :  Répéter
+                 Lire n
+                 Si n > 20 Alors Ecrire("Plus petit !")
+                 Sinon Si n < 10 Alors Ecrire("Plus grand !")
+             Jusqu'à n < 10 OU n > 20
+
+Version 4 :  Lire n
+             Si n > 20 Alors Ecrire("Plus petit !")
+             Sinon Ecrire("Plus grand !")
+```
++ La version 1
+- La version 2
+- La version 3
+- La version 4
+E: If n is too big, the user must enter something SMALLER ("Plus petit !"). Version 2 swaps the messages. Version 3 stops when the number is invalid. Version 4 has no loop and says "Plus grand !" even for a correct number. "Répéter … Jusqu'à" stops when the condition becomes TRUE, so the condition must describe a VALID answer.
+S: DGSN 2011 (adapté)
+
+Q: [Cas DGSN 2011 — les dix nombres suivants] L'utilisateur saisit un nombre n ; le programme doit afficher les dix nombres suivants (pour 17 : de 18 à 27). Quelle boucle est correcte ?
+D: 1
++ Pour i ← n + 1 à n + 10 : Ecrire(i)
+- Pour i ← n à n + 10 : Ecrire(i)
+- Pour i ← n + 1 à n + 9 : Ecrire(i)
+- Pour i ← 1 à 10 : Ecrire(i)
+E: For n = 17 we need 18 to 27: start at n + 1 and end at n + 10 (10 values). "n à n + 10" prints 11 numbers starting with 17; "n + 1 à n + 9" prints only 9; "1 à 10" ignores n.
+S: DGSN 2011 (adapté)
+
+Q: [Cas DGSN 2011 — table de multiplication] Pour n = 7, on veut afficher « 7 x 1 = 7 » jusqu'à « 7 x 10 = 70 ». Quelle instruction mettre dans la boucle « Pour i ← 1 à 10 » ?
+D: 1
++ Ecrire(n, " x ", i, " = ", n * i)
+- Ecrire(n, " x ", i, " = ", n + i)
+- Ecrire(i, " x ", i, " = ", i * i)
+- Ecrire(n, " x ", n, " = ", n * n)
+E: The loop variable i goes from 1 to 10 and the fixed number is n: each line shows n × i and its product. n + i is an addition; i * i is a square table.
+S: DGSN 2011 (adapté)
+
+Q: [Cas DGSN 2011 — somme jusqu'à n] On veut afficher UNIQUEMENT le résultat de 1 + 2 + … + n (pour n = 5 : 15). Quelle version est correcte ?
+D: 2
+```
+Version 1 :  S ← 0
+             Pour i ← 1 à n
+                 S ← S + i
+             FinPour
+             Ecrire(S)
+
+Version 2 :  S ← 0
+             Pour i ← 1 à n
+                 S ← S + i
+                 Ecrire(S)
+             FinPour
+
+Version 3 :  S ← 1
+             Pour i ← 1 à n
+                 S ← S + i
+             FinPour
+             Ecrire(S)
+
+Version 4 :  S ← 0
+             Pour i ← 1 à n - 1
+                 S ← S + i
+             FinPour
+             Ecrire(S)
+```
++ La version 1
+- La version 2
+- La version 3
+- La version 4
+E: An accumulator starts at 0 (neutral for addition), the loop covers 1..n, and the result is displayed ONCE after the loop. Version 2 prints every partial sum; version 3 starts at 1 (gives 16); version 4 forgets n (gives 10).
+S: DGSN 2011 (adapté)
+
+Q: [Cas DGSN 2011 — catégories d'âge] Poussin : 6 à 7 ans, Pupille : 8 à 9 ans, Minime : 10 à 11 ans, Cadet : 12 ans et plus. Que donne cet algorithme pour un enfant de 9 ans ?
+D: 1
+```
+Lire age
+Si age >= 12 Alors Ecrire("Cadet")
+Sinon Si age >= 10 Alors Ecrire("Minime")
+Sinon Si age >= 8 Alors Ecrire("Pupille")
+Sinon Si age >= 6 Alors Ecrire("Poussin")
+FinSi
+```
++ Pupille
+- Poussin
+- Minime
+- Rien
+E: 9 >= 12? no. 9 >= 10? no. 9 >= 8? yes → "Pupille", and the following tests are skipped (Sinon). Testing from the biggest threshold down is the classic correct approach.
+S: DGSN 2011 (adapté)
+
+Q: [Cas DGSN 2011 — catégories d'âge] Poussin : 6 à 7 ans, Pupille : 8 à 9 ans, Minime : 10 à 11 ans, Cadet : 12 ans et plus. Laquelle de ces versions est FAUSSE ?
+D: 2
+```
+Version 1 :  Si age >= 12 Alors "Cadet" Sinon Si age >= 10 Alors "Minime"
+             Sinon Si age >= 8 Alors "Pupille" Sinon Si age >= 6 Alors "Poussin"
+
+Version 2 :  Si age >= 6 Alors "Poussin" Sinon Si age >= 8 Alors "Pupille"
+             Sinon Si age >= 10 Alors "Minime" Sinon Si age >= 12 Alors "Cadet"
+
+Version 3 :  Si age >= 6 ET age <= 7 Alors "Poussin"
+             Si age >= 8 ET age <= 9 Alors "Pupille"
+             Si age >= 10 ET age <= 11 Alors "Minime"
+             Si age >= 12 Alors "Cadet"
+```
+- La version 1
++ La version 2
+- La version 3
+E: Version 2 tests ">= 6" first: every child aged 6 or more (even 15) gets "Poussin" and the other branches are never reached. Version 3 is correct too (independent tests on closed intervals). The exam asked "Peut-on concevoir plusieurs algorithmes équivalents ?": yes.
+S: DGSN 2011 (adapté)
+
+Q: [Cas DGSN 2011 — météo des plages] Règles : vent > 7 → « baignade interdite » ; vent > 5 et ≤ 7 → « baignade déconseillée » ; sinon : Tair ≥ 30 et Teau ≥ 20 → « très agréable », Tair ≥ 30 et Teau < 15 → « risque d'hydrocution », Tair < 10 et Teau ≥ 20 → « attention à la sortie de l'eau », Tair < 10 et Teau < 10 → « bain du 1er janvier ? ». Qu'affiche-t-on pour Tair = 32, Teau = 12, vent = 4 ?
+D: 2
++ Risque d'hydrocution
+- Baignade très agréable
+- Baignade déconseillée
+- Rien
+E: Wind 4 is not > 5, so we go to the temperature rules. Tair 32 ≥ 30 and Teau 12 < 15 → "Risque d'hydrocution".
+S: DGSN 2011 (adapté)
+
+Q: [Cas DGSN 2011 — météo des plages] Règles : vent > 7 → « baignade interdite » ; vent > 5 et ≤ 7 → « baignade déconseillée » ; sinon : Tair ≥ 30 et Teau ≥ 20 → « très agréable », Tair ≥ 30 et Teau < 15 → « risque d'hydrocution », Tair < 10 et Teau ≥ 20 → « attention à la sortie de l'eau », Tair < 10 et Teau < 10 → « bain du 1er janvier ? ». Qu'affiche-t-on pour Tair = 35, Teau = 25, vent = 7 ?
+D: 2
++ Baignade déconseillée
+- Baignade interdite
+- Baignade très agréable
+- Rien
+E: The wind rules are tested FIRST. Wind 7 is not > 7, but it is > 5 and ≤ 7 → "déconseillée", even though the temperatures are perfect. The order of tests matters.
+S: DGSN 2011 (adapté)
+
+Q: [Cas DGSN 2011 — météo des plages] Règles : vent > 7 → « baignade interdite » ; vent > 5 et ≤ 7 → « baignade déconseillée » ; sinon : Tair ≥ 30 et Teau ≥ 20 → « très agréable », Tair ≥ 30 et Teau < 15 → « risque d'hydrocution », Tair < 10 et Teau ≥ 20 → « attention à la sortie de l'eau », Tair < 10 et Teau < 10 → « bain du 1er janvier ? ». Qu'affiche-t-on pour Tair = 25, Teau = 18, vent = 3 ?
+D: 3
++ Rien : aucun cas n'est prévu pour ces valeurs
+- Baignade très agréable
+- Risque d'hydrocution
+- Attention à la sortie de l'eau
+E: Tair = 25 is neither ≥ 30 nor < 10, so none of the four temperature rules applies. Always test "middle" values: specifications often forget cases, and the exam rewards noticing it.
+S: DGSN 2011 (adapté)
+
+Q: [Cas SQL — notes d'une promotion] ETUDIANT(NumEtudiant, Nom, Prenom), MATIERE(CodeMat, LibelleMat, CoeffMat), EVALUER(#NumEtudiant, #CodeMat, DateEval, Note). Quelle requête donne le nombre total d'étudiants ?
+D: 1
++ SELECT COUNT(*) FROM ETUDIANT
+- SELECT COUNT(*) FROM EVALUER
+- SELECT SUM(NumEtudiant) FROM ETUDIANT
+- SELECT COUNT(Nom) FROM ETUDIANT GROUP BY Nom
+E: Students are the rows of ETUDIANT. EVALUER has one row per mark, so it counts marks, not students. GROUP BY Nom returns one count per name (and merges homonyms).
+S: DGSN 2011
+
+Q: [Cas SQL — notes d'une promotion] ETUDIANT(NumEtudiant, Nom, Prenom), MATIERE(CodeMat, LibelleMat, CoeffMat), EVALUER(#NumEtudiant, #CodeMat, DateEval, Note). Quelle requête donne la note la plus haute et la note la plus basse ?
+D: 1
++ SELECT MAX(Note), MIN(Note) FROM EVALUER
+- SELECT Note FROM EVALUER ORDER BY Note
+- SELECT MAX(Note), MIN(Note) FROM EVALUER GROUP BY NumEtudiant
+- SELECT TOP(Note), BOTTOM(Note) FROM EVALUER
+E: Without GROUP BY, an aggregate works on the whole table: one row with the global max and min. With GROUP BY NumEtudiant you get the max and min PER student.
+S: DGSN 2011
+
+Q: [Cas SQL — notes d'une promotion] ETUDIANT(NumEtudiant, Nom, Prenom), MATIERE(CodeMat, LibelleMat, CoeffMat), EVALUER(#NumEtudiant, #CodeMat, DateEval, Note). Quelle requête donne les notes de chaque étudiant dans chacune des matières ?
+D: 2
++ SELECT E.Nom, M.LibelleMat, V.Note FROM ETUDIANT E JOIN EVALUER V ON V.NumEtudiant = E.NumEtudiant JOIN MATIERE M ON M.CodeMat = V.CodeMat
+- SELECT Nom, LibelleMat, Note FROM ETUDIANT, MATIERE, EVALUER
+- SELECT Nom, Note FROM ETUDIANT JOIN EVALUER ON ETUDIANT.NumEtudiant = EVALUER.NumEtudiant GROUP BY Nom
+- SELECT * FROM EVALUER WHERE Note IS NOT NULL
+E: EVALUER is the link table: join it to ETUDIANT (on NumEtudiant) and to MATIERE (on CodeMat). Without join conditions you get a cartesian product (every student × every subject × every mark).
+S: DGSN 2011
+
+Q: [Cas SQL — notes d'une promotion] ETUDIANT(NumEtudiant, Nom, Prenom), MATIERE(CodeMat, LibelleMat, CoeffMat), EVALUER(#NumEtudiant, #CodeMat, DateEval, Note). Quelle requête donne la moyenne par matière ?
+D: 2
++ SELECT M.LibelleMat, AVG(V.Note) FROM EVALUER V JOIN MATIERE M ON M.CodeMat = V.CodeMat GROUP BY M.LibelleMat
+- SELECT M.LibelleMat, AVG(V.Note) FROM EVALUER V JOIN MATIERE M ON M.CodeMat = V.CodeMat
+- SELECT LibelleMat, SUM(Note) FROM MATIERE GROUP BY LibelleMat
+- SELECT AVG(Note) FROM EVALUER WHERE CodeMat = CodeMat
+E: "Par matière" = GROUP BY the subject. Without GROUP BY, mixing LibelleMat and AVG is an error. SUM is not an average, and MATIERE has no Note column.
+S: DGSN 2011
+
+Q: [Cas SQL — notes d'une promotion] ETUDIANT(NumEtudiant, Nom, Prenom), MATIERE(CodeMat, LibelleMat, CoeffMat), EVALUER(#NumEtudiant, #CodeMat, DateEval, Note). Quelle requête donne la moyenne générale de chaque étudiant EN TENANT COMPTE des coefficients ?
+D: 3
++ SELECT V.NumEtudiant, SUM(V.Note * M.CoeffMat) / SUM(M.CoeffMat) FROM EVALUER V JOIN MATIERE M ON M.CodeMat = V.CodeMat GROUP BY V.NumEtudiant
+- SELECT NumEtudiant, AVG(Note) FROM EVALUER GROUP BY NumEtudiant
+- SELECT V.NumEtudiant, AVG(V.Note * M.CoeffMat) FROM EVALUER V JOIN MATIERE M ON M.CodeMat = V.CodeMat GROUP BY V.NumEtudiant
+- SELECT V.NumEtudiant, SUM(V.Note) / COUNT(M.CoeffMat) FROM EVALUER V JOIN MATIERE M ON M.CodeMat = V.CodeMat
+E: A weighted average = Σ(note × coeff) / Σ(coeff). AVG(Note) ignores the coefficients. AVG(Note × Coeff) divides by the number of marks instead of the sum of coefficients. The last one has no GROUP BY.
+S: DGSN 2011 (adapté)
+
+Q: [Cas SQL — notes d'une promotion] ETUDIANT(NumEtudiant, Nom, Prenom), MATIERE(CodeMat, LibelleMat, CoeffMat), EVALUER(#NumEtudiant, #CodeMat, DateEval, Note). (Moyenne simple, sans coefficients.) Quels étudiants ont une moyenne supérieure ou égale à la moyenne de la promotion ?
+D: 3
++ SELECT NumEtudiant FROM EVALUER GROUP BY NumEtudiant HAVING AVG(Note) >= (SELECT AVG(Note) FROM EVALUER)
+- SELECT NumEtudiant FROM EVALUER WHERE AVG(Note) >= (SELECT AVG(Note) FROM EVALUER) GROUP BY NumEtudiant
+- SELECT NumEtudiant FROM EVALUER WHERE Note >= (SELECT AVG(Note) FROM EVALUER)
+- SELECT NumEtudiant, AVG(Note) FROM EVALUER HAVING AVG(Note) >= AVG(Note)
+E: Compare each student's average (GROUP BY + HAVING) with the class average (a subquery). AVG is forbidden in WHERE. The third option compares individual MARKS, not averages: a student with one good mark would appear.
+S: DGSN 2011
+
+Q: [Cas SQL — notes d'une promotion] ETUDIANT(NumEtudiant, Nom, Prenom), MATIERE(CodeMat, LibelleMat, CoeffMat), EVALUER(#NumEtudiant, #CodeMat, DateEval, Note). Quelle requête donne les étudiants qui n'ont encore aucune note ?
+D: 2
++ SELECT Nom FROM ETUDIANT WHERE NumEtudiant NOT IN (SELECT NumEtudiant FROM EVALUER)
+- SELECT Nom FROM ETUDIANT WHERE NumEtudiant IN (SELECT NumEtudiant FROM EVALUER)
+- SELECT Nom FROM ETUDIANT E JOIN EVALUER V ON V.NumEtudiant = E.NumEtudiant WHERE Note IS NULL
+- SELECT Nom FROM EVALUER WHERE Note = 0
+E: "Aucune note" = no row at all in EVALUER → NOT IN (or NOT EXISTS, or LEFT JOIN … WHERE V.NumEtudiant IS NULL). An inner join only keeps students who DO have rows.
+S: Classique concours
+
+Q: [Cas SQL — calcul sur données] EVALUER contient : (étudiant 1, M1, 12), (1, M2, 16), (2, M1, 8), (2, M2, 10), (3, M1, 15). Quel est le résultat de la requête ?
+D: 3
+```
+SELECT NumEtudiant, AVG(Note) FROM EVALUER
+GROUP BY NumEtudiant
+HAVING AVG(Note) >= 10;
+```
++ Étudiant 1 (14) et étudiant 3 (15)
+- Étudiants 1, 2 et 3
+- Étudiant 3 seulement
+- Étudiant 1 (14), étudiant 2 (9) et étudiant 3 (15)
+E: Averages: student 1 = (12 + 16) / 2 = 14; student 2 = (8 + 10) / 2 = 9; student 3 = 15. HAVING keeps averages ≥ 10 → students 1 and 3.
+S: Classique concours
+
+Q: [Cas Finances — personnel] SERVICE : (1, Info), (2, RH), (3, Compta). EMPLOYE(id, nom, salaire, id_service) : (1, Amine, 8000, 1), (2, Sara, 9000, 1), (3, Omar, 6000, 2), (4, Nadia, 7000, NULL). Que retourne la requête ?
+D: 1
+```
+SELECT COUNT(*) FROM EMPLOYE WHERE id_service = 1;
+```
++ 2
+- 1
+- 3
+- 4
+E: Only Amine and Sara have id_service = 1.
+S: Classique concours (style Finances 2014)
+
+Q: [Cas Finances — personnel] SERVICE : (1, Info), (2, RH), (3, Compta). EMPLOYE(id, nom, salaire, id_service) : (1, Amine, 8000, 1), (2, Sara, 9000, 1), (3, Omar, 6000, 2), (4, Nadia, 7000, NULL). Que retourne la requête ?
+D: 2
+```
+SELECT AVG(salaire) FROM EMPLOYE;
+```
++ 7500
+- 7666,67
+- 8500
+- 30000
+E: (8000 + 9000 + 6000 + 7000) / 4 = 30000 / 4 = 7500. Nadia's NULL service does not matter: only salaire is averaged, and her salary is not NULL.
+S: Classique concours (style Finances 2014)
+
+Q: [Cas Finances — personnel] SERVICE : (1, Info), (2, RH), (3, Compta). EMPLOYE(id, nom, salaire, id_service) : (1, Amine, 8000, 1), (2, Sara, 9000, 1), (3, Omar, 6000, 2), (4, Nadia, 7000, NULL). Combien de lignes retourne la requête ?
+D: 3
+```
+SELECT e.nom, s.libelle
+FROM EMPLOYE e JOIN SERVICE s ON e.id_service = s.id;
+```
++ 3
+- 4
+- 12
+- 2
+E: An inner join drops Nadia (id_service NULL matches nothing) and shows no row for Compta (nobody there): Amine–Info, Sara–Info, Omar–RH → 3 rows.
+S: Classique concours (style Finances 2014)
+
+Q: [Cas Finances — personnel] SERVICE : (1, Info), (2, RH), (3, Compta). EMPLOYE(id, nom, salaire, id_service) : (1, Amine, 8000, 1), (2, Sara, 9000, 1), (3, Omar, 6000, 2), (4, Nadia, 7000, NULL). Quel est le résultat ?
+D: 3
+```
+SELECT s.libelle, COUNT(e.id)
+FROM SERVICE s LEFT JOIN EMPLOYE e ON e.id_service = s.id
+GROUP BY s.libelle;
+```
++ Info 2, RH 1, Compta 0
+- Info 2, RH 1
+- Info 2, RH 1, Compta 1
+- Info 2, RH 1, Compta 0, NULL 1
+E: LEFT JOIN keeps every service, even Compta with no employee (its e.* columns are NULL). COUNT(e.id) ignores NULL → 0. With COUNT(*) Compta would show 1. Nadia has no service, so she belongs to no group (she would need a RIGHT or FULL join).
+S: Classique concours (style Finances 2014)
+
+Q: [Cas Finances — personnel] SERVICE : (1, Info), (2, RH), (3, Compta). EMPLOYE(id, nom, salaire, id_service) : (1, Amine, 8000, 1), (2, Sara, 9000, 1), (3, Omar, 6000, 2), (4, Nadia, 7000, NULL). Que retourne la requête ?
+D: 2
+```
+SELECT nom FROM EMPLOYE
+WHERE salaire > (SELECT AVG(salaire) FROM EMPLOYE);
+```
++ Amine et Sara
+- Sara seulement
+- Amine, Sara et Nadia
+- Omar et Nadia
+E: The average is 7500. Salaries above it: Amine 8000 and Sara 9000. Nadia (7000) and Omar (6000) are below.
+S: Classique concours (style Finances 2014)
+
+Q: [Cas algorithme — tableau] tab = [3, 8, 5, 12, 7] (indices 0 à 4), c ← 0. Dans la boucle « Pour k ← 0 à 4 », on exécute : Si tab[k] > 6 Alors c ← c + 1. Que vaut c ?
+D: 2
++ 3
+- 2
+- 4
+- 12
+E: Values greater than 6: 8, 12 and 7 → c = 3. (Strictly greater, so a 6 would not count.)
+S: Classique concours (style Équipement 2016)
+
+Q: [Cas algorithme — tableau] tab = [3, 8, 5, 12, 7]. Dans « Pour k ← 0 à 4 » on exécute : Si k mod 2 = 1 Alors tab[k] ← 0. Que devient tab ?
+D: 3
++ [3, 0, 5, 0, 7]
+- [0, 8, 0, 12, 0]
+- [3, 8, 5, 12, 7]
+- [0, 0, 0, 0, 0]
+E: The test is on the INDEX: k = 1 and k = 3 are odd, so tab[1] and tab[3] become 0. If the test were on the value (tab[k] mod 2), the odd VALUES 3, 5, 7 would be zeroed.
+S: Classique concours (style Équipement 2016)
+
+Q: [Cas algorithme — tableau] tab = [3, 8, 5, 12, 7]. On exécute « Pour k ← 0 à 3 : tab[k] ← tab[k + 1] ». Que devient tab ?
+D: 3
++ [8, 5, 12, 7, 7]
+- [7, 3, 8, 5, 12]
+- [8, 5, 12, 7, 3]
+- [3, 3, 8, 5, 12]
+E: Each cell takes the value of the next one: everything shifts LEFT by one; the first value (3) is lost and the last cell keeps its old value (7). This is how you delete an element from an array.
+S: Classique concours (style Finances 2014)
+
+Q: [Cas réseau — découpage] Une entreprise possède le réseau 192.168.20.0/24 et veut 6 sous-réseaux de même taille. Combien de bits faut-il emprunter ?
+D: 2
++ 3
+- 2
+- 6
+- 4
+E: Borrowing n bits gives 2^n subnets: 2^2 = 4 is not enough, 2^3 = 8 ≥ 6. So 3 bits.
+S: Classique concours
+
+Q: [Cas réseau — découpage] Le réseau 192.168.20.0/24 est découpé en 6 sous-réseaux de même taille. Quel est le nouveau masque ?
+D: 3
++ 255.255.255.224 (/27)
+- 255.255.255.192 (/26)
+- 255.255.255.240 (/28)
+- 255.255.255.248 (/29)
+E: 24 + 3 borrowed bits = /27. 3 bits in the last octet = 128 + 64 + 32 = 224.
+S: Classique concours
+
+Q: [Cas réseau — découpage] Le réseau 192.168.20.0/24 est découpé en sous-réseaux /27. Combien d'hôtes par sous-réseau ?
+D: 3
++ 30
+- 32
+- 62
+- 6
+E: 32 − 27 = 5 host bits → 2^5 = 32 addresses, minus network and broadcast = 30 hosts.
+S: Classique concours
+
+Q: [Cas réseau — découpage] Le réseau 192.168.20.0/24 est découpé en sous-réseaux /27. Quelle est l'adresse du 3e sous-réseau (le 1er étant 192.168.20.0) ?
+D: 3
++ 192.168.20.64
+- 192.168.20.96
+- 192.168.20.32
+- 192.168.20.3
+E: Block size = 256 − 224 = 32. Subnets: 1st = .0, 2nd = .32, 3rd = .64, 4th = .96…
+S: Classique concours
+
+Q: [Cas réseau — découpage] Le réseau 192.168.20.0/24 est découpé en sous-réseaux /27. Quelle est l'adresse de broadcast du 2e sous-réseau ?
+D: 3
++ 192.168.20.63
+- 192.168.20.32
+- 192.168.20.64
+- 192.168.20.255
+E: The 2nd subnet runs from .32 to .63 (the next one starts at .64). Broadcast = last address = .63.
+S: Classique concours
+
+Q: [Cas Java — polymorphisme] Qu'affiche ce programme ?
+D: 3
+```
+class A { void f() { System.out.print("A"); } }
+class B extends A { void f() { System.out.print("B"); } }
+
+A a = new B();
+a.f();
+```
++ B
+- A
+- AB
+- Erreur de compilation
+E: The variable type is A, but the OBJECT is a B. With overriding, Java calls the method of the real object (dynamic binding) → "B". That is polymorphism.
+S: Classique concours
+
+Q: [Cas Java — compteur statique] Qu'affiche ce programme ?
+D: 3
+```
+class C {
+    static int n = 0;
+    C() { n++; }
+}
+new C(); new C(); new C();
+System.out.println(C.n);
+```
++ 3
+- 1
+- 0
+- Erreur de compilation
+E: n is static: ONE counter shared by all objects. Each constructor call increments it → 3. If n were not static, each object would have its own n = 1.
+S: Classique concours
+
+Q: [Cas Java — boucle] Qu'affiche ce programme ?
+D: 3
+```
+for (int i = 0; i < 6; i++) {
+    if (i == 2) continue;
+    if (i == 4) break;
+    System.out.print(i);
+}
+```
++ 013
+- 0123
+- 01345
+- 0134
+E: i = 0 → print 0; i = 1 → print 1; i = 2 → continue (skip the print); i = 3 → print 3; i = 4 → break (leave the loop). Output: 013.
+S: Classique concours
+
+Q: [Cas Merise — école] « Un étudiant s'inscrit dans une seule filière ; une filière regroupe un ou plusieurs étudiants. » Quelles cardinalités pour l'association Étudiant — inscrire — Filière ?
+D: 2
++ Côté Étudiant : 1,1 ; côté Filière : 1,n
+- Côté Étudiant : 1,n ; côté Filière : 1,1
+- Côté Étudiant : 0,n ; côté Filière : 0,n
+- Côté Étudiant : 1,1 ; côté Filière : 1,1
+E: Read from each entity: ONE student → exactly one filière (1,1). ONE filière → one or more students (1,n). Inverting the sides is the most common mistake.
+S: Classique concours
+
+Q: [Cas Merise — école] « Un étudiant s'inscrit dans une seule filière ; une filière regroupe plusieurs étudiants ; un étudiant suit plusieurs modules, un module est suivi par plusieurs étudiants, chaque étudiant obtient une note par module ». Quel MLD est correct ?
+D: 3
++ ETUDIANT(idEtu, nom, #idFiliere), FILIERE(idFiliere, libelle), MODULE(idModule, intitule), SUIVRE(#idEtu, #idModule, note)
+- ETUDIANT(idEtu, nom, #idFiliere, #idModule, note), FILIERE(idFiliere, libelle), MODULE(idModule, intitule)
+- ETUDIANT(idEtu, nom), FILIERE(idFiliere, libelle, #idEtu), MODULE(idModule, intitule, #idEtu, note)
+- ETUDIANT(idEtu, nom), INSCRIRE(#idEtu, #idFiliere), MODULE(idModule, intitule, note)
+E: Student–filière is one-to-many → foreign key idFiliere in ETUDIANT. Student–module is many-to-many with a note → table SUIVRE whose key is (idEtu, idModule) and which carries the note. Putting idModule in ETUDIANT would allow only one module per student.
+S: Classique concours
+
+Q: [Cas Linux — droits] Un script doit être lisible et exécutable par tout le monde, mais modifiable uniquement par son propriétaire. Quelle commande utiliser ?
+D: 2
++ chmod 755 script.sh
+- chmod 777 script.sh
+- chmod 744 script.sh
+- chmod 700 script.sh
+E: Owner rwx = 7; group r-x = 5; others r-x = 5 → 755. 777 lets everyone modify it, 744 removes execution for others, 700 hides it from everyone else.
+S: Classique concours
+
+Q: [Cas projet — PERT] Tâches : A (2 j) ; B (4 j) après A ; C (3 j) après A ; D (2 j) après C ; E (1 j) après B et D. Quelle est la durée minimale du projet et le chemin critique ?
+D: 3
++ 8 jours, chemin A → C → D → E
+- 7 jours, chemin A → B → E
+- 12 jours, toutes les tâches
+- 8 jours, chemin A → B → E
+E: A ends day 2. B ends 2 + 4 = 6. C ends 2 + 3 = 5, D ends 5 + 2 = 7. E waits for B (6) and D (7): it starts day 7 and ends day 8. The longest path A → C → D → E (2 + 3 + 2 + 1 = 8) is critical; B has 1 day of slack.
+S: Classique concours
+
+Q: [Cas Intérieur 2012 — réseau d'entreprise] Une entreprise de 160 personnes est répartie en 4 divisions autonomes ; aucune communication « logique » entre divisions n'est autorisée, mais toutes partagent des serveurs communs. Quelle solution permet d'isoler les divisions tout en gardant les mêmes switchs ?
+D: 2
++ Créer un VLAN par division et router (ou filtrer) l'accès vers un VLAN de serveurs communs
+- Mettre toutes les machines dans un seul réseau /24
+- Remplacer les switchs par des hubs
+- Donner une adresse IP publique à chaque poste
+E: VLANs split one physical switch into separate broadcast domains: each division is isolated at layer 2. A router or layer-3 switch (with ACLs / firewall) then lets each VLAN reach only the shared-server VLAN. Hubs would make things worse (one collision domain).
+S: Intérieur 2012 (ingénieurs, adapté)
+
+Q: [Cas Intérieur 2012 — découpage] Le réseau de l'entreprise est 10.10.10.0 avec le masque 255.255.255.0. Combien de sous-réseaux d'au moins 40 machines peut-on créer au maximum ?
+D: 3
++ 4
+- 6
+- 2
+- 8
+E: 40 machines need 6 host bits (2^6 − 2 = 62 ≥ 40; 5 bits would give only 30). 8 − 6 = 2 bits left for subnets → 2^2 = 4 subnets of /26.
+S: Intérieur 2012 (ingénieurs)
+
+Q: [Cas Intérieur 2012 — découpage] Le réseau 10.10.10.0/24 est découpé en sous-réseaux d'au moins 40 machines (le plus de sous-réseaux possible). Combien de machines peut-on avoir dans chaque sous-réseau ?
+D: 3
++ 62
+- 40
+- 64
+- 30
+E: Each subnet is a /26: 2^6 = 64 addresses minus network and broadcast = 62 usable hosts.
+S: Intérieur 2012 (ingénieurs)
+
+Q: [Cas Intérieur 2012 — découpage] Le réseau 10.10.10.0/24 est découpé en 4 sous-réseaux /26. Quelles sont leurs adresses réseau ?
+D: 3
++ 10.10.10.0, 10.10.10.64, 10.10.10.128, 10.10.10.192
+- 10.10.10.0, 10.10.10.40, 10.10.10.80, 10.10.10.120
+- 10.10.10.1, 10.10.10.65, 10.10.10.129, 10.10.10.193
+- 10.10.10.0, 10.10.10.62, 10.10.10.124, 10.10.10.186
+E: /26 → mask 255.255.255.192 → block size 256 − 192 = 64. Subnets start at multiples of 64. The ".1, .65…" addresses are the first HOSTS, not the network addresses.
+S: Intérieur 2012 (ingénieurs)
+
+Q: [Cas Intérieur 2012 — découpage] Le réseau 10.10.10.0/24 est découpé en 4 sous-réseaux /26. Quelle est l'adresse de diffusion du 3e sous-réseau ?
+D: 3
++ 10.10.10.191
+- 10.10.10.192
+- 10.10.10.127
+- 10.10.10.255
+E: The 3rd subnet starts at .128 and the 4th at .192, so the 3rd one ends at .191: that is its broadcast address. (Broadcasts of the 4 subnets: .63, .127, .191, .255.)
+S: Intérieur 2012 (ingénieurs)
+
+Q: [Cas Intérieur 2012 — accès Internet] Tous les utilisateurs de l'entreprise doivent accéder à Internet alors qu'ils ont des adresses privées non routables. Quel mécanisme est dédié à ce problème ?
+D: 1
++ Le NAT (traduction d'adresses, en général PAT / masquerading)
+- Le DHCP
+- Le DNS
+- Les VLAN
+E: NAT on the router/firewall replaces the private source address by the public one (PAT also changes the port so hundreds of users share one public IP) and translates the replies back.
+S: Intérieur 2012 (ingénieurs)
+
+Q: [Cas Intérieur 2012 — shell Unix] Dans la commande « p1 || p2 » où p1 et p2 sont deux processus, p2 sera exécuté si :
+D: 3
+- p1 se termine normalement
++ p1 se termine anormalement (code de retour différent de 0)
+- Quel que soit le code de retour de p1
+E: || means "OR ELSE": p2 runs only if p1 fails. && means "AND THEN": p2 runs only if p1 succeeds (exit code 0). ";" runs p2 in all cases.
+S: Intérieur 2012 (ingénieurs)
+
+Q: [Cas Intérieur 2012 — shell Unix] Une seule de ces commandes est correcte (fichier étant un fichier régulier). Laquelle ?
+D: 3
+- ls < fichier
+- cat | fichier
++ cat < fichier
+- fichier | cat
+E: < feeds a FILE as the standard input of a command: cat < fichier prints it. A pipe | connects two COMMANDS, so "cat | fichier" and "fichier | cat" try to run the file as a program. ls does not read its standard input, so "ls < fichier" ignores the file.
+S: Intérieur 2012 (ingénieurs)
+
+Q: [Cas Intérieur 2012 — élections] Règles : suffrage exprimé (SE) = somme des voix ; seuil d'éligibilité = 6 % du SE ; les listes sous le seuil sont éliminées. Pour 5 sièges, les listes obtiennent A = 4000, B = 2600, C = 2000, D = 1000, E = 400 voix. Quelle(s) liste(s) est (sont) éliminée(s) ?
+D: 2
++ E seulement
+- D et E
+- Aucune
+- C, D et E
+E: SE = 4000 + 2600 + 2000 + 1000 + 400 = 10 000. Threshold = 6 % × 10 000 = 600 votes. Only E (400) is below 600.
+S: Intérieur 2012 (ingénieurs, adapté)
+
+Q: [Cas Intérieur 2012 — élections] Règles : seuil = 6 % du suffrage exprimé ; voix utiles (VU) = somme des voix des listes éligibles ; quotient électoral (QE) = VU / nombre de sièges. Avec 5 sièges et A = 4000, B = 2600, C = 2000, D = 1000, E = 400 voix, que vaut le QE ?
+D: 3
++ 1920
+- 2000
+- 2080
+- 1600
+E: E is eliminated (400 < 600). VU = 4000 + 2600 + 2000 + 1000 = 9600. QE = 9600 / 5 = 1920. Using all 10 000 votes (2000) forgets the elimination.
+S: Intérieur 2012 (ingénieurs, adapté)
+
+Q: [Cas Intérieur 2012 — élections] QE = 1920 pour 5 sièges ; listes éligibles : A = 4000, B = 2600, C = 2000, D = 1000 voix. Premier tour : sièges obtenus = partie entière (voix / QE). Combien de sièges sont distribués à ce premier tour ?
+D: 3
++ 4 (A : 2, B : 1, C : 1, D : 0)
+- 5 (A : 2, B : 1, C : 1, D : 1)
+- 3 (A : 2, B : 1, C : 0, D : 0)
+- 5 (A : 3, B : 1, C : 1, D : 0)
+E: 4000 / 1920 = 2.08 → 2; 2600 / 1920 = 1.35 → 1; 2000 / 1920 = 1.04 → 1; 1000 / 1920 = 0.52 → 0. Total 4 seats, so 1 seat is left for the largest-remainder rule.
+S: Intérieur 2012 (ingénieurs, adapté)
+
+Q: [Cas Intérieur 2012 — élections] QE = 1920, 5 sièges ; après le quotient : A = 2, B = 1, C = 1, D = 0 (voix : A 4000, B 2600, C 2000, D 1000). Le siège restant est attribué au plus fort reste. Quelle est la répartition finale ?
+D: 3
++ A : 2, B : 1, C : 1, D : 1
+- A : 3, B : 1, C : 1, D : 0
+- A : 2, B : 2, C : 1, D : 0
+- A : 2, B : 1, C : 2, D : 0
+E: Remainders = votes − seats × QE: A = 4000 − 3840 = 160; B = 2600 − 1920 = 680; C = 2000 − 1920 = 80; D = 1000 − 0 = 1000. The biggest remainder is D (1000), so D gets the last seat. A small list can win a seat this way.
+S: Intérieur 2012 (ingénieurs, adapté)
+
+Q: [Cas Intérieur 2012 — élections] Dans l'algorithme de répartition des sièges, comment programmer la règle du « plus fort reste » ?
+D: 3
++ Trier les listes par reste décroissant, puis donner 1 siège à chacune dans cet ordre jusqu'à épuisement des sièges restants
+- Donner tous les sièges restants à la liste qui a le plus de voix
+- Diviser les sièges restants à parts égales entre toutes les listes
+- Recommencer le calcul du quotient avec les voix restantes
+E: The rule gives at most ONE extra seat per list, in decreasing order of remainders. In pseudo-code: rest[i] ← voix[i] − nsq[i] × QE, sort the indexes by rest descending, then for k from 1 to the number of remaining seats: nsq[ordre[k]] ← nsq[ordre[k]] + 1.
+S: Intérieur 2012 (ingénieurs, adapté)
+
+Q: [Cas Intérieur 2012 — adressage] Quelle adresse IP peut être utilisée pour un hôte du sous-réseau 200.100.50.0/28 ?
+D: 2
++ 200.100.50.10
+- 200.100.50.110
+- 200.100.50.111
+- 200.100.50.1111
+E: /28 → block 16: this subnet goes from .0 to .15 (hosts .1 to .14). .110 and .111 belong to other subnets, and 1111 is not a valid octet (> 255).
+S: Intérieur 2012 (techniciens)
+
+Q: [Cas Intérieur 2012 — adressage] Combien d'hôtes supporte le sous-réseau 172.16.16.64/30 ?
+D: 2
++ 2 hôtes
+- 1 hôte
+- 3 hôtes
+- 4 hôtes
+E: /30 leaves 2 host bits: 4 addresses (.64 network, .65 and .66 hosts, .67 broadcast). /30 is the classic choice for a link between two routers.
+S: Intérieur 2012 (techniciens)
+
+Q: [Cas Intérieur 2012 — adressage] Soit l'adresse IP 192.168.100.33 et le masque 255.255.255.224. Quelle est l'adresse de broadcast ?
+D: 2
++ 192.168.100.63
+- 192.168.100.255
+- 192.168.255.255
+- 255.255.255.255
+E: Mask .224 → block 32: subnets .0, .32, .64… 33 is in .32 – .63, so the broadcast is 192.168.100.63.
+S: Intérieur 2012 (techniciens)
+
+Q: [Cas Intérieur 2012 — dépannage] Un PC est configuré ainsi : adresse 10.1.1.121, masque 255.255.255.224, passerelle 10.1.1.254, DNS 212.217.0.1. Pourquoi n'arrive-t-il pas à atteindre Internet ?
+D: 3
++ La passerelle par défaut n'est pas dans le même sous-réseau que le PC
+- 10.1.1.121 est une adresse privée interdite sur Internet
+- Le serveur DNS n'est pas configuré
+- Le masque n'est pas un masque de classe A
+E: /27 → block 32: the PC is in 10.1.1.96 – 10.1.1.127. The gateway 10.1.1.254 is outside this range, so the PC can't reach it directly. Private addresses are normal behind NAT, the DNS is configured, and a class A address may use any mask (subnetting).
+S: Intérieur 2012 (techniciens)
+
+Q: [Cas Intérieur 2012 — topologie] Combien de liens faut-il pour relier 5 équipements dans un réseau à topologie maillée complète ?
+D: 2
++ 10
+- 5
+- 20
+- 25
+E: In a full mesh every pair is connected: n(n − 1) / 2 = 5 × 4 / 2 = 10 links. In a star with a central switch, 5 equipments need only 5 links.
+S: Intérieur 2012 (techniciens)
+
+Q: [Cas Intérieur 2012 — tableur] Dans Excel, l'utilisateur tape =3*4 dans la cellule A1. Que contient A1 à l'affichage ?
+D: 1
++ 12
+- 3*4
+- 7
+- Une erreur
+E: The leading "=" makes Excel evaluate a formula: 3 × 4 = 12. Without "=", it would display the text 3*4.
+S: Intérieur 2012 (techniciens)
+
+Q: [Cas Intérieur 2012 — tableur] Dans Excel, que renvoie la formule =2<7 ?
+D: 2
++ VRAI
+- 1
+- FAUX
+- 2<7
+E: A comparison returns a logical value: 2 is less than 7, so VRAI (TRUE).
+S: Intérieur 2012 (techniciens)
+
+Q: [Cas Intérieur 2012 — tableur] A1 contient « Ali ». Que fait la formule ="Bonjour " & A1 ?
+D: 2
++ Elle affiche « Bonjour Ali »
+- Elle affiche « Bonjour A1 »
+- Elle provoque une erreur
+- Elle affiche VRAI
+E: & is the text concatenation operator in Excel (like CONCATENER). A1 is replaced by its content.
+S: Intérieur 2012 (techniciens)
+
+Q: [Cas Justice 2007 — SQL] Quelle instruction crée correctement la table FOURNISSEUR (code, nom, ville) avec code comme clé primaire ?
+D: 1
++ CREATE TABLE FOURNISSEUR (code INT PRIMARY KEY, nom VARCHAR(50), ville VARCHAR(30));
+- NEW TABLE FOURNISSEUR (code INT KEY, nom TEXT, ville TEXT);
+- CREATE FOURNISSEUR TABLE (code PRIMARY KEY INT, nom, ville);
+- INSERT TABLE FOURNISSEUR (code, nom, ville);
+E: Syntax: CREATE TABLE name (column TYPE [constraints], …). Each column needs a type; PRIMARY KEY can follow the column type or be declared at the end: PRIMARY KEY (code).
+S: Justice 2007 (adapté)
+
+Q: [Cas Justice 2007 — SQL] Le fournisseur de code 5 a changé de nom en « Atlas SARL ». Quelle requête effectue la mise à jour ?
+D: 1
++ UPDATE FOURNISSEUR SET nom = 'Atlas SARL' WHERE code = 5;
+- UPDATE FOURNISSEUR nom = 'Atlas SARL' WHERE code = 5;
+- MODIFY FOURNISSEUR SET nom = 'Atlas SARL' WHERE code = 5;
+- UPDATE FOURNISSEUR SET nom = 'Atlas SARL';
+E: UPDATE table SET column = value WHERE condition. Without WHERE every supplier would be renamed "Atlas SARL", the most dangerous mistake.
+S: Justice 2007 (adapté)
+
+Q: [Cas Justice 2007 — bibliothèque] Règles : un livre appartient à une catégorie ; un adhérent peut emprunter plusieurs livres ; un livre peut être emprunté plusieurs fois (à des dates différentes). Quel MLD est correct ?
+D: 2
++ CATEGORIE(codeCat, libelle), LIVRE(numLivre, titre, #codeCat), ADHERENT(numAdh, nom), EMPRUNT(#numAdh, #numLivre, dateEmprunt, dateRetour)
+- LIVRE(numLivre, titre, categorie, numAdh, dateEmprunt), ADHERENT(numAdh, nom)
+- CATEGORIE(codeCat, libelle, #numLivre), LIVRE(numLivre, titre), ADHERENT(numAdh, nom, #numLivre)
+- EMPRUNT(numAdh, nom, numLivre, titre, categorie, dateEmprunt)
+E: Livre → catégorie is one-to-many: foreign key codeCat in LIVRE. Adhérent ↔ livre is many-to-many with dates: table EMPRUNT (its key usually includes dateEmprunt, since the same member can borrow the same book again). Storing numAdh in LIVRE would keep only one borrower; one big table repeats titles and names (redundancy).
+S: Justice 2007 (adapté)
+
+Q: [Cas Justice 2007 — bibliothèque] Schéma : CATEGORIE(codeCat, libelle), LIVRE(numLivre, titre, #codeCat), ADHERENT(numAdh, nom), EMPRUNT(#numAdh, #numLivre, dateEmprunt). Quelle requête liste les adhérents ayant emprunté des livres de la catégorie « informatique » ?
+D: 3
++ SELECT DISTINCT A.nom FROM ADHERENT A JOIN EMPRUNT E ON E.numAdh = A.numAdh JOIN LIVRE L ON L.numLivre = E.numLivre JOIN CATEGORIE C ON C.codeCat = L.codeCat WHERE C.libelle = 'informatique'
+- SELECT nom FROM ADHERENT WHERE libelle = 'informatique'
+- SELECT A.nom FROM ADHERENT A, EMPRUNT E, LIVRE L, CATEGORIE C WHERE C.libelle = 'informatique'
+- SELECT DISTINCT A.nom FROM ADHERENT A JOIN EMPRUNT E ON E.numAdh = A.numAdh WHERE E.numLivre = 'informatique'
+E: Follow the keys from ADHERENT to CATEGORIE: ADHERENT → EMPRUNT → LIVRE → CATEGORIE, with one join condition per link. DISTINCT avoids listing a member once per borrowed book. The comma version has no join conditions (cartesian product); the last one compares a book number with a category name.
+S: Justice 2007 (adapté)
+
+Q: [Cas Justice 2007 — conversions] Quelles sont les conversions correctes ?
+D: 2
++ 10101100 (binaire) = 172 (décimal)
++ 200 (décimal) = 11001000 (binaire)
+- 10101100 (binaire) = 174 (décimal)
+- 200 (décimal) = 11000100 (binaire)
+E: 10101100 = 128 + 32 + 8 + 4 = 172. 200 = 128 + 64 + 8 → 11001000. Check with the weights 128 64 32 16 8 4 2 1.
+S: Justice 2007 (adapté)

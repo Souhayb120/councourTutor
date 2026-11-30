@@ -1,0 +1,430 @@
+@id materiel
+@name Architecture & matériel
+@icon 🖥️
+@desc Processeur, mémoires (RAM, ROM, EPROM), disques, RAID, BIOS, carte mère
+
+Q: Quel est le système disque standard des PC (historiquement) ?
+D: 2
++ IDE
+- SCSI
+- RAID
+E: IDE/ATA (now SATA) is the standard consumer disk interface. SCSI was mostly for servers. RAID is a technique, not an interface.
+S: QCM général
+
+Q: Pour séparer un disque dur physique en deux disques logiques, il faut :
+D: 1
+- Formater le disque
++ Le partitionner
+- Le partager
+E: Partitioning splits a physical disk into logical volumes (C:, D:). Formatting then creates a file system (NTFS, FAT32, ext4) on a partition.
+S: QCM général
+
+Q: Quel est l'atout principal de la technologie RAID ?
+D: 1
+- Le contrôle des données
+- La protection contre le piratage
++ La performance (et la tolérance aux pannes)
+E: RAID combines several disks for speed (RAID 0 striping) and/or redundancy (RAID 1 mirroring, RAID 5 parity). It does not protect against hacking.
+S: QCM général
+
+Q: Une mémoire ne peut pas être de type :
+D: 1
+- ROM
++ RUM
+- RAM
+E: RAM (Random Access Memory) and ROM (Read Only Memory) exist; RUM does not.
+S: QCM général
+
+Q: Comment se nomme l'unité minimale allouée par un disque dur lors d'une opération d'écriture ?
+D: 2
+- Le secteur
++ Le cluster
+- La FAT
+- Le block
+E: The file system allocates space by clusters (groups of sectors, e.g. 4 KB). The sector (512 bytes / 4 KB) is the smallest PHYSICAL unit of the disk, but files are allocated by cluster.
+S: QCM général / Santé 2021
+
+Q: La FAT :
+D: 2
+- Est un dispositif permettant de doubler l'espace disque
+- Est un outil pour supprimer les fichiers inutiles
++ Désigne une zone du disque où sont stockées les informations permettant de localiser les fichiers
+E: FAT (File Allocation Table) records which clusters each file uses. It is also the name of the file systems FAT16/FAT32.
+S: Pupitreur 2016
+
+Q: Quel est le rôle du MBR sur le disque dur ?
+D: 3
+- Lire les fichiers io.sys et msdos.sys et les exécuter
++ Lire les différentes partitions et localiser la partition active
+- Lire les données et gérer la mémoire virtuelle
+- Prévenir les pannes éventuelles du disque dur
+E: The MBR (Master Boot Record, first sector) contains the partition table and boot code that finds the active partition and hands over to its boot loader. Newer systems use GPT/UEFI.
+S: Pupitreur 2016
+
+Q: Que signifie le sigle SCSI ?
+D: 2
+- Standard Computer Serial Information
++ Small Computer System Interface
+- Small Connection Standard Interface
+- Serial Configuration Software Interface
+E: SCSI (pronounced "scuzzy") is a parallel interface for disks and peripherals, mostly in servers.
+S: Pupitreur 2016
+
+Q: Les disques durs SCSI sont destinés aux machines :
+D: 2
++ Serveurs d'entreprise
+- PC de montage vidéo uniquement
+- À plus de quatre disques durs
+- À plus grande capacité de stockage
+E: SCSI (and today SAS) disks are fast, reliable and expensive: used in enterprise servers.
+S: Santé 2021
+
+Q: Combien faut-il de disques au minimum pour avoir du RAID 5 ?
+D: 2
+- 2
++ 3
+- 4
+- 5
+E: RAID 5 stripes data with distributed parity: minimum 3 disks; it survives 1 disk failure. RAID 0 and RAID 1 need 2, RAID 6 needs 4, RAID 10 needs 4.
+S: Pupitreur 2016
+
+Q: Les disques durs RAID sont des technologies :
+D: 3
+- De sauvegarde aléatoire non contrôlée
++ De stockage avec duplication de disques
++ De stockage avec parité et contrôle
+- De stockage des serveurs récents uniquement
+E: RAID 1 = duplication (mirroring); RAID 5/6 = parity. Note: RAID is not a backup!
+S: Santé 2021
+
+Q: Le RAID 1 correspond à :
+D: 1
+- L'agrégation par bandes (striping) sans redondance
++ La copie miroir des données sur deux disques
+- La parité répartie
+- La double parité
+E: RAID 0 = striping (fast, no safety). RAID 1 = mirroring. RAID 5 = distributed parity. RAID 6 = double parity.
+S: Classique concours
+
+Q: Qu'est-ce que le chipset de la carte mère ?
+D: 2
+- Le support accueillant le processeur
+- Le support accueillant la barrette de mémoire RAM
+- Un jeu de caractères définissant si le clavier est AZERTY ou QWERTY
++ Un jeu de composants permettant les échanges entre les divers éléments d'un ordinateur
+E: The chipset (historically North Bridge + South Bridge) controls communication between CPU, RAM, buses and peripherals. The CPU sits on the socket; RAM goes into slots.
+S: Pupitreur 2016 / Santé 2021
+
+Q: Quelle est la principale caractéristique d'un circuit EPROM ?
+D: 3
+- Il est effaçable électriquement
++ Il peut être programmé plusieurs fois
+- Il fait partie de la famille des mémoires vives
+- Trois propositions sont fausses
+E: EPROM = Erasable Programmable ROM: erased with UV light and reprogrammed several times. Electrically erasable is EEPROM. It is a non-volatile (ROM) memory, not RAM.
+S: Santé 2021
+
+Q: Quelle est la principale caractéristique d'un circuit ROM ?
+D: 2
+- Il est effaçable électriquement
+- Il peut être programmé plusieurs fois
++ Il contient des données non volatiles
+- Trois propositions sont fausses
+E: ROM keeps its content without power (non-volatile). Plain ROM is written once at the factory.
+S: Santé 2021
+
+Q: Le flashage d'un BIOS est :
+D: 2
+- Une lecture et sauvegarde seulement
+- Une écriture d'une mémoire PROM
++ Une mise à jour du BIOS
+- Une réparation d'une mémoire EEPROM
+E: Flashing = rewriting the BIOS/UEFI firmware stored in flash memory (a type of EEPROM) to update it.
+S: Santé 2021
+
+Q: La mémoire de masse est implantée sur :
+D: 2
+- La carte mère
+- L'unité de contrôle
+- Le bus de données
++ Les supports externes (disques, clés USB…)
+E: Mass storage = hard disks, SSDs, USB keys, DVDs: large, non-volatile, slower than RAM.
+S: Pupitreur 2016
+
+Q: La mémoire RAM est :
+D: 1
++ Volatile : son contenu est perdu à l'arrêt de l'ordinateur
+- Non volatile
+- En lecture seule
+- Située sur le disque dur
+E: RAM holds running programs and data; it is erased when power is lost.
+S: Classique concours
+
+Q: Quel composant exécute les instructions des programmes ?
+D: 1
++ Le processeur (CPU)
+- La RAM
+- Le disque dur
+- La carte réseau
+E: The CPU contains the ALU (UAL: calculations), the control unit (UC) and registers.
+S: Classique concours
+
+Q: Que signifie UAL ?
+D: 1
++ Unité Arithmétique et Logique
+- Unité d'Accès Linéaire
+- Unité d'Adressage Logique
+- Unité Annexe de Lecture
+E: The ALU performs arithmetic (+, -) and logic (AND, OR, NOT) operations inside the CPU.
+S: Classique concours
+
+Q: Classer ces mémoires de la plus rapide à la plus lente :
+D: 2
++ Registres, cache, RAM, disque dur
+- RAM, cache, registres, disque dur
+- Cache, registres, disque dur, RAM
+- Disque dur, RAM, cache, registres
+E: Memory hierarchy: registers (inside the CPU) > cache L1/L2/L3 > RAM > SSD > HDD. Faster memory is smaller and more expensive.
+S: Classique concours
+
+Q: La mémoire cache sert à :
+D: 1
++ Stocker temporairement les données les plus utilisées pour accélérer l'accès du processeur
+- Sauvegarder les fichiers supprimés
+- Remplacer le disque dur
+- Stocker le BIOS
+E: The cache is small, very fast memory between the CPU and RAM.
+S: Classique concours
+
+Q: Qu'est-ce que la mémoire virtuelle ?
+D: 2
++ L'utilisation d'une partie du disque dur comme extension de la RAM
+- Une RAM installée dans une machine virtuelle
+- La mémoire du BIOS
+- La mémoire cache du processeur
+E: When RAM is full, the OS moves pages to the swap file (pagefile.sys on Windows, swap partition on Linux).
+S: Classique concours
+
+Q: Le BIOS est stocké dans :
+D: 2
+- La RAM
++ Une mémoire non volatile (ROM / Flash) sur la carte mère
+- Le disque dur
+- Le processeur
+E: The BIOS/UEFI firmware runs first at power-on: POST (hardware test), then it loads the boot loader.
+S: Classique concours
+
+Q: Que fait le POST au démarrage ?
+D: 2
++ Il teste le matériel (Power-On Self Test)
+- Il charge Windows directement
+- Il formate le disque
+- Il met à jour le BIOS
+E: POST checks CPU, RAM, video card, keyboard… Errors are reported with beep codes.
+S: Classique concours
+
+Q: Le bus qui transporte les adresses mémoire est :
+D: 2
+- Le bus de données
++ Le bus d'adresses
+- Le bus de contrôle
+- Le bus USB
+E: The system bus = data bus (the values), address bus (where to read/write; its width sets max addressable memory), control bus (read/write signals).
+S: Classique concours
+
+Q: Un processeur 32 bits peut adresser directement au maximum :
+D: 3
+- 1 Go
++ 4 Go
+- 16 Go
+- 64 Go
+E: 2^32 bytes = 4,294,967,296 bytes = 4 GB. That's why 32-bit Windows can't use more than ~4 GB of RAM.
+S: Classique concours
+
+Q: Quel est l'avantage principal d'un SSD par rapport à un disque dur classique (HDD) ?
+D: 1
++ Plus rapide, sans pièces mécaniques
+- Moins cher par Go
+- Capacité toujours plus grande
+- Il n'a jamais besoin de système de fichiers
+E: SSDs use flash memory: faster, silent, shock-resistant, but more expensive per GB than HDDs.
+S: Classique concours
+
+Q: Quel mode d'adressage n'existe pas en langage assembleur 68000 ?
+D: 3
+- Mode d'adressage relatif
+- Mode d'adressage absolu court
++ Mode d'adressage étendu
+- Mode d'adressage direct post-incrémenté
+E: The Motorola 68000 has register direct, address register indirect with post-increment/pre-decrement, displacement, absolute short/long, PC-relative and immediate modes. "Étendu" (extended) is a 6800/6809 mode, not 68000.
+S: Santé 2021
+
+Q: L'unité de mesure de la fréquence d'un processeur est :
+D: 1
++ Le Hertz (GHz)
+- Le bit/s
+- L'octet
+- Le Watt
+E: Clock speed is in Hz (cycles per second), e.g. 3.5 GHz. Bit/s measures network throughput.
+S: Classique concours
+
+Q: Quel périphérique est à la fois d'entrée et de sortie ?
+D: 1
+- Clavier
+- Imprimante
++ Écran tactile
+- Souris
+E: A touch screen displays (output) and receives touch (input). Same for a modem, a USB key or a disk.
+S: Classique concours
+
+Q: Sous Windows XP, la configuration est enregistrée dans :
+D: 1
+- Le fichier autoexec.bat
+- Le fichier win.ini
++ La base de registre
+- La base de composants de Windows
+E: Since Windows 95/NT, configuration is in the registry (regedit). autoexec.bat (DOS) and win.ini (Windows 3.x) are legacy.
+S: QCM général / Santé 2021
+
+Q: Une utilisation de son ordinateur en mode dégradé (sans échec) :
+D: 3
++ Permet de contourner un problème de fonctionnement en attente de solution
+- Résulte toujours de la détérioration de fichiers système par un virus
++ Est possible après activation de la touche F8 au démarrage sous Windows
+E: Safe mode loads only minimal drivers to troubleshoot. F8 at boot (Windows XP/7) opens the advanced boot menu.
+S: Pupitreur 2016
+
+Q: Que permet de faire OCS Inventory ?
+D: 3
++ Le suivi automatisé du parc informatique
++ La télédistribution de logiciels
+- La réponse aux enquêtes nationales du parc
++ La gestion du parc informatique
+E: OCS Inventory NG automatically collects hardware/software inventory from agents and can deploy packages. Often coupled with GLPI.
+S: Pupitreur 2016
+
+Q: Quelle mémoire conserve les paramètres du BIOS (date, heure, ordre de démarrage) grâce à une pile ?
+D: 2
++ La mémoire CMOS
+- La ROM
+- La RAM
+- Le cache L1
+E: The CMOS is a tiny memory powered by the motherboard battery (pile CR2032). Removing the battery resets BIOS settings.
+S: Classique concours
+
+Q: Quelle capacité mémoire peut adresser un bus d'adresses de 16 bits (une adresse = un octet) ?
+D: 3
++ 64 Ko
+- 16 Ko
+- 32 Ko
+- 1 Mo
+E: 16 address lines give 2^16 = 65 536 different addresses = 64 Ko. Each extra address bit doubles the addressable memory.
+S: Classique concours
+
+Q: Un disque dur « 7200 tr/min » est caractérisé par :
+D: 1
++ Sa vitesse de rotation
+- Sa capacité
+- Son interface
+- Sa mémoire cache
+E: tr/min (RPM) is the spin speed of the platters; faster rotation = shorter access time. Common values: 5400, 7200, 10 000, 15 000.
+S: Classique concours
+
+Q: Quelle mémoire est la plus proche du processeur (la plus rapide) ?
+D: 1
++ Les registres
+- Le cache L2
+- La RAM
+- Le SSD
+E: Registers are inside the CPU itself. Hierarchy: registers > L1 > L2 > L3 cache > RAM > SSD > HDD.
+S: Classique concours
+
+Q: Le « dual channel » concerne :
+D: 2
++ La mémoire RAM (accès simultané à deux barrettes)
+- Le disque dur
+- La carte réseau
+- L'alimentation
+E: In dual channel the memory controller reads two modules in parallel, doubling the bandwidth. Install RAM in matched pairs in the right slots.
+S: Classique concours
+
+Q: Avec 4 disques de 1 To en RAID 5, quelle est la capacité utile ?
+D: 3
+- 4 To
++ 3 To
+- 2 To
+- 1 To
+E: RAID 5 uses the equivalent of one disk for parity: usable = (n − 1) × size = 3 × 1 To = 3 To.
+S: Classique concours
+
+Q: Avec 2 disques de 500 Go en RAID 1, quelle est la capacité utile ?
+D: 2
++ 500 Go
+- 1 To
+- 250 Go
+- 750 Go
+E: RAID 1 mirrors: the second disk is an exact copy, so you only get the size of one disk.
+S: Classique concours
+
+Q: Avec 4 disques de 2 To en RAID 6, quelle est la capacité utile ?
+D: 3
+- 6 To
++ 4 To
+- 8 To
+- 2 To
+E: RAID 6 keeps two parity blocks: usable = (n − 2) × size = 2 × 2 To = 4 To. It survives 2 disk failures.
+S: Classique concours
+
+Q: Qu'est-ce qu'un onduleur (UPS) ?
+D: 1
++ Un appareil qui fournit du courant de secours et protège contre les coupures et surtensions
+- Un type de mémoire RAM
+- Un connecteur réseau
+- Un logiciel de sauvegarde
+E: A UPS (onduleur) has a battery that keeps servers running long enough to shut down cleanly during a power cut.
+S: Classique concours
+
+Q: L'UEFI est :
+D: 2
++ Le successeur moderne du BIOS
+- Un type de disque
+- Un protocole réseau
+- Un système de fichiers
+E: UEFI replaces the legacy BIOS: graphical setup, Secure Boot, and GPT disks larger than 2 To.
+S: Classique concours
+
+Q: Le GPU est :
+D: 1
++ Le processeur graphique
+- Une unité de mémoire
+- Le processeur central
+- Un bus de données
+E: GPU = Graphics Processing Unit, specialised in parallel computing for images (and today AI).
+S: Classique concours
+
+Q: Qu'est-ce qu'un processeur multicœur ?
+D: 1
++ Une puce contenant plusieurs unités de calcul qui peuvent travailler en parallèle
+- Un processeur avec plus de mémoire cache
+- Plusieurs ordinateurs reliés en réseau
+- Un processeur à fréquence variable
+E: Each core is a full execution unit; a quad-core can run 4 threads truly at the same time.
+S: Classique concours
+
+Q: Dans l'architecture de Von Neumann :
+D: 2
++ Les programmes et les données sont stockés dans la même mémoire
+- Les programmes et les données sont dans deux mémoires séparées
+- Il n'y a pas de mémoire centrale
+- Le processeur n'a pas d'UAL
+E: Von Neumann = one memory for instructions and data. Harvard architecture uses separate memories (common in microcontrollers).
+S: Classique concours
+
+Q: Le temps d'accès moyen d'un disque dur mécanique se mesure généralement en :
+D: 2
++ Millisecondes
+- Nanosecondes
+- Secondes
+- Picosecondes
+E: HDD access ≈ 5 to 15 ms (mechanical movement). RAM access ≈ tens of nanoseconds, about 100 000 times faster.
+S: Classique concours

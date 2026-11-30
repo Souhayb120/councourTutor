@@ -1,0 +1,438 @@
+@id web
+@name Web (HTML, CSS, JS, XML)
+@icon 🌍
+@desc HTML, CSS, JavaScript, XML/DTD, HTTP, services web
+
+Q: L'écriture document.write("<B>"+"Programmation"+"</B>"); permet d'écrire dans :
+D: 2
+- La barre d'état du navigateur
++ La page courante le mot Programmation en caractères gras
+- La page courante le mot Programmation encadré par deux B
+E: document.write inserts HTML into the page. <B> is interpreted as the bold tag, not displayed as text.
+S: Finances 2014
+
+Q: Le sigle CSS signifie :
+D: 1
+- Compact Style Sheets
++ Cascading Style Sheets
+- Code Style Sheets
+E: CSS = Cascading Style Sheets ("cascade" = rules combine with priorities: inline > id > class > tag).
+S: Finances 2014
+
+Q: Un document XML est valide si :
+D: 2
+- Il répond à la spécification XML
++ Il répond aux exigences et aux contraintes de sa DTD (ou de son schéma)
+- Il respecte la syntaxe HTML
+E: "Well-formed" = respects XML syntax rules (closed tags, one root…). "Valid" = well-formed AND conforms to its DTD/XSD.
+S: Finances 2014
+
+Q: Pourquoi utilise-t-on un parseur XML ?
+D: 2
+- Pour compiler XML
++ Comme interface entre un fichier XML et une application
+- Afin de vérifier l'orthographe dans le contenu XML
+E: A parser (DOM, SAX) reads XML and gives the application access to its data. Validating parsers can also check against a DTD.
+S: Santé 2021
+
+Q: Pourquoi utilise-t-on un Schéma ou une DTD ?
+D: 3
+- Pour transformer un document XML en PDF
++ Afin de définir la structure de documents XML
++ Pour valider un document XML
+- Pour vérifier qu'un document XML est « well-formed »
+E: DTD/XSD define the allowed elements, attributes and order, and are used to validate documents. Well-formedness does not need any DTD. Transformation is the job of XSLT.
+S: Santé 2021
+
+Q: XML :
+D: 1
++ Est un format de description de données
+- Ne permet pas de séparer le contenu de la présentation
+- N'est pas portable d'une plateforme à une autre
+E: XML (eXtensible Markup Language) describes structured data with custom tags; it is text-based and portable. Presentation is handled separately (XSLT, CSS).
+S: QCM général
+
+Q: Qu'est-ce que le HTML ?
+D: 1
++ Un langage balisé utilisé pour écrire des pages web
+- Un protocole permettant l'échange de MP3
+- Un protocole permettant l'échange de DIVX
+- Un protocole permettant l'échange de SMS
+E: HTML (HyperText Markup Language) structures web pages with tags. HTTP is the protocol that transports them.
+S: Équipement 2016
+
+Q: Le HTML est un langage dit :
+D: 1
+- Encodé
+- Crypté
++ Balisé
+E: HTML is a markup language: content is surrounded by tags <p>…</p>.
+S: QCM général
+
+Q: Comment se nomme le format de codage le plus courant des pages Internet ?
+D: 1
+- HTTP
+- Java
++ HTML
+E: HTML is the page format; HTTP is the transport protocol.
+S: QCM général
+
+Q: Quel est le schéma HTML correct ?
+D: 1
+- <html><body><head></head></body></html>
++ <html><head></head><body></body></html>
+- <html><head></head><body></html></body>
+- <html><head></html></head><body></body>
+E: <html> contains <head> (metadata, title, CSS links) FIRST, then <body> (visible content). Tags must be properly nested.
+S: Équipement 2016
+
+Q: En HTML, quelle balise permet de retourner à la ligne ?
+D: 1
+- <li>
+- <tr>
++ <br>
+- <hr>
+E: <br> = line break. <hr> = horizontal rule. <li> = list item. <tr> = table row.
+S: Équipement 2016
+
+Q: L'attribut de la balise <a> définissant l'URL d'un lien hypertexte est :
+D: 1
+- location
++ href
+- http
+- url
+E: <a href="https://example.com">text</a>. target="_blank" opens in a new tab.
+S: Équipement 2016
+
+Q: Quel est le tag à utiliser pour placer une image ?
+D: 1
+- <image src="" alt="">
+- <img source="" alt="">
++ <img src="" alt="">
+E: <img src="photo.jpg" alt="description">. alt is important for accessibility and SEO.
+S: QCM général
+
+Q: Pour améliorer le référencement d'un site, trouver l'affirmation fausse :
+D: 2
+- Un titre décrit entre les balises <TITLE> et </TITLE>
+- Un contenu « transparent » avec un maximum de texte indexable
++ Indiquer en début de page (BODY) le nom des principaux moteurs de recherche
+- Utiliser des balises META
+E: Writing search engine names in the page does nothing for SEO. Title, real text content and META tags (description) help.
+S: QCM général
+
+Q: Quel code de réponse HTTP est faux ?
+D: 2
+- 200 : la requête s'est déroulée correctement
+- 400 : erreur de syntaxe dans la requête envoyée par le client
+- 404 : la ressource demandée n'existe pas
++ 500 : requête acceptée, traitement en cours
+E: 500 = Internal Server Error. "Accepted, processing" is 202. Families: 1xx info, 2xx success, 3xx redirect, 4xx client error, 5xx server error.
+S: QCM général
+
+Q: Un cookie sur Internet peut :
+D: 2
+- Être un programme
+- Contenir un virus
++ Paramétrer de façon personnalisée la page d'accueil d'un site web
+- Saturer votre disque dur
+E: A cookie is a small TEXT file stored by the browser (session id, preferences). It is not executable, so it can't be a virus.
+S: QCM général / Santé 2021
+
+Q: Une URL est composée obligatoirement de certains éléments. Lequel est facultatif ?
+D: 2
+- Le protocole de communication
+- Le nom du serveur
++ Le port
+E: In https://www.site.ma:443/page, the port is optional: the default port of the protocol is used (80 for HTTP, 443 for HTTPS).
+S: QCM général
+
+Q: HTTPS — trouver l'affirmation fausse :
+D: 3
+- C'est un procédé de sécurisation des transactions HTTP
++ HTTPS travaille au niveau de la couche transport
+- Il sécurise les échanges lors de transactions de commerce électronique en chiffrant les messages
+E: HTTPS is an application-layer protocol (HTTP) carried over TLS. TLS sits between application and transport; TCP is the transport.
+S: QCM général
+
+Q: Quel terme indique un serveur web ?
+D: 2
+- C#
++ IIS
+- PHP.Net
+- ASP.Net
+E: IIS (Internet Information Services) is Microsoft's web server. Others: Apache, Nginx. C#, PHP and ASP.NET are languages/frameworks.
+S: Équipement 2016
+
+Q: Quel énoncé est faux à propos d'un Web Service ?
+D: 3
+- Il est invoqué dynamiquement par d'autres services
+- Il est encapsulé dans une couche de standards dérivés du langage XML
+- Il est déployé sur n'importe quelle plateforme
++ Un Web Service est un composant complexe implémenté dans un langage précis
+E: Web services are language- and platform-independent: they communicate through standards (SOAP/WSDL in XML, or REST/JSON).
+S: Santé 2021 / QCM dev
+
+Q: Quelle méthode HTTP est utilisée pour envoyer les données d'un formulaire sans les afficher dans l'URL ?
+D: 1
+- GET
++ POST
+- HEAD
+- TRACE
+E: GET puts parameters in the URL (visible, limited length, bookmarkable). POST sends them in the request body.
+S: Classique concours
+
+Q: En JavaScript, quelle méthode affiche une boîte de dialogue avec un message ?
+D: 1
++ alert()
+- msgbox()
+- print()
+- console()
+E: alert("msg") shows a message box. confirm() asks OK/Cancel, prompt() asks for text. console.log() writes to the developer console.
+S: Classique concours
+
+Q: Quelle est la différence entre == et === en JavaScript ?
+D: 2
++ == compare après conversion de type, === compare valeur ET type
+- Aucune
+- === compare seulement le type
+- == est réservé aux chaînes
+E: "5" == 5 → true (type coercion). "5" === 5 → false. Use === by default.
+S: Classique concours
+
+Q: Comment accéder à l'élément HTML d'id « titre » en JavaScript ?
+D: 1
++ document.getElementById("titre")
+- document.getElement("#titre")
+- window.id("titre")
+- document.titre()
+E: getElementById("titre"), or document.querySelector("#titre").
+S: Classique concours
+
+Q: Le JavaScript classique d'une page web s'exécute :
+D: 1
++ Côté client, dans le navigateur
+- Côté serveur uniquement
+- Dans la base de données
+- Dans le DNS
+E: Browser JavaScript runs on the client. PHP/ASP/JSP run on the server (Node.js can run JS on the server too).
+S: Classique concours
+
+Q: Quelle propriété CSS change la couleur du texte ?
+D: 1
++ color
+- font-color
+- text-color
+- background-color
+E: color: red; changes the text colour. background-color changes the background.
+S: Classique concours
+
+Q: En CSS, quel sélecteur cible un élément par sa classe « menu » ?
+D: 1
+- #menu
++ .menu
+- menu
+- *menu
+E: .class, #id, tag. Example: .menu { } targets class="menu"; #menu targets id="menu".
+S: Classique concours
+
+Q: Quel est l'ordre du modèle de boîte CSS de l'intérieur vers l'extérieur ?
+D: 2
++ Contenu, padding, border, margin
+- Margin, border, padding, contenu
+- Contenu, margin, border, padding
+- Padding, contenu, border, margin
+E: Box model: content → padding (inner spacing) → border → margin (outer spacing).
+S: Classique concours
+
+Q: Que signifie AJAX ?
+D: 2
++ Asynchronous JavaScript And XML
+- Advanced Java And XHTML
+- Automatic JavaScript Application eXchange
+- Active Java API eXtension
+E: AJAX loads data from the server in the background (XMLHttpRequest / fetch) without reloading the page. Today it mostly carries JSON.
+S: Classique concours
+
+Q: Quel format est le plus utilisé par les API REST pour échanger des données ?
+D: 1
+- CSV
++ JSON
+- DOCX
+- BMP
+E: JSON (JavaScript Object Notation) is light and native to JavaScript. SOAP services use XML.
+S: Classique concours
+
+Q: Qu'est-ce qu'un « client léger » ?
+D: 2
++ Une application utilisée via un navigateur web, le traitement étant fait sur le serveur
+- Un ordinateur portable
+- Une application installée en local avec beaucoup de traitements
+- Un client qui paie peu
+E: Thin client = browser + server-side processing. Thick (heavy) client = desktop application installed locally.
+S: Classique concours
+
+Q: Que signifie le « S » de HTTPS ?
+D: 1
++ Secure
+- Server
+- Session
+- Simple
+E: HTTPS = HyperText Transfer Protocol Secure (HTTP over TLS/SSL, port 443).
+S: Classique concours
+
+Q: Quelle balise HTML5 sert à créer un champ de saisie ?
+D: 1
++ <input>
+- <field>
+- <textfield>
+- <entry>
+E: <input type="text|password|email|number|date…">. Multi-line text uses <textarea>, lists use <select>.
+S: Classique concours
+
+Q: Quel attribut de <form> indique le script qui traite les données ?
+D: 2
++ action
+- method
+- target
+- href
+E: <form action="traitement.php" method="post">. method chooses GET or POST.
+S: Classique concours
+
+Q: Qu'est-ce que le DOM ?
+D: 2
++ La représentation en arbre d'objets d'un document HTML/XML, manipulable par programme
+- Un serveur de noms de domaine
+- Un format d'image
+- Un langage de requêtes
+E: DOM (Document Object Model) lets JavaScript read and modify the page (nodes, elements, attributes).
+S: Classique concours
+
+Q: Quel code HTTP indique une redirection permanente ?
+D: 2
++ 301
+- 302
+- 404
+- 500
+E: 301 = moved permanently (search engines update the link). 302 = temporary redirect.
+S: Classique concours
+
+Q: Quel code HTTP signifie « accès interdit » pour un utilisateur identifié mais sans droit ?
+D: 3
++ 403
+- 401
+- 404
+- 400
+E: 401 Unauthorized = you are not authenticated (log in). 403 Forbidden = you are identified but not allowed.
+S: Classique concours
+
+Q: Quelle balise HTML crée une liste numérotée ?
+D: 1
++ <ol>
+- <ul>
+- <li>
+- <dl>
+E: <ol> = ordered (numbered) list, <ul> = bullet list; each item is an <li>.
+S: Classique concours
+
+Q: Quelle balise HTML définit une cellule d'en-tête dans un tableau ?
+D: 2
++ <th>
+- <td>
+- <tr>
+- <head>
+E: <table> contains rows <tr>; a row contains header cells <th> (bold, centred) or data cells <td>.
+S: Classique concours
+
+Q: En CSS, quelle règle a la priorité la plus forte (sans !important) ?
+D: 2
++ Le style en ligne (attribut style="…")
+- Un sélecteur d'id (#menu)
+- Un sélecteur de classe (.menu)
+- Un sélecteur de balise (div)
+E: Specificity from strongest: inline style > id > class / attribute / pseudo-class > tag. !important overrides all of them.
+S: Classique concours
+
+Q: Quelle propriété CSS rend un élément invisible SANS libérer la place qu'il occupe ?
+D: 3
++ visibility: hidden
+- display: none
+- opacity: 1
+- position: absolute
+E: visibility: hidden hides the element but keeps its space. display: none removes it from the layout completely.
+S: Classique concours
+
+Q: En JavaScript, que retourne typeof null ?
+D: 3
++ "object"
+- "null"
+- "undefined"
+- "number"
+E: A historic bug of JavaScript kept for compatibility: typeof null is "object". typeof undefined is "undefined".
+S: Classique concours
+
+Q: Qu'affiche ce code JavaScript ?
+D: 3
+```
+console.log("5" + 3, "5" - 3);
+```
++ 53 2
+- 8 2
+- 53 53
+- 8 8
+E: With + and a string, JavaScript concatenates: "5" + 3 = "53". The - operator only works on numbers, so "5" is converted: "5" - 3 = 2.
+S: Classique concours
+
+Q: Quelle méthode JavaScript convertit une chaîne JSON en objet ?
+D: 2
++ JSON.parse()
+- JSON.stringify()
+- JSON.toObject()
+- Object.json()
+E: JSON.parse(text) → object. JSON.stringify(obj) → text (the reverse).
+S: Classique concours
+
+Q: Quel mot-clé déclare une constante en JavaScript ?
+D: 1
++ const
+- let
+- var
+- final
+E: const cannot be reassigned. let declares a block-scoped variable, var an old function-scoped one. final is Java.
+S: Classique concours
+
+Q: XSLT sert à :
+D: 2
++ Transformer un document XML en un autre format (HTML, XML, texte)
+- Valider un document XML
+- Compresser un document XML
+- Chiffrer un document XML
+E: XSLT stylesheets transform XML. Validation is done with a DTD or an XSD schema.
+S: Classique concours
+
+Q: Dans une API REST, quelle méthode HTTP sert à supprimer une ressource ?
+D: 2
++ DELETE
+- GET
+- PUT
+- REMOVE
+E: REST maps actions to HTTP methods: GET read, POST create, PUT/PATCH update, DELETE delete. REMOVE is not an HTTP method.
+S: Classique concours
+
+Q: Dans une API REST, la méthode PUT sert généralement à :
+D: 2
++ Remplacer ou mettre à jour une ressource existante
+- Lire une ressource
+- Supprimer une ressource
+- Lister les ressources
+E: PUT replaces the resource at a known URL (idempotent); PATCH updates part of it; POST creates a new one.
+S: Classique concours
+
+Q: Quelle balise relie une feuille de style CSS externe à une page HTML ?
+D: 2
++ <link rel="stylesheet" href="style.css">
+- <style src="style.css">
+- <css href="style.css">
+- <script href="style.css">
+E: External CSS is linked in the <head> with <link>. <style> holds CSS written directly in the page; <script> is for JavaScript.
+S: Classique concours

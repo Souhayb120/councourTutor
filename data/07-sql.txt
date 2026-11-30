@@ -1,0 +1,654 @@
+@id sql
+@name SQL & MySQL
+@icon 🗄️
+@desc Requêtes SELECT, jointures, GROUP BY / HAVING, sous-requêtes, DDL, DML, DCL
+
+Q: Pour n'afficher que les villes dont le résultat du count(*) est supérieur à 90000, on doit ajouter :
+D: 2
+```
+SELECT ville, count(*) FROM table_ville GROUP BY ville
+```
+- La clause WHERE count(id_ville) > 90000
++ La clause HAVING count(*) > 90000 après le GROUP BY
+- La clause WHERE count(*) > 90000 après le GROUP BY
+E: WHERE filters ROWS before grouping and cannot contain aggregate functions. HAVING filters GROUPS after GROUP BY, so conditions on COUNT/SUM/AVG go in HAVING.
+S: Finances 2014 / Équipement 2016
+
+Q: Soit la table nom_table_y existante. Quel résultat donne la requête suivante ?
+D: 3
+```
+CREATE TABLE nom_table_x AS SELECT * FROM nom_table_y WHERE 1=2;
+```
+- Requête erronée
+- nom_table_x créée avec les mêmes données que nom_table_y
++ nom_table_x créée vide (même structure, aucune ligne)
+E: CREATE TABLE ... AS SELECT copies the column structure. WHERE 1=2 is always false, so no rows are copied: you get an empty clone. It's a classic trick to copy a table's structure.
+S: Finances 2014
+
+Q: Schéma : CLIENT(CodeCli…) 1—∞ COMMANDE(NumCom, CodeCli…) 1—∞ DETAIL(NumCom, NumProd…) ∞—1 PRODUIT. Les références sont définies avec « ON DELETE CASCADE ». Que se passe-t-il si on supprime le client « Najib » ?
+D: 3
+- Cela supprime uniquement le client « Najib »
++ Cela supprime le client, toutes ses commandes ainsi que tous les détails de ces commandes
+- Cela supprime le client, ses commandes, les détails et les produits concernés
+E: CASCADE propagates from parent to CHILD rows only: CLIENT → COMMANDE → DETAIL. PRODUIT is a parent of DETAIL (DETAIL references it), so products are never deleted.
+S: Finances 2014
+
+Q: AGENCE(Num_Agence, Nom, Ville), COMPTE(Num_Compte, Num_Agence, Num_Client, Solde). Quelle requête exprime le solde moyen des comptes des agences dont le solde moyen est > 10000 ?
+D: 3
+- select Nom, Solde from AGENCE, COMPTE where AGENCE.Num_Agence = COMPTE.Num_Agence AND Solde > 10000
+- select Nom, avg(Solde) from AGENCE, COMPTE where AGENCE.Num_Agence = COMPTE.Num_Agence AND avg(Solde) > 10000
++ select Nom, avg(Solde) from AGENCE, COMPTE where AGENCE.Num_Agence = COMPTE.Num_Agence group by Nom having avg(Solde) > 10000
+E: You need an average per agency → GROUP BY Nom, and a condition on that average → HAVING. An aggregate (avg) is forbidden inside WHERE.
+S: Finances 2014
+
+Q: Bibliothèque : Emprunt(Personne, NumLivre, DateEmprunt…), Retard(Personne, NumLivre, DateEmprunt, Pénalité). Cette requête exprime la liste des personnes :
+D: 3
+```
+SELECT E.Personne FROM Emprunt E
+WHERE NOT EXISTS (SELECT * FROM Retard R
+                  WHERE R.Personne = E.Personne)
+```
+- Qui rendent toujours les livres en retard
++ Qui n'ont jamais rendu de livre en retard
+- Qui n'ont jamais fait d'emprunt
+E: The query selects borrowers (from Emprunt, so they did borrow) for whom NO row exists in Retard: people who were never late.
+S: Finances 2014
+
+Q: Cette requête exprime :
+D: 2
+```
+SELECT * FROM Livre
+WHERE NumLivre NOT IN (SELECT NumLivre FROM Emprunt)
+```
+- Les livres faisant l'objet de plusieurs emprunts
+- La liste des emprunts
++ La liste des livres jamais empruntés
+E: NOT IN keeps the books whose number never appears in the Emprunt table → books never borrowed.
+S: Finances 2014
+
+Q: Laquelle des requêtes donne le nom et l'adresse des restaurants qui ne proposent pas le menu 10 ? (RESTO(Idresto, Nomresto, Adresse), MENURESTO(Idresto, Idmenu, Prix))
+D: 3
++ SELECT Nomresto, Adresse FROM RESTO WHERE Idresto NOT IN (SELECT Idresto FROM MENURESTO WHERE Idmenu = 10)
+- SELECT Nomresto, Adresse FROM RESTO WHERE Idresto NOT IN (SELECT Idresto FROM MENURESTO WHERE Idmenu <> 10)
+- SELECT Nomresto, Adresse FROM RESTO WHERE Idmenu <> 10
+E: First find restaurants that DO offer menu 10, then exclude them with NOT IN. Option B would exclude every restaurant with any other menu. Option C is invalid: RESTO has no Idmenu column, and "<> 10" would still keep restaurants that also offer menu 10.
+S: Finances 2014
+
+Q: Laquelle donne le nombre de menus par restaurant par ordre croissant du nombre de menus ?
+D: 3
+- SELECT Nomresto, COUNT(*) FROM RESTO GROUP BY Nomresto ORDER BY 2
++ SELECT Nomresto, COUNT(Idmenu) FROM RESTO R, MENURESTO M WHERE R.Idresto = M.Idresto GROUP BY Nomresto ORDER BY 2
+- SELECT Nomresto, COUNT(Idmenu) AS Nombre FROM RESTO R, MENURESTO M WHERE R.Idresto = M.Idresto GROUP BY Nomresto HAVING Idmenu ORDER BY Nombre
+E: You must join RESTO with MENURESTO to count menus, group per restaurant, then ORDER BY 2 (2nd column = the count, ascending by default). A counts restaurants (always 1 per name); C has an invalid HAVING without a condition.
+S: Finances 2014
+
+Q: Laquelle des requêtes donne les restaurants ayant le même nombre d'étoiles que le restaurant dont le chef s'appelle « Mourjane » (sans lui-même) ?
+D: 3
++ SELECT RR.Nomresto FROM RESTO RM, RESTO RR WHERE RM.NbEtoile = RR.NbEtoile AND RM.Nomchef = 'Mourjane' AND RR.Nomchef <> 'Mourjane'
+- SELECT RR.Nomresto FROM RESTO RM, RESTO RR WHERE RM.Idresto = RR.Idresto AND RM.Nomchef = 'Mourjane' AND RR.Nomchef = 'Mourjane'
+- SELECT Nomresto FROM RESTO WHERE NbEtoile = (SELECT NbEtoile FROM RESTO WHERE Nomchef = 'Mourjane') AND Nomchef = 'Mourjane'
+E: This is a self-join: RM is Mourjane's restaurant, RR the others with the same number of stars, excluding Mourjane himself (<>). B joins a row to itself, C keeps only Mourjane's restaurant (= instead of <>).
+S: Finances 2014
+
+Q: Données : employés avec SALAIRE_ANNUEL (240000, 350000, 120000, 150000, 72000, 150000, 400000, 500000, 380000) et PRIME (60000, 100000, 40000, 75000, 30000, 65000, 150000, 200000, 0). Résultat de :
+D: 3
+```
+select round(SUM(salaire_annuel + prime_annuelle) / count(*))
+from employes_tb;
+```
+- 0
++ 342444
+- 342444,44
+E: Sum of salaries = 2,362,000; sum of bonuses = 720,000; total = 3,082,000. Divided by 9 rows = 342,444.44. ROUND without a 2nd argument rounds to 0 decimals → 342444.
+S: Finances 2014
+
+Q: En SQL Oracle, quelle requête affiche TOUS les employeurs, même ceux qui n'ont aucun employé (jointure externe) ?
+D: 3
+- select a.NOM_EMPLOYE, b.NOMPRE_RS_EMPLOYEUR from employes_tb a, employeurs_tb b WHERE a.ID_EMPLOYEUR = b.ID
++ select a.NOM_EMPLOYE, b.NOMPRE_RS_EMPLOYEUR from employes_tb a, employeurs_tb b WHERE a.ID_EMPLOYEUR(+) = b.ID
+- select a.NOM_EMPLOYE, b.NOMPRE_RS_EMPLOYEUR from employes_tb a, employeurs_tb b WHERE a.ID_EMPLOYEUR = b.ID(+)
+E: In Oracle's old syntax, (+) goes on the side that may be MISSING (the deficient side). To keep all employers (b), put (+) on the employee column. Equivalent ANSI: employeurs_tb b LEFT JOIN employes_tb a ON a.ID_EMPLOYEUR = b.ID.
+S: Finances 2014
+
+Q: On veut obtenir les libellés de responsabilité occupés par plus d'un employé. Quelle requête ?
+D: 3
++ select b.libelle, count(*) from employes_tb a, responsabilite_tb b WHERE a.CODE_RESPONSABILITE = b.code group by b.LIBELLE having count(*) > 1;
+- select b.libelle, count(*) from employes_tb a, responsabilite_tb b WHERE a.CODE_RESPONSABILITE = b.code group by b.LIBELLE;
+- select b.libelle, count(*) from responsabilite_tb b group by b.LIBELLE having count(*) > 1;
+E: Join employees to their responsibility, group by label, keep groups with count > 1 via HAVING. B returns every label; C counts rows of the responsibility table alone (each label appears once).
+S: Finances 2014
+
+Q: Dans une base de données relationnelle, je souhaite sélectionner tous les enregistrements d'une table nommée PRODUITS :
+D: 1
+- select distinct id from PRODUITS
+- select * from PRODUITS where reference not null
++ select * from PRODUITS
+- select * where PRODUITS
+E: SELECT * FROM table returns all columns and all rows. "not null" must be written IS NOT NULL anyway.
+S: Équipement 2016
+
+Q: On souhaite connaître tous les enregistrements de la table COMMANDE pour laquelle il n'y a aucun client :
+D: 2
+- Select num_com from COMMANDE where num_com is null
+- select * from COMMANDE where all client is null
++ Select num_com from COMMANDE where num_nom NOT IN (select num_nom from CLIENT)
+- Select num_com from CLIENT where num_com NOT IN (select num_nom from CLIENT)
+E: Orders whose client reference does not exist in CLIENT → NOT IN subquery on the client key.
+S: Équipement 2016
+
+Q: L'instruction « SELECT nom, count(*) FROM agent WHERE age > 10 GROUP BY age; » permet de :
+D: 3
+- Lister le nom de tous les agents
+- Avoir le nombre d'agents de plus de 10 ans
+- Avoir le nombre d'agents par tranche d'âge
++ Ne fonctionne pas
+E: In standard SQL every non-aggregated column in SELECT must be in GROUP BY. "nom" is not in GROUP BY age, so the query is invalid (Oracle: ORA-00979). Note: old MySQL without ONLY_FULL_GROUP_BY would accept it, but the concours expects "ne fonctionne pas".
+S: Équipement 2016
+
+Q: Qu'est-ce qu'on peut dire de la requête suivante ?
+D: 3
+```
+SELECT NOM, COUNT(*)
+FROM AGENT, MVT
+WHERE AGENT.PPR = MVT.PPR
+```
++ La requête ne peut pas être exécutée (erreur syntaxique)
+- La requête est exécutable et sensée
+- La requête est exécutable mais insensée
+- La requête donne un résultat nul
+E: Mixing a normal column (NOM) with an aggregate (COUNT) requires GROUP BY NOM. Without it, Oracle/SQL Server raise an error ("not a single-group group function").
+S: Santé 2021
+
+Q: Quel(s) type(s) de jointure SQL est (sont) valable(s) ?
+D: 3
++ RIGHT OUTER JOIN
++ INNER JOIN
++ FULL OUTER JOIN
+- OUTER JOIN
+E: Valid joins: INNER JOIN, LEFT/RIGHT/FULL [OUTER] JOIN, CROSS JOIN, NATURAL JOIN. "OUTER JOIN" alone is not valid: you must say LEFT, RIGHT or FULL. (MySQL does not support FULL OUTER JOIN, but it is standard SQL.)
+S: Équipement 2016
+
+Q: Pour supprimer une table (structure + données) dans une base de données, quel verbe SQL est approprié ?
+D: 1
++ DROP
+- DELETE
+- TRUNCATE
+- REVOKE
+E: DROP TABLE removes the table itself. DELETE removes rows (can have WHERE, can be rolled back). TRUNCATE empties all rows quickly but keeps the structure. REVOKE removes privileges.
+S: Équipement 2016
+
+Q: Laquelle de ces commandes SQL n'existe pas ?
+D: 2
+- ALTER TABLE nom_table DROP
++ ALTER TABLE nom_table INSERT
+- ALTER TABLE nom_table MODIFY
+- ALTER TABLE nom_table ADD
+E: ALTER TABLE changes structure: ADD (column/constraint), MODIFY (Oracle/MySQL) or ALTER COLUMN, DROP, RENAME. INSERT is a DML command for adding rows, never part of ALTER TABLE.
+S: Santé 2021
+
+Q: Quel mot-clé intervient quand on souhaite modifier une procédure stockée ?
+D: 2
++ ALTER
+- CREATE
+- UPDATE
+- EDIT
+E: ALTER PROCEDURE (SQL Server) modifies an existing stored procedure. Oracle/MySQL use CREATE OR REPLACE / DROP + CREATE. UPDATE modifies table rows, not objects.
+S: Santé 2021
+
+Q: L'ordre ROLLBACK permet de :
+D: 1
+- Valider une transaction
+- Insérer des données
+- Supprimer des données
++ Annuler une transaction
+E: ROLLBACK undoes all changes since the last COMMIT. COMMIT makes them permanent. SAVEPOINT marks a point you can roll back to.
+S: Équipement 2016
+
+Q: Une validation de transaction est effectuée par :
+D: 1
+- Un ordre ACCEPT
+- Un ordre ROLLBACK
++ Un ordre COMMIT
+- Un ordre VALIDATE
+E: COMMIT validates (makes permanent) the current transaction.
+S: Équipement 2016
+
+Q: Quel contrôle de transaction interdit à deux utilisateurs de mettre à jour les données en même temps ?
+D: 2
+- COMMIT
+- ROLLBACK
+- SAVEPOINT
++ LOCK
+E: Locks (LOCK TABLE, SELECT ... FOR UPDATE) prevent concurrent modifications of the same data.
+S: Équipement 2016
+
+Q: L'option WITH GRANT OPTION permet de :
+D: 2
++ Transmettre à d'autres utilisateurs les privilèges reçus
+- Modifier la taille de la base
+- Augmenter la taille de la base
+- Ajouter des privilèges à un utilisateur
+E: GRANT SELECT ON t TO user WITH GRANT OPTION lets "user" pass that privilege on to others.
+S: Équipement 2016
+
+Q: Un ROLE permet de :
+D: 2
+- Regrouper des utilisateurs
++ Regrouper des privilèges
+- Faire du cinéma
+- Aucune des trois réponses
+E: A role is a named set of privileges. You grant privileges to the role, then the role to users, making administration easier.
+S: Équipement 2016
+
+Q: L'ordre CREATE SESSION (privilège) permet de :
+D: 2
++ Se connecter à une base
+- Créer une procédure
+- Créer une base
+- Interroger le dictionnaire des données
+E: In Oracle, the CREATE SESSION system privilege is required for a user to log in (connect) to the database.
+S: Équipement 2016
+
+Q: Sous un SGBD, si on désire développer de la programmation événementielle, on utilisera :
+D: 2
+- Une vue
++ Un trigger
+- Visual Basic
+- Un index
+E: A trigger runs automatically when an event (INSERT, UPDATE, DELETE) occurs on a table: event-driven programming inside the database.
+S: Équipement 2016
+
+Q: Sur une base de données, qu'est-ce qu'un TRIGGER ?
+D: 2
+- Un script de contrôle sur toute la base de données
+- Un script de contrôle défini sur un objet spécifique de la base
++ Un script de contrôle défini pour une table de la base de données
+E: A (DML) trigger is attached to one table and fires BEFORE/AFTER INSERT, UPDATE or DELETE on it.
+S: Finances 2014
+
+Q: Une séquence dans une base de données est :
+D: 2
++ Un objet de la base de données restituant une valeur dans un ordre bien défini
+- Une table contenant des données
+- Un ensemble de tables
+E: A sequence (Oracle, PostgreSQL) generates successive numbers (NEXTVAL), typically for primary keys. MySQL uses AUTO_INCREMENT instead.
+S: Finances 2014
+
+Q: Que signifie l'erreur « ORA-xxxx: parent key not found » après cette instruction ?
+D: 3
+```
+alter table sales_item
+add constraint fk1 foreign key (sno) references sales;
+```
++ Des valeurs de sales_item.sno (clé étrangère) n'ont pas de correspondance dans la clé primaire de sales
+- La table sales n'a pas de clé primaire
+- Une clé étrangère doit toujours avoir ON DELETE CASCADE
+- Impossible d'avoir ce message d'erreur
+E: Adding a foreign key validates existing rows. "Parent key not found" means some child values (sno) don't exist in the parent table: referential integrity is violated.
+S: Santé 2021
+
+Q: Quelle commande SQL appartient au LDD (Langage de Définition de Données) ?
+D: 1
++ CREATE
+- SELECT
+- INSERT
+- GRANT
+E: DDL/LDD: CREATE, ALTER, DROP, TRUNCATE. DML/LMD: SELECT, INSERT, UPDATE, DELETE. DCL/LCD: GRANT, REVOKE. TCL: COMMIT, ROLLBACK.
+S: Classique concours
+
+Q: Quelles commandes font partie du LMD (Langage de Manipulation de Données) ?
+D: 2
++ INSERT
++ UPDATE
++ DELETE
+- DROP
+E: DML (LMD) manipulates rows: INSERT, UPDATE, DELETE (and SELECT). DROP is DDL.
+S: Classique concours
+
+Q: Quelle clause élimine les doublons dans le résultat d'un SELECT ?
+D: 1
+- UNIQUE
++ DISTINCT
+- GROUP
+- ONLY
+E: SELECT DISTINCT col returns each different value once.
+S: Classique concours
+
+Q: Quelle fonction d'agrégat ignore les valeurs NULL ?
+D: 2
+- COUNT(*)
++ AVG(col)
+- Aucune
+- Toutes
+E: AVG, SUM, MIN, MAX and COUNT(col) ignore NULLs. Only COUNT(*) counts all rows including those with NULLs.
+S: Classique concours
+
+Q: Comment tester si une colonne est vide (NULL) ?
+D: 1
+- WHERE col = NULL
++ WHERE col IS NULL
+- WHERE col == NULL
+- WHERE col EQUALS NULL
+E: NULL means "unknown", so col = NULL is never true. You must use IS NULL / IS NOT NULL.
+S: Classique concours
+
+Q: Que fait l'opérateur LIKE 'A%' ?
+D: 1
++ Sélectionne les valeurs commençant par A
+- Sélectionne les valeurs finissant par A
+- Sélectionne les valeurs contenant exactement « A% »
+- Sélectionne les valeurs de 2 caractères commençant par A
+E: % = any number of characters (0 or more), _ = exactly one character. 'A%' = starts with A, '%A' = ends with A, 'A_' = 2 characters starting with A.
+S: Classique concours
+
+Q: La condition « WHERE salaire BETWEEN 1000 AND 2000 » est équivalente à :
+D: 2
++ salaire >= 1000 AND salaire <= 2000
+- salaire > 1000 AND salaire < 2000
+- salaire >= 1000 OR salaire <= 2000
+- salaire > 1000 AND salaire <= 2000
+E: BETWEEN is inclusive on both bounds.
+S: Classique concours
+
+Q: Quelle est la différence entre UNION et UNION ALL ?
+D: 2
++ UNION supprime les doublons, UNION ALL les conserve
+- UNION ALL supprime les doublons, UNION les conserve
+- Aucune différence
+- UNION ALL fusionne les colonnes
+E: UNION does a DISTINCT on the combined result (slower). UNION ALL just appends all rows. Both need the same number and compatible types of columns.
+S: Classique concours
+
+Q: Que retourne un INNER JOIN ?
+D: 1
++ Seulement les lignes ayant une correspondance dans les deux tables
+- Toutes les lignes de la table de gauche
+- Toutes les lignes des deux tables
+- Le produit cartésien
+E: INNER JOIN keeps matching rows only. LEFT JOIN keeps all left rows (NULLs where no match). FULL JOIN keeps all rows of both. CROSS JOIN = cartesian product.
+S: Classique concours
+
+Q: Une requête « SELECT * FROM A, B » sans condition de jointure (A : 10 lignes, B : 5 lignes) retourne :
+D: 2
+- 10 lignes
+- 15 lignes
++ 50 lignes
+- 5 lignes
+E: Without a WHERE join condition you get the cartesian product: 10 × 5 = 50 rows.
+S: Classique concours
+
+Q: En MySQL, quel mot-clé limite le nombre de lignes retournées ?
+D: 1
++ LIMIT
+- TOP
+- ROWNUM
+- FETCH ONLY
+E: MySQL/PostgreSQL: LIMIT 10. SQL Server: SELECT TOP 10. Oracle: WHERE ROWNUM <= 10 or FETCH FIRST 10 ROWS ONLY (12c+).
+S: Classique concours
+
+Q: En MySQL, quel attribut génère automatiquement une valeur croissante pour la clé primaire ?
+D: 1
++ AUTO_INCREMENT
+- SEQUENCE
+- IDENTITY(1,1)
+- SERIAL_KEY
+E: MySQL: AUTO_INCREMENT. SQL Server: IDENTITY(1,1). Oracle: SEQUENCE (or IDENTITY in 12c). PostgreSQL: SERIAL / IDENTITY.
+S: Classique concours
+
+Q: Quelle commande MySQL affiche la liste des bases de données ?
+D: 1
++ SHOW DATABASES;
+- LIST DATABASES;
+- SELECT DATABASES;
+- DESCRIBE DATABASES;
+E: SHOW DATABASES; lists databases, USE db; selects one, SHOW TABLES; lists tables, DESCRIBE table; shows its columns.
+S: Classique concours
+
+Q: Quelle commande MySQL affiche la structure d'une table ?
+D: 1
+- SHOW TABLE t;
++ DESCRIBE t;
+- STRUCTURE t;
+- SELECT STRUCTURE FROM t;
+E: DESCRIBE t (or DESC t, or SHOW COLUMNS FROM t) shows column names, types, keys and defaults.
+S: Classique concours
+
+Q: Quel moteur de stockage MySQL supporte les transactions et les clés étrangères ?
+D: 2
+- MyISAM
++ InnoDB
+- MEMORY
+- CSV
+E: InnoDB (default since MySQL 5.5) supports ACID transactions, row-level locking and foreign keys. MyISAM supports neither transactions nor foreign keys.
+S: Classique concours
+
+Q: Quelle requête modifie le salaire de l'employé n°5 ?
+D: 1
+- MODIFY employe SET salaire = 5000 WHERE id = 5;
++ UPDATE employe SET salaire = 5000 WHERE id = 5;
+- ALTER employe SET salaire = 5000 WHERE id = 5;
+- CHANGE employe salaire = 5000 WHERE id = 5;
+E: UPDATE table SET col = value WHERE condition. Forgetting WHERE updates every row!
+S: Classique concours
+
+Q: Quelle requête insère correctement une ligne ?
+D: 1
++ INSERT INTO client (id, nom) VALUES (1, 'Alami');
+- INSERT client VALUES id=1, nom='Alami';
+- ADD INTO client (id, nom) VALUES (1, 'Alami');
+- INSERT INTO client SET (1, 'Alami');
+E: Standard syntax: INSERT INTO table (columns) VALUES (values). (MySQL also accepts INSERT INTO t SET col=val, but not in the form shown.)
+S: Classique concours
+
+Q: Qu'est-ce qu'une vue (VIEW) ?
+D: 1
++ Une table virtuelle définie par une requête SELECT
+- Une copie physique d'une table
+- Un index particulier
+- Une sauvegarde de la base
+E: A view stores only the query, not the data. Used to simplify queries and restrict access (security). A materialized view does store results.
+S: Classique concours
+
+Q: À quoi sert un index sur une colonne ?
+D: 1
++ Accélérer les recherches sur cette colonne
+- Garantir que la colonne n'est jamais NULL
+- Chiffrer la colonne
+- Trier physiquement la table à chaque SELECT
+E: An index (usually a B-tree) speeds up WHERE, JOIN and ORDER BY on that column, but slows down INSERT/UPDATE/DELETE slightly and uses disk space.
+S: Classique concours
+
+Q: Quelle contrainte interdit les doublons dans une colonne mais autorise une valeur NULL ?
+D: 2
+- PRIMARY KEY
++ UNIQUE
+- NOT NULL
+- CHECK
+E: UNIQUE forbids duplicates but allows NULL. PRIMARY KEY = UNIQUE + NOT NULL (only one per table).
+S: Classique concours
+
+Q: Quelle fonction SQL renvoie le nombre de caractères d'une chaîne en MySQL ?
+D: 2
+- SIZE()
++ CHAR_LENGTH() / LENGTH()
+- COUNT()
+- LEN() uniquement
+E: MySQL: CHAR_LENGTH() counts characters, LENGTH() counts bytes. SQL Server uses LEN(). COUNT is an aggregate over rows.
+S: Classique concours
+
+Q: Que retourne « SELECT COUNT(DISTINCT ville) FROM client » ?
+D: 1
+- Le nombre total de clients
++ Le nombre de villes différentes
+- La liste des villes
+- Une erreur
+E: COUNT(DISTINCT col) counts the different non-NULL values.
+S: Classique concours
+
+Q: Quel est l'ordre d'écriture correct des clauses d'un SELECT ?
+D: 2
++ SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY
+- SELECT, WHERE, FROM, GROUP BY, ORDER BY, HAVING
+- SELECT, FROM, GROUP BY, WHERE, HAVING, ORDER BY
+- SELECT, FROM, WHERE, HAVING, GROUP BY, ORDER BY
+E: Written order: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY (LIMIT). Execution order: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY.
+S: Classique concours
+
+Q: Que fait « ORDER BY salaire DESC » ?
+D: 1
+- Trie par salaire croissant
++ Trie par salaire décroissant
+- Supprime les salaires en double
+- Groupe par salaire
+E: ASC = ascending (default), DESC = descending.
+S: Classique concours
+
+Q: Que permet l'instruction GRANT ?
+D: 1
++ Donner des privilèges à un utilisateur
+- Retirer des privilèges
+- Créer un utilisateur
+- Valider une transaction
+E: GRANT gives privileges (GRANT SELECT, INSERT ON t TO user). REVOKE removes them. They belong to the DCL.
+S: Classique concours
+
+Q: Que retourne cette requête ?
+D: 2
+```
+SELECT COUNT(*) FROM employe
+WHERE salaire > (SELECT AVG(salaire) FROM employe);
+```
++ Le nombre d'employés gagnant plus que le salaire moyen
+- Le salaire moyen
+- La liste des employés au-dessus de la moyenne
+- Une erreur : on ne peut pas mettre AVG dans une sous-requête
+E: The subquery computes ONE value (the average). The outer query counts rows above it. Aggregates are forbidden directly in WHERE, but allowed inside a subquery.
+S: Classique concours
+
+Q: Que fait cette requête ?
+D: 2
+```
+SELECT dept, MAX(salaire) FROM employe GROUP BY dept;
+```
++ Elle affiche le salaire maximum de chaque département
+- Elle affiche le salaire maximum de toute l'entreprise
+- Elle affiche seulement le département qui a le plus gros salaire
+- Erreur de syntaxe
+E: GROUP BY dept makes one group per department, and MAX is computed inside each group: one row per department.
+S: Classique concours
+
+Q: La table T(id) contient les valeurs 1, 2 et NULL. Que retourne la requête ?
+D: 3
+```
+SELECT COUNT(*), COUNT(id) FROM T;
+```
++ 3 et 2
+- 3 et 3
+- 2 et 2
+- 2 et 3
+E: COUNT(*) counts rows (3). COUNT(id) counts non-NULL values of id (2). A classic trap.
+S: Classique concours
+
+Q: Que retourne « SELECT * FROM produit WHERE prix IN (10, 20) » ?
+D: 1
++ Les produits dont le prix vaut 10 ou 20
+- Les produits dont le prix est entre 10 et 20
+- Les produits dont le prix vaut 10 et 20 en même temps
+- Une erreur de syntaxe
+E: IN (a, b) is shorthand for prix = 10 OR prix = 20. For a range use BETWEEN.
+S: Classique concours
+
+Q: CLIENT(id, nom), COMMANDE(num, #idClient). Quelle requête affiche les clients ayant passé au moins une commande ?
+D: 2
++ SELECT DISTINCT c.nom FROM CLIENT c JOIN COMMANDE o ON o.idClient = c.id
+- SELECT nom FROM CLIENT WHERE id NOT IN (SELECT idClient FROM COMMANDE)
+- SELECT nom FROM CLIENT, COMMANDE
+- SELECT nom FROM COMMANDE
+E: An inner join keeps only clients that have a matching order; DISTINCT avoids repeating a client with several orders. NOT IN gives the opposite (clients WITHOUT orders), and the comma join without condition is a cartesian product.
+S: Classique concours
+
+Q: Que fait l'instruction « DELETE FROM client; » ?
+D: 1
++ Elle supprime toutes les lignes de la table client
+- Elle supprime la table client
+- Elle ne fait rien sans clause WHERE
+- Elle provoque une erreur de syntaxe
+E: DELETE without WHERE deletes EVERY row but keeps the table. DROP TABLE removes the table itself.
+S: Classique concours
+
+Q: Quelle requête renomme une colonne dans le résultat affiché ?
+D: 1
++ SELECT nom AS client FROM t
+- SELECT nom RENAME client FROM t
+- SELECT nom = client FROM t
+- SELECT client(nom) FROM t
+E: AS gives an alias to a column (or a table) in the result only; the real column name does not change.
+S: Classique concours
+
+Q: En MySQL, quelle requête affiche les 3 salaires les plus élevés ?
+D: 2
++ SELECT salaire FROM emp ORDER BY salaire DESC LIMIT 3
+- SELECT salaire FROM emp ORDER BY salaire ASC LIMIT 3
+- SELECT TOP 3 salaire FROM emp ORDER BY salaire
+- SELECT MAX(3) salaire FROM emp
+E: Sort descending, then keep 3 rows with LIMIT. TOP is SQL Server syntax, and ASC would give the 3 smallest.
+S: Classique concours
+
+Q: Que retourne cette requête (sous-requête corrélée) ?
+D: 3
+```
+SELECT e.nom FROM emp e
+WHERE e.salaire > (SELECT AVG(x.salaire) FROM emp x
+                   WHERE x.dept = e.dept);
+```
++ Les employés qui gagnent plus que la moyenne de leur propre département
+- Les employés qui gagnent plus que la moyenne générale
+- Le département le mieux payé
+- Une erreur : e est inconnu dans la sous-requête
+E: The subquery uses e.dept from the outer row, so it is re-evaluated for each employee with HIS department's average. That's a correlated subquery and it is perfectly valid.
+S: Classique concours
+
+Q: Quelle clause ajoute une règle de validation (ex : âge ≥ 18) à une colonne ?
+D: 2
++ CHECK (age >= 18)
+- VERIFY (age >= 18)
+- ASSERT age >= 18
+- WHERE age >= 18 dans le CREATE TABLE
+E: CHECK constraints reject rows that do not satisfy the condition. (MySQL enforces CHECK since version 8.0.16.)
+S: Classique concours
+
+Q: Qu'affiche « SELECT CONCAT('Bon', 'jour'); » en MySQL ?
+D: 1
++ Bonjour
+- Bon jour
+- 'Bon'+'jour'
+- Une erreur
+E: CONCAT joins strings without adding spaces. In Oracle you can also write 'Bon' || 'jour'.
+S: Classique concours
+
+Q: Avec un LEFT JOIN, que vaut une colonne de la table de droite quand il n'y a pas de correspondance ?
+D: 2
++ NULL
+- 0
+- Une chaîne vide
+- La ligne est supprimée du résultat
+E: LEFT JOIN keeps every row of the left table and fills the right columns with NULL when nothing matches. That's how you find "clients without orders": ... WHERE o.num IS NULL.
+S: Classique concours
+
+Q: Que donne « SELECT ville FROM A INTERSECT SELECT ville FROM B » ?
+D: 3
++ Les villes présentes à la fois dans A et dans B
+- Les villes de A absentes de B
+- Toutes les villes de A et de B
+- Le produit cartésien des deux tables
+E: INTERSECT = common rows. UNION = all rows (no duplicates). EXCEPT (MINUS in Oracle) = rows of the first query missing from the second.
+S: Classique concours
+
+Q: Quelle requête affiche, pour chaque ville, le nombre de clients, uniquement pour les villes de plus de 50 clients, triées du plus grand au plus petit ?
+D: 3
++ SELECT ville, COUNT(*) FROM client GROUP BY ville HAVING COUNT(*) > 50 ORDER BY COUNT(*) DESC
+- SELECT ville, COUNT(*) FROM client WHERE COUNT(*) > 50 GROUP BY ville ORDER BY 2 DESC
+- SELECT ville, COUNT(*) FROM client GROUP BY ville ORDER BY COUNT(*) DESC HAVING COUNT(*) > 50
+- SELECT ville FROM client HAVING COUNT(*) > 50
+E: Order of clauses: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY. The condition on COUNT goes in HAVING (never WHERE), and HAVING comes before ORDER BY.
+S: Classique concours

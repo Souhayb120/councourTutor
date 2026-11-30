@@ -1,0 +1,363 @@
+@id systemes
+@name Systèmes (Linux / Windows)
+@icon 🐧
+@desc Commandes Unix/Linux, processus, droits, Windows, PowerShell
+
+Q: Sous UNIX, la commande « ls » permet de :
+D: 1
+- Changer de répertoire
+- Créer un nouveau répertoire
++ Lister le contenu d'un répertoire
+- Déplacer un fichier
+E: ls lists files (ls -l details, ls -a hidden files). cd changes directory, mkdir creates one, mv moves/renames.
+S: Équipement 2016
+
+Q: L'appel système fork() permet de :
+D: 3
+- Créer un processus par duplication du même fichier
+- Créer un processus à partir d'une structure générale du noyau
++ Créer un processus par recopie d'un autre (le processus appelant)
+- Créer un processus nouveau sans lien
+E: fork() duplicates the calling process: the child is a copy of the parent. It returns 0 in the child, the child's PID in the parent, -1 on error. exec() then replaces the program.
+S: Équipement 2016
+
+Q: Comment sait-on que le parent d'un processus est mort ?
+D: 3
+- getppid() retourne 0
+- getpid() retourne -1
++ getppid() retourne 1
+- getppid() retourne -1
+E: An orphan process is adopted by init (PID 1) (or by a subreaper on modern systems), so getppid() returns 1.
+S: Équipement 2016
+
+Q: Quel fichier système peut être utilisé pour créer une simple association adresse IP ↔ nom d'hôte ?
+D: 2
+- /etc/hostname
+- /etc/nsswitch
++ /etc/hosts
+- /etc/motd
+E: /etc/hosts maps IPs to names locally (Windows: C:\Windows\System32\drivers\etc\hosts). /etc/hostname = this machine's name, /etc/motd = message of the day.
+S: Pupitreur 2016
+
+Q: Qu'est-ce que PowerShell ?
+D: 1
++ Une interface en ligne de commande et un langage de script intégré à Windows
+- Un programme de gestion de l'alimentation électrique
+- Un programme de gestion de la puissance du processeur
+E: PowerShell is Microsoft's object-based shell and scripting language (cmdlets like Get-Process).
+S: Finances 2014
+
+Q: Quelle commande Linux affiche le répertoire courant ?
+D: 1
++ pwd
+- cd
+- dir
+- path
+E: pwd = print working directory.
+S: Classique concours
+
+Q: Quelle commande Linux change les droits d'accès d'un fichier ?
+D: 1
++ chmod
+- chown
+- chgrp
+- umask
+E: chmod changes permissions (chmod 755 f). chown changes the owner, chgrp the group.
+S: Classique concours
+
+Q: Que signifie chmod 754 fichier ?
+D: 2
++ Propriétaire rwx, groupe r-x, autres r--
+- Propriétaire r-x, groupe rwx, autres r--
+- Tout le monde a tous les droits
+- Propriétaire rw-, groupe r-x, autres r--
+E: r=4, w=2, x=1. 7 = 4+2+1 = rwx, 5 = 4+1 = r-x, 4 = r--. Order: user, group, others.
+S: Classique concours
+
+Q: Quelle commande Linux supprime un répertoire non vide et son contenu ?
+D: 2
+- rmdir rep
++ rm -r rep
+- del rep
+- delete rep
+E: rmdir only removes EMPTY directories. rm -r removes recursively (-f forces, careful!).
+S: Classique concours
+
+Q: Quelle commande affiche les processus en cours sous Linux ?
+D: 1
++ ps
+- ls
+- proc
+- tasklist
+E: ps aux lists processes; top/htop shows them live. tasklist is the Windows equivalent.
+S: Classique concours
+
+Q: Quelle commande Linux termine un processus par son PID ?
+D: 1
++ kill
+- stop
+- end
+- exit
+E: kill PID sends SIGTERM (15); kill -9 PID sends SIGKILL (forced). Windows: taskkill /PID.
+S: Classique concours
+
+Q: Quelle commande Linux recherche une chaîne de caractères dans un fichier ?
+D: 1
++ grep
+- find
+- cat
+- locate
+E: grep "motif" fichier searches text inside files. find searches for files by name/attributes. cat displays a file.
+S: Classique concours
+
+Q: Le super-utilisateur sous Linux s'appelle :
+D: 1
++ root
+- admin
+- administrator
+- system
+E: root (UID 0) has all rights. sudo runs a single command as root.
+S: Classique concours
+
+Q: Que fait le symbole « | » (pipe) dans un shell ?
+D: 2
++ Il envoie la sortie d'une commande en entrée d'une autre
+- Il redirige vers un fichier
+- Il exécute deux commandes en parallèle
+- Il commente la ligne
+E: ls -l | grep ".txt". ">" redirects output to a file (overwrite), ">>" appends.
+S: Classique concours
+
+Q: Quelle commande Linux copie un fichier ?
+D: 1
++ cp
+- mv
+- copy
+- dup
+E: cp source dest copies, mv moves/renames, rm removes.
+S: Classique concours
+
+Q: Dans quel répertoire Linux se trouvent principalement les fichiers de configuration ?
+D: 2
+- /bin
++ /etc
+- /home
+- /var
+E: /etc = configuration, /bin and /usr/bin = executables, /home = user directories, /var = variable data (logs in /var/log), /tmp = temporary files.
+S: Classique concours
+
+Q: Le noyau (kernel) d'un système d'exploitation :
+D: 2
++ Gère les ressources matérielles (processeur, mémoire, périphériques) et les processus
+- Est l'interface graphique
+- Est un logiciel de traitement de texte
+- Est le BIOS
+E: The kernel is the core of the OS: scheduling, memory management, drivers, system calls. The shell/GUI sit on top.
+S: Classique concours
+
+Q: Un système d'exploitation multitâche permet :
+D: 1
++ D'exécuter plusieurs programmes en même temps (en apparence ou réellement)
+- D'avoir plusieurs écrans
+- D'avoir plusieurs disques durs
+- De se connecter à plusieurs réseaux uniquement
+E: The scheduler shares CPU time between processes (time-sharing), or runs them truly in parallel on multi-core CPUs.
+S: Classique concours
+
+Q: Qu'est-ce qu'un interblocage (deadlock) ?
+D: 2
++ Une situation où plusieurs processus s'attendent mutuellement indéfiniment pour des ressources
+- Un virus
+- Un arrêt de l'ordinateur
+- Un processus terminé
+E: Example: P1 holds A and waits for B; P2 holds B and waits for A. Neither progresses.
+S: Classique concours
+
+Q: Quel système de fichiers est natif de Windows moderne ?
+D: 1
++ NTFS
+- ext4
+- HFS+
+- XFS
+E: NTFS (Windows), ext4 (Linux), APFS/HFS+ (macOS). FAT32 is universal but limited to 4 GB files.
+S: Classique concours
+
+Q: Quelle est la taille maximale d'un fichier sur une partition FAT32 ?
+D: 3
++ 4 Go (moins 1 octet)
+- 2 Go
+- 16 Go
+- Illimitée
+E: FAT32 stores file size in 32 bits → max 4 GB - 1 byte. Use NTFS or exFAT for bigger files.
+S: Classique concours
+
+Q: Quelle commande Windows vérifie et répare les erreurs d'un disque ?
+D: 2
++ chkdsk
+- format
+- diskpart
+- defrag
+E: chkdsk /f fixes file-system errors. defrag defragments, diskpart manages partitions, format erases/creates a file system.
+S: Classique concours
+
+Q: Le raccourci Ctrl + Alt + Suppr sous Windows permet :
+D: 1
++ D'accéder au menu de sécurité (gestionnaire des tâches, verrouillage…)
+- De copier
+- D'éteindre immédiatement l'écran
+- D'ouvrir le navigateur
+E: It opens the secure screen (lock, change password, Task Manager). Ctrl + Shift + Esc opens Task Manager directly.
+S: Classique concours
+
+Q: Que permet la virtualisation ?
+D: 1
++ Exécuter plusieurs systèmes d'exploitation (machines virtuelles) sur une même machine physique
+- Augmenter la taille physique de la RAM
+- Supprimer les virus
+- Remplacer le réseau
+E: A hypervisor (VMware ESXi, Hyper-V, KVM, VirtualBox) shares the hardware between virtual machines.
+S: Classique concours
+
+Q: Quelle affirmation est fausse concernant la technologie de virtualisation ?
+D: 3
+- Une machine apparemment saine peut transporter une machine virtuelle corrompue
+- Elle facilite les sauvegardes et offre un niveau élevé de performance
+- On peut héberger des applications gourmandes comme un SGBD
++ La technologie est intéressante mais reste coûteuse en temps et en licences
+E: Virtualisation actually REDUCES costs (server consolidation, fewer machines, faster deployment). The other statements are true.
+S: QCM dev
+
+Q: Un « thread » (processus léger) :
+D: 2
++ Partage l'espace mémoire du processus qui le contient
+- Possède toujours sa propre mémoire séparée
+- Est un fichier
+- Est un type de disque
+E: Threads of the same process share memory and resources, which makes them light but requires synchronisation (mutex, semaphores).
+S: Classique concours
+
+Q: Quelle commande Linux affiche les 10 dernières lignes d'un fichier ?
+D: 1
++ tail
+- head
+- cat
+- less
+E: tail shows the end (tail -f follows a log live); head shows the first 10 lines.
+S: Classique concours
+
+Q: Que fait la commande « ls -l | grep txt | wc -l » ?
+D: 3
++ Elle compte les lignes du listing qui contiennent « txt »
+- Elle supprime les fichiers .txt
+- Elle affiche les fichiers .txt triés
+- Elle crée un fichier txt
+E: Pipes chain commands: ls -l lists, grep keeps lines containing "txt", wc -l counts the lines left.
+S: Classique concours
+
+Q: Quelle commande Linux change le propriétaire d'un fichier ?
+D: 2
++ chown
+- chmod
+- passwd
+- su
+E: chown user:group file changes owner (and group). chmod changes permissions, passwd changes a password, su switches user.
+S: Classique concours
+
+Q: Quelle valeur numérique correspond aux droits rw-r--r-- ?
+D: 2
++ 644
+- 755
+- 600
+- 664
+E: rw- = 4+2 = 6, r-- = 4, r-- = 4 → 644 (typical for files). 755 is typical for directories and scripts.
+S: Classique concours
+
+Q: Quelle valeur numérique correspond aux droits rwxr-x--- ?
+D: 3
++ 750
+- 754
+- 740
+- 770
+E: rwx = 7, r-x = 4+1 = 5, --- = 0 → 750.
+S: Classique concours
+
+Q: La commande « cd .. » permet :
+D: 1
++ De remonter au répertoire parent
+- D'aller au répertoire personnel
+- D'aller à la racine
+- De rester dans le même répertoire
+E: .. = parent directory, . = current directory, ~ = home directory, / = root.
+S: Classique concours
+
+Q: Dans « ls > liste.txt », que fait le symbole « > » ?
+D: 2
++ Il redirige la sortie vers le fichier en l'écrasant
+- Il ajoute la sortie à la fin du fichier
+- Il lit le contenu du fichier
+- Il compare deux fichiers
+E: > overwrites, >> appends, < reads input from a file, | sends output to another command.
+S: Classique concours
+
+Q: Quel algorithme d'ordonnancement exécute les processus dans leur ordre d'arrivée ?
+D: 2
++ FIFO (FCFS)
+- Round Robin
+- SJF (plus court d'abord)
+- Par priorité
+E: FCFS = First Come First Served: simple, but a long process makes all the others wait.
+S: Classique concours
+
+Q: L'algorithme d'ordonnancement Round Robin attribue le processeur :
+D: 3
++ À tour de rôle, pendant un quantum de temps fixe
+- Au processus le plus court d'abord
+- Au processus le plus prioritaire
+- Au dernier processus arrivé
+E: Each process runs for a time slice (quantum), then goes to the back of the queue. It is fair and used in time-sharing systems.
+S: Classique concours
+
+Q: Un processus « zombie » est :
+D: 3
++ Un processus terminé dont le parent n'a pas encore récupéré le code de retour (avec wait)
+- Un virus qui se cache dans le système
+- Un processus qui consomme 100 % du processeur
+- Un processus suspendu par l'utilisateur
+E: A zombie uses no CPU, only an entry in the process table until its parent calls wait(). Do not confuse with an orphan (parent dead, adopted by init).
+S: Classique concours
+
+Q: Quelle commande Windows (invite de commandes) liste le contenu d'un répertoire ?
+D: 1
++ dir
+- ls
+- list
+- show
+E: Windows cmd: dir, cd, copy, del, md. Linux: ls, cd, cp, rm, mkdir.
+S: Classique concours
+
+Q: Quel signal envoie la commande « kill -9 PID » ?
+D: 3
++ SIGKILL : arrêt forcé, impossible à intercepter
+- SIGTERM : demande d'arrêt propre
+- SIGINT : interruption clavier (Ctrl+C)
+- SIGSTOP : pause
+E: kill PID alone sends SIGTERM (15), which the program can catch to clean up. kill -9 sends SIGKILL, which the kernel enforces immediately.
+S: Classique concours
+
+Q: Quelle commande Linux affiche l'espace disque libre des partitions ?
+D: 2
++ df -h
+- du -h
+- free -h
+- top
+E: df = disk free (per partition). du = disk usage of files/folders. free = RAM usage.
+S: Classique concours
+
+Q: Sous Linux, un chemin absolu commence toujours par :
+D: 1
++ /
+- ~
+- .
+- C:\
+E: / is the root of the single Linux tree, e.g. /home/ali/doc.txt. A relative path starts from the current directory.
+S: Classique concours

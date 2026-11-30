@@ -1,0 +1,468 @@
+@id langages
+@name Langages (C, PHP, Python, C#)
+@icon 💻
+@desc Langage C, PHP, Python, C#/.NET, compilation vs interprétation
+
+Q: Langages : quelle affirmation est fausse ?
+D: 2
+- Un programme écrit dans un langage « compilé » est traduit une fois pour toutes par un compilateur, qui génère un fichier autonome
+- Un programme écrit dans un langage interprété a besoin d'un interpréteur pour traduire au fur et à mesure les instructions
++ Le langage machine, c'est-à-dire les données telles qu'elles arrivent au processeur, est formé de données élémentaires de 0 à F en hexadécimal
+E: Machine language is BINARY (0s and 1s). Hexadecimal is only a human-friendly way to write it. The two other statements correctly define compilation and interpretation.
+S: QCM général
+
+Q: En langage C, une fonction qui retourne un pointeur peut :
+D: 3
+- Retourner un pointeur sur n'importe quelle variable locale
++ Retourner un pointeur sur une zone mémoire correspondant aux variables globales
++ Retourner un pointeur sur une zone mémoire allouée dynamiquement
+- On ne peut pas retourner un pointeur
+E: Local variables live on the stack and are destroyed when the function returns (dangling pointer). Globals and malloc'd (heap) memory survive, so pointers to them are safe to return.
+S: Équipement 2016
+
+Q: En langage C, une instruction simple est toujours terminée par un point-virgule « ; » :
+D: 1
++ Oui
+- Non
+- Ce n'est pas obligatoire
+- Elle se termine par une virgule
+E: In C every simple statement ends with ";". Blocks { } and preprocessor directives (#include) don't need one.
+S: Équipement 2016
+
+Q: En langage C, les instructions de contrôle permettant de faire des choix sont :
+D: 2
++ if (expression) instruction else instruction
+- if expression then instruction else instruction
++ switch (expression) { case const1: instructions … }
+- case expression in const1: instructions …
+E: C uses if/else and switch/case. "then" belongs to Pascal/pseudo-code, "case … in" to shell scripts.
+S: Équipement 2016
+
+Q: Comment nomme-t-on une variable contenant l'adresse d'une autre variable ?
+D: 1
+- Un variant
+- Une référence
++ Un pointeur
+- Une variante
+E: A pointer stores a memory address: int *p = &x; *p gives the value of x.
+S: Équipement 2016
+
+Q: En C, que fait l'opérateur « & » devant une variable (ex : &x) ?
+D: 1
++ Il donne l'adresse de la variable
+- Il donne la valeur pointée
+- C'est un ET logique
+- Il déclare une référence
+E: &x = address of x. *p = value at address p (dereference). && = logical AND, & between two ints = bitwise AND.
+S: Classique concours
+
+Q: Qu'affiche ce programme C ?
+D: 2
+```
+#include <stdio.h>
+int main() {
+    int a = 10, *p = &a;
+    *p = *p + 5;
+    printf("%d", a);
+    return 0;
+}
+```
+- 10
++ 15
+- L'adresse de a
+- Erreur
+E: p points to a. *p = *p + 5 modifies a through the pointer: a becomes 15.
+S: Classique concours
+
+Q: Qu'affiche ce code C ?
+D: 3
+```
+int i;
+for (i = 0; i < 5; i++);
+printf("%d", i);
+```
+- 01234
+- 4
++ 5
+- Erreur de compilation
+E: The ";" right after for() makes the loop body empty. The loop just counts i up to 5, then printf runs once and prints 5. A classic trap!
+S: Classique concours
+
+Q: Quelle fonction C alloue dynamiquement de la mémoire ?
+D: 1
++ malloc
+- new
+- alloc
+- free
+E: malloc (and calloc/realloc) allocate on the heap; free releases. new/delete are C++.
+S: Classique concours
+
+Q: En C, quel format de printf affiche un entier ?
+D: 1
++ %d
+- %f
+- %c
+- %s
+E: %d (or %i) int, %f float/double, %c char, %s string, %x hexadecimal, %p pointer.
+S: Classique concours
+
+Q: En C, une chaîne de caractères se termine par :
+D: 2
++ Le caractère '\0'
+- Le caractère '\n'
+- Un point
+- Rien de particulier
+E: C strings are char arrays terminated by the null character '\0'. "abc" occupies 4 bytes.
+S: Classique concours
+
+Q: En langage PHP, laquelle des assertions suivantes est vraie ?
+D: 2
+- Une classe abstraite est introduite par : abstracted class
+- Une classe qui a toutes ses méthodes abstraites doit être déclarée comme interface
++ Il est strictement interdit d'instancier une classe abstraite
+- Une classe abstraite doit être implémentée
+E: In PHP the keyword is "abstract class" and you cannot do new on it (fatal error). A fully abstract class is allowed (it is not forced to be an interface), and abstract classes are extended, not implemented.
+S: Santé 2021 / Équipement 2016
+
+Q: Comment récupérer les champs d'un formulaire dans un script PHP ?
+D: 1
+- En établissant une connexion socket
+- En interrogeant la base de données
++ En consultant les variables $_GET et $_POST
+- En faisant appel à JavaScript
+E: Superglobals $_GET (data in the URL, method="get") and $_POST (request body, method="post"). $_REQUEST combines both (+ cookies).
+S: Équipement 2016
+
+Q: En PHP, comment commence le nom d'une variable ?
+D: 1
++ Par $
+- Par @
+- Par #
+- Par &
+E: $nom = "Ali"; PHP variables always start with $.
+S: Classique concours
+
+Q: En PHP, quel opérateur concatène deux chaînes ?
+D: 1
+- +
++ . (point)
+- &
+- ,
+E: "Bon" . "jour" → "Bonjour". JavaScript and Java use +.
+S: Classique concours
+
+Q: Quelle fonction PHP permet de démarrer une session ?
+D: 1
++ session_start()
+- start_session()
+- session_open()
+- $_SESSION_START
+E: session_start() must be called before any output; then data is stored in $_SESSION['key'].
+S: Classique concours
+
+Q: Quelle extension PHP est recommandée pour accéder à MySQL de façon sécurisée et portable ?
+D: 2
++ PDO (avec requêtes préparées)
+- mysql_query()
+- odbc_exec() uniquement
+- fopen()
+E: PDO with prepared statements protects against SQL injection and works with many DBMS. The old mysql_* functions were removed in PHP 7.
+S: Classique concours
+
+Q: Que fait « include » en PHP si le fichier n'existe pas ?
+D: 2
++ Il émet un avertissement (warning) et le script continue
+- Il arrête le script avec une erreur fatale
+- Rien du tout
+- Il crée le fichier
+E: include → warning, continues. require → fatal error, stops. include_once / require_once avoid double inclusion.
+S: Classique concours
+
+Q: En Python, comment délimite-t-on un bloc d'instructions ?
+D: 1
+- Par des accolades { }
++ Par l'indentation
+- Par begin / end
+- Par des points-virgules
+E: Python uses indentation (usually 4 spaces) after a ":" to define blocks.
+S: Classique concours
+
+Q: Qu'affiche ce code Python ?
+D: 2
+```
+liste = [1, 2, 3, 4, 5]
+print(liste[1:3])
+```
+- [1, 2, 3]
++ [2, 3]
+- [2, 3, 4]
+- [1, 2]
+E: Slicing [start:end] includes start and excludes end. Index 1 = 2, index 2 = 3 → [2, 3].
+S: Classique concours
+
+Q: En Python, quel type est immuable (non modifiable) ?
+D: 2
+- list
+- dict
++ tuple
+- set
+E: tuple (1, 2) and str are immutable. list, dict and set can be modified in place.
+S: Classique concours
+
+Q: Qu'affiche print(type(3/2)) en Python 3 ?
+D: 2
+- <class 'int'>
++ <class 'float'>
+- <class 'str'>
+- Une erreur
+E: In Python 3, / always returns a float (3/2 = 1.5). // is integer (floor) division: 3//2 = 1.
+S: Classique concours
+
+Q: Quel mot-clé Python définit une fonction ?
+D: 1
+- function
++ def
+- func
+- lambda uniquement
+E: def nom(params): defines a function. lambda creates small anonymous functions.
+S: Classique concours
+
+Q: Qu'affiche ce code Python ?
+D: 2
+```
+x = [i * 2 for i in range(4)]
+print(x)
+```
++ [0, 2, 4, 6]
+- [2, 4, 6, 8]
+- [0, 2, 4, 6, 8]
+- [0, 1, 2, 3]
+E: range(4) = 0, 1, 2, 3 (4 excluded). This list comprehension doubles each value.
+S: Classique concours
+
+Q: En C#, quel mot-clé permet d'hériter d'une classe ?
+D: 2
+- extends
++ : (deux-points)
+- inherits
+- implements
+E: C#: class B : A { }. The same colon is used for interfaces. VB.NET uses Inherits, Java uses extends.
+S: Classique concours
+
+Q: Le code C# est compilé en :
+D: 2
+- Code machine natif directement
++ Code intermédiaire MSIL/CIL exécuté par le CLR
+- Bytecode Java
+- JavaScript
+E: .NET languages compile to CIL (Common Intermediate Language); the CLR (Common Language Runtime) JIT-compiles it to native code, like the JVM does for Java bytecode.
+S: Classique concours
+
+Q: Vous développez un contrôle personnalisé (formulaire d'authentification) réutilisable au sein de l'ensemble des sites web ASP.NET que vous développez. Quelle classe de base utiliser ?
+D: 3
+- System.Web.UI.WebControls.Login
+- System.Web.UI.WebControls.LoginView
+- System.Web.UI.UserControl
++ System.Web.UI.WebControls.WebControl
+E: A UserControl (.ascx) is tied to one web application. A custom server control deriving from WebControl is compiled into a DLL and can be reused across many sites.
+S: Santé 2021
+
+Q: Parmi les contrôles ASP.NET suivants, lesquels supportent la pagination par défaut ?
+D: 3
+- Repeater
++ GridView
++ ListView
++ FormView
+E: GridView (AllowPaging), ListView (with DataPager) and FormView support paging. Repeater has no built-in paging.
+S: Santé 2021
+
+Q: Dans une page ASPX avec un ListView, comment afficher chaque ligne avec un contrôle utilisateur différent selon le type de produit ?
+D: 3
++ S'abonner à l'événement ItemDataBound du ListView puis instancier dynamiquement le contrôle correspondant
+- S'abonner à l'événement DataBound du ListView puis instancier le contrôle
+- Surcharger DataBind() du ListView
+- Surcharger DataBind() de la page ASPX
+E: ItemDataBound fires for EACH item after it is bound to its data, so you can inspect the product type and load the right control. DataBound fires only once for the whole list.
+S: Santé 2021
+
+Q: Quel langage est un langage de requêtes et non de programmation générale ?
+D: 1
++ SQL
+- C
+- Java
+- Python
+E: SQL is a declarative query language for databases. C, Java, Python are general-purpose programming languages.
+S: Classique concours
+
+Q: Lequel de ces langages est interprété (classiquement) ?
+D: 1
+- C
+- C++
++ Python
+- Pascal (compilé)
+E: Python, PHP, JavaScript are interpreted. C, C++ and Pascal are compiled to machine code. Java/C# are compiled to bytecode then interpreted/JIT by a VM.
+S: Classique concours
+
+Q: Qu'affiche ce programme C ?
+D: 3
+```
+int t[5] = {1, 2, 3, 4, 5};
+printf("%d", *(t + 2));
+```
++ 3
+- 2
+- L'adresse de t[2]
+- 1
+E: An array name is a pointer to its first element. t + 2 points to t[2], and * reads the value there: *(t + 2) is exactly t[2] = 3.
+S: Classique concours
+
+Q: Qu'affiche ce programme C ?
+D: 3
+```
+int x = 5;
+int y = x++ * 2;
+printf("%d %d", x, y);
+```
++ 6 10
+- 6 12
+- 5 10
+- 5 12
+E: x++ gives the OLD value (5) to the expression, then increments x. So y = 5 * 2 = 10 and x becomes 6.
+S: Classique concours
+
+Q: Qu'affiche ce programme C ?
+D: 2
+```
+printf("%d", 10 / 3 * 3);
+```
++ 9
+- 10
+- 9.99
+- 3
+E: 10 / 3 between integers is 3 (integer division, decimals dropped), then 3 * 3 = 9.
+S: Classique concours
+
+Q: En C, que vaut sizeof(char) ?
+D: 2
++ 1
+- 2
+- 4
+- 8
+E: The C standard defines sizeof(char) as exactly 1 byte. int is usually 4 bytes, double 8.
+S: Classique concours
+
+Q: Qu'affiche ce code C ?
+D: 3
+```
+char s[] = "abc";
+printf("%d %d", (int) strlen(s), (int) sizeof(s));
+```
++ 3 4
+- 3 3
+- 4 4
+- 4 3
+E: strlen counts characters before '\0' (3). sizeof counts the whole array including the final '\0' (4 bytes).
+S: Classique concours
+
+Q: En C, quelle boucle s'exécute toujours au moins une fois ?
+D: 2
++ do … while
+- while
+- for
+- Aucune
+E: do { … } while (condition); tests the condition AFTER the body. while and for test before, so they may run 0 times.
+S: Classique concours
+
+Q: Qu'affiche ce code PHP ?
+D: 2
+```
+$a = "5";
+$b = 3;
+echo $a + $b;
+```
++ 8
+- 53
+- Une erreur
+- "5"+3
+E: In PHP + is always numeric addition: the string "5" is converted to the number 5. To concatenate you use the dot: $a . $b gives "53".
+S: Classique concours
+
+Q: Qu'affiche ce code PHP ?
+D: 1
+```
+$t = array(1, 2, 3);
+echo count($t);
+```
++ 3
+- 2
+- 6
+- Une erreur
+E: count() returns the number of elements of an array.
+S: Classique concours
+
+Q: En PHP, quelle fonction affiche le type ET la valeur d'une variable (utile pour déboguer) ?
+D: 2
++ var_dump()
+- echo
+- strlen()
+- isset()
+E: var_dump($x) prints type and value (e.g. int(5), string(3) "abc"). print_r() shows the structure without types; isset() only tests if a variable exists and is not null.
+S: Classique concours
+
+Q: Qu'affiche ce code Python ?
+D: 2
+```
+print("ab" * 3)
+```
++ ababab
+- ab3
+- Une erreur
+- aabbcc
+E: Multiplying a string by an integer repeats it.
+S: Classique concours
+
+Q: Qu'affiche ce code Python ?
+D: 1
+```
+d = {"a": 1, "b": 2}
+print(len(d))
+```
++ 2
+- 4
+- 1
+- Une erreur
+E: len() of a dictionary returns the number of key-value pairs: 2.
+S: Classique concours
+
+Q: Qu'affiche ce code Python ?
+D: 3
+```
+x = [1, 2, 3]
+y = x
+y.append(4)
+print(x)
+```
++ [1, 2, 3, 4]
+- [1, 2, 3]
+- [4]
+- Une erreur
+E: y = x does not copy the list: both names point to the SAME list object, so modifying y modifies x. To copy: y = x.copy() or y = x[:].
+S: Classique concours
+
+Q: En Python, quelle structure permet de gérer une exception ?
+D: 2
++ try / except
+- try / catch
+- on error goto
+- throw / catch
+E: Python uses try / except (and finally). Java, C# and JavaScript use try / catch.
+S: Classique concours
+
+Q: Quel langage est aujourd'hui recommandé par Google pour le développement Android natif ?
+D: 1
++ Kotlin
+- Swift
+- PHP
+- COBOL
+E: Kotlin (fully interoperable with Java) is Google's preferred Android language. Swift is for Apple iOS.
+S: Classique concours

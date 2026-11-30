@@ -1,0 +1,659 @@
+@id reseaux
+@name Réseaux
+@icon 🌐
+@desc Modèle OSI, TCP/IP, adressage IP, sous-réseaux, équipements, câblage
+
+Q: Quel type d'adressage se trouve au niveau de la couche 2 du modèle OSI ?
+D: 2
+- Logique
+- Physique
++ MAC
+- IP
+E: Layer 2 (Data Link) uses MAC addresses (48-bit hardware addresses burned into the network card). IP is a logical address at layer 3. "Physique" is a trap: layer 1 has no addressing at all.
+S: Santé 2021
+
+Q: Quelle couche OSI est associée à l'adressage IP ?
+D: 1
++ 3
+- 4
+- 5
+- 6
+E: IP works at layer 3, the Network layer, which handles logical addressing and routing between networks. Layer 4 = Transport (TCP/UDP), 5 = Session, 6 = Presentation.
+S: Santé 2021
+
+Q: Les informations qui transitent via Internet sont découpées en morceaux qui s'appellent des :
+D: 1
+- Trames
+- Enregistrements
++ Paquets
+- Messages
+E: On the Internet (IP, layer 3) data units are called packets. Frames are layer 2 units (Ethernet), segments are layer 4 (TCP), messages/data are the application layer.
+S: Santé 2021
+
+Q: Une adresse IPv6 contient combien d'octets en tout ?
+D: 2
+- 4 octets
+- 8 octets
++ 16 octets
+- 32 octets
+E: IPv6 addresses are 128 bits = 16 bytes (octets). IPv4 addresses are 32 bits = 4 bytes.
+S: Santé 2021
+
+Q: Un réseau de classe B est découpé en plusieurs sous-réseaux et on obtient un masque final valant 255.255.252.0. En combien de sous-réseaux le réseau de départ a-t-il été découpé ?
+D: 3
+- 32
++ 64
+- 128
+- 256
+E: Class B default mask is /16 (255.255.0.0). 255.255.252.0 is /22. 22 - 16 = 6 borrowed bits, so 2^6 = 64 subnets.
+S: Santé 2021
+
+Q: Un réseau a comme adresse 180.35.128.0 de masque 255.255.240.0. Quelle est l'adresse de broadcast ?
+D: 3
+- 180.35.255.255
++ 180.35.143.255
+- 180.35.159.255
+- 180.35.192.255
+E: Mask 240 in the 3rd octet means block size 256 - 240 = 16. The network spans 128 to 128+16-1 = 143 in the 3rd octet. Broadcast = last address = 180.35.143.255.
+S: Santé 2021
+
+Q: Un réseau a comme masque 255.255.255.224. Combien de machines peut-il y avoir sur un tel réseau ?
+D: 3
+- 254
+- 128
+- 224
++ 30
+E: 224 = 11100000, so 5 host bits remain. 2^5 = 32 addresses, minus the network address and the broadcast address = 30 usable hosts.
+S: Santé 2021
+
+Q: On découpe un réseau dont le masque est 255.255.224.0 en 16 sous-réseaux. Quel est le nouveau masque ?
+D: 3
++ 255.255.254.0
+- 255.255.255.0
+- 255.255.252.0
+- 255.255.248.0
+E: 255.255.224.0 = /19. 16 subnets need 4 extra bits (2^4 = 16), so /23 = 255.255.254.0.
+S: Santé 2021
+
+Q: Choisissez, parmi les énoncés ci-dessous, la définition de la latence :
+D: 2
+- Le bruit provenant de l'extérieur d'un câble
+- La dégradation d'un signal au cours de son passage dans un média
+- Le temps nécessaire à une carte réseau pour placer une trame sur le média
++ Le délai entre le moment où la trame quitte l'équipement source et celui où elle atteint sa destination
+E: Latency is the end-to-end delay for data to travel from source to destination. External noise = interference (EMI), signal degradation = attenuation.
+S: Santé 2021
+
+Q: Parmi les équipements suivants, lesquels peuvent prolonger un domaine de collision ?
+D: 3
+- Un commutateur
++ Un concentrateur
+- Un pont
++ Un répéteur
+E: Hubs (concentrateurs) and repeaters are layer-1 devices: they just regenerate bits, so all ports share one collision domain. Switches and bridges are layer-2 devices: each port is its own collision domain, so they split collision domains.
+S: Santé 2021
+
+Q: Quand devez-vous utiliser un câble droit dans un réseau ?
+D: 2
+- Pour connecter un routeur via le port console
+- Pour connecter un commutateur à un autre
++ Pour connecter un hôte à un commutateur
+- Pour connecter un hôte à un autre
+E: Straight-through cables connect DIFFERENT device types (PC to switch, switch to router). Same device types (PC-PC, switch-switch) traditionally need a crossover cable. The console port uses a rollover (console) cable.
+S: Santé 2021
+
+Q: Quand devez-vous utiliser un câble croisé dans un réseau ?
+D: 2
+- Pour connecter un hôte au routeur via le port console
+- Pour connecter un hôte à un commutateur
++ Pour connecter un hôte à un autre
+- Pour connecter un commutateur à un routeur
+E: Crossover cables connect SIMILAR devices (PC to PC, switch to switch, router to router, and PC to router Ethernet port). PC to switch and switch to router use straight cables.
+S: Santé 2021
+
+Q: Quels fils sont utilisés lors de l'émission et la réception des signaux sur un câble 100BaseTX ?
+D: 3
+- Émission : 1-2 ; Réception : 3-4
+- Émission : 1-3 ; Réception : 2-6
++ Émission : 1-2 ; Réception : 3-6
+- Émission : 3-4 ; Réception : 2-6
+E: In 10/100BaseT Ethernet only 2 pairs are used: pins 1-2 transmit (TX) and pins 3-6 receive (RX). Pins 4-5 and 7-8 are unused (Gigabit uses all 4 pairs).
+S: Santé 2021
+
+Q: Avec une topologie physique en étoile, l'élément qui effectue une diffusion du signal s'appelle un :
+D: 2
+- Routeur
+- Commutateur
++ Concentrateur
+- Pont
+E: A hub (concentrateur) repeats (broadcasts) every incoming signal to all its ports. A switch sends frames only to the destination port using its MAC table.
+S: Santé 2021
+
+Q: Lorsqu'un serveur répond à une requête Web, quelle est l'opération effectuée juste après l'encapsulation des données en segments TCP ?
+D: 3
+- Le client désencapsule le segment et ouvre la page
+- Le serveur convertit les données en bits
++ Le serveur insère l'adresse IP de la source et de la destination dans l'en-tête de chaque segment pour livrer les paquets
+- Le serveur ajoute les adresses physiques à l'en-tête de chaque paquet
+E: Encapsulation goes top-down: Data → Segment (layer 4, TCP) → Packet (layer 3, adds IP addresses) → Frame (layer 2, adds MAC addresses) → Bits (layer 1). After segments comes the IP header.
+S: Santé 2021
+
+Q: Parmi les éléments suivants, indiquez les protocoles associés à la couche 4 du modèle OSI :
+D: 2
+- IP
++ TCP
+- FTP
+- TFTP
+E: Layer 4 (Transport) contains TCP and UDP. IP is layer 3; FTP and TFTP are application-layer (layer 7) protocols.
+S: Santé 2021
+
+Q: L'adresse de « classe A » comprend combien d'adresses ?
+D: 2
++ 16 millions d'adresses
+- 65 000 adresses
+- 256 adresses
+E: Class A uses /8: 24 host bits → 2^24 = 16,777,216 addresses (~16 million). Class B /16 → 65,536. Class C /24 → 256.
+S: QCM général
+
+Q: Parmi les adresses IP suivantes, laquelle n'est pas valide ?
+D: 1
+- 169.36.125.0
+- 1.2.3.4
++ 147.126.256.9
+E: Each IPv4 octet is 8 bits, so it ranges from 0 to 255. 256 is impossible.
+S: QCM général
+
+Q: Que désigne-t-on par « bande passante » ?
+D: 2
++ La quantité de données maximale transmissible par unité de temps
+- La quantité de données maximale transmise par unité de temps
+- La quantité de données minimale transmissible par unité de temps
+E: Bandwidth is the theoretical MAXIMUM capacity a link CAN carry (transmissible) per second (bit/s). What is actually transmitted is the throughput (débit réel).
+S: QCM général
+
+Q: La commande « ping » sert à :
+D: 1
+- Rien
++ Vérifier le temps de réponse d'une machine distante
+- Connaître le chemin pour atteindre une machine distante
+E: ping sends ICMP Echo Request packets and measures the round-trip time. To see the path (list of routers) you use traceroute (Linux) / tracert (Windows).
+S: QCM général
+
+Q: Un réseau Ethernet à 100 Mbps est de type :
+D: 2
+- Token Ring
++ Étoile
+- Backbone
+E: Modern Ethernet (100BaseTX) is cabled in a physical star around a hub/switch. Token Ring is a different technology (ring).
+S: QCM général
+
+Q: La couche OSI qui se charge d'acheminer les données vers un service spécifique au moyen d'un numéro de port logique est la couche :
+D: 2
+- Réseau
++ Transport
+- Session
+- Présentation
+E: Port numbers belong to the Transport layer (TCP/UDP). They identify which application/service on the host receives the data.
+S: Pupitreur 2016
+
+Q: Un réseau informatique :
+D: 2
+- Comprend toujours au moins un client et un serveur
+- Comprend toujours des câbles
++ Comprend toujours au moins deux ordinateurs/équipements
+E: A network is simply at least two connected devices sharing resources. Peer-to-peer networks have no server, and Wi-Fi networks have no cables.
+S: Pupitreur 2016
+
+Q: Lequel de ces protocoles n'est pas exclusivement lié à la messagerie ?
+D: 2
+- POP3
++ TCP/IP
+- SMTP
+E: POP3 (receive mail) and SMTP (send mail) are email protocols. TCP/IP is the general protocol suite used for all Internet traffic.
+S: Pupitreur 2016
+
+Q: Quel protocole est utilisé pour transmettre les paquets de données sur Internet ?
+D: 1
+- IPX/SPX
++ TCP/IP
+- HTTP
+- SMTP
+E: TCP/IP is the protocol suite of the Internet. IPX/SPX was Novell's old LAN protocol; HTTP and SMTP are application protocols that run on top of TCP/IP.
+S: Équipement 2016
+
+Q: Combien de couches comporte le modèle OSI ?
+D: 1
+- 4
+- 5
++ 7
+- 8
+E: OSI has 7 layers: Physical, Data Link, Network, Transport, Session, Presentation, Application (mnemonic: "Please Do Not Throw Sausage Pizza Away"). The TCP/IP model has 4 layers.
+S: Classique concours
+
+Q: Combien de couches comporte le modèle TCP/IP (DoD) ?
+D: 2
++ 4
+- 5
+- 6
+- 7
+E: TCP/IP model: Network Access (link), Internet, Transport, Application. It merges OSI layers 5-6-7 into Application and layers 1-2 into Network Access.
+S: Classique concours
+
+Q: Dans quel ordre se trouvent les couches OSI de la plus basse à la plus haute ?
+D: 2
++ Physique, Liaison, Réseau, Transport, Session, Présentation, Application
+- Physique, Réseau, Liaison, Transport, Session, Application, Présentation
+- Liaison, Physique, Réseau, Session, Transport, Présentation, Application
+- Physique, Liaison, Transport, Réseau, Session, Présentation, Application
+E: Bottom to top: 1 Physical, 2 Data Link, 3 Network, 4 Transport, 5 Session, 6 Presentation, 7 Application.
+S: Classique concours
+
+Q: Quel équipement travaille au niveau de la couche 3 du modèle OSI ?
+D: 1
+- Hub
+- Switch (niveau 2)
++ Routeur
+- Répéteur
+E: Routers forward packets based on IP addresses (layer 3). Switches and bridges use MAC addresses (layer 2). Hubs and repeaters are layer 1.
+S: Classique concours
+
+Q: Quel protocole permet de trouver l'adresse MAC correspondant à une adresse IP ?
+D: 2
++ ARP
+- RARP
+- DNS
+- DHCP
+E: ARP (Address Resolution Protocol) resolves IP → MAC on a local network. RARP does the reverse (MAC → IP, obsolete). DNS resolves names → IP. DHCP assigns IP configuration.
+S: Classique concours
+
+Q: Quel protocole attribue automatiquement une adresse IP à un poste ?
+D: 1
+- DNS
++ DHCP
+- ARP
+- ICMP
+E: DHCP (Dynamic Host Configuration Protocol) gives clients an IP address, mask, gateway and DNS server automatically (process DORA: Discover, Offer, Request, Acknowledge).
+S: Classique concours
+
+Q: Quel protocole utilise la commande ping ?
+D: 2
+- TCP
+- UDP
++ ICMP
+- ARP
+E: ping uses ICMP Echo Request / Echo Reply. ICMP is a layer-3 helper protocol used for error and diagnostic messages; it has no ports.
+S: Classique concours
+
+Q: Quelle est la différence principale entre TCP et UDP ?
+D: 2
++ TCP est orienté connexion et fiable, UDP est sans connexion et non fiable
+- UDP est orienté connexion, TCP est sans connexion
+- TCP est plus rapide que UDP
+- UDP garantit l'ordre d'arrivée des paquets
+E: TCP establishes a connection (3-way handshake SYN, SYN-ACK, ACK), acknowledges data, retransmits losses and keeps order. UDP just sends datagrams: faster, lighter, no guarantees (used for DNS, VoIP, streaming, TFTP).
+S: Classique concours
+
+Q: Parmi les protocoles suivants de la couche application, lesquels utilisent UDP ?
+D: 3
++ DNS
+- Telnet
+- SMTP
++ TFTP
+E: DNS queries (port 53) and TFTP (port 69) use UDP. Telnet (23) and SMTP (25) use TCP because they need reliable sessions.
+S: Santé 2021
+
+Q: Quel est le masque par défaut d'une adresse de classe C ?
+D: 1
+- 255.0.0.0
+- 255.255.0.0
++ 255.255.255.0
+- 255.255.255.255
+E: Class A = 255.0.0.0 (/8), Class B = 255.255.0.0 (/16), Class C = 255.255.255.0 (/24).
+S: Classique concours
+
+Q: L'adresse 172.16.5.10 appartient à quelle classe ?
+D: 2
+- A
++ B
+- C
+- D
+E: Class ranges by first octet: A 1-126, B 128-191, C 192-223, D 224-239 (multicast), E 240-255. 172 is between 128 and 191 → class B (and 172.16.0.0/12 is a private range).
+S: Classique concours
+
+Q: Laquelle de ces adresses est une adresse IP privée ?
+D: 2
+- 8.8.8.8
++ 192.168.1.20
+- 193.1.1.1
+- 172.32.0.1
+E: Private ranges (RFC 1918): 10.0.0.0/8, 172.16.0.0 to 172.31.255.255, 192.168.0.0/16. 172.32.0.1 is just outside the 172.16/12 range. 8.8.8.8 is Google's public DNS.
+S: Classique concours
+
+Q: À quoi correspond l'adresse 127.0.0.1 ?
+D: 1
+- L'adresse de la passerelle
++ L'adresse de bouclage (loopback / localhost)
+- L'adresse de broadcast
+- L'adresse du serveur DNS
+E: 127.0.0.1 (localhost) is the loopback address: packets never leave the machine. Used to test the local TCP/IP stack.
+S: Classique concours
+
+Q: Quelle notation CIDR correspond au masque 255.255.255.192 ?
+D: 2
+- /24
+- /25
++ /26
+- /27
+E: 192 = 11000000 → 2 bits in the last octet. 8+8+8+2 = 26 → /26. (/25 = 128, /27 = 224, /28 = 240).
+S: Classique concours
+
+Q: Quelle est l'adresse réseau de l'hôte 192.168.10.77/26 ?
+D: 3
+- 192.168.10.0
++ 192.168.10.64
+- 192.168.10.76
+- 192.168.10.128
+E: /26 → block size 64 in the last octet: subnets 0, 64, 128, 192. 77 falls in 64-127, so network = 192.168.10.64 (broadcast 192.168.10.127).
+S: Classique concours
+
+Q: Combien d'adresses d'hôtes utilisables dans un réseau /24 ?
+D: 2
+- 256
++ 254
+- 255
+- 252
+E: /24 leaves 8 host bits = 256 addresses, minus network and broadcast = 254 usable hosts.
+S: Classique concours
+
+Q: Que signifie l'acronyme VLAN ?
+D: 1
+- Video Local Access Network
++ Virtual Local Area Network
+- Virtual Local Access Network
+E: A VLAN (Virtual LAN) logically splits one physical switch into several isolated broadcast domains (standard IEEE 802.1Q).
+S: Finances 2014
+
+Q: Le contrôle de parité est une technique de :
+D: 2
++ Détection d'erreur
+- Compression de données
+- Cryptage
+E: A parity bit is added so the number of 1s is even (or odd). If one bit flips, the parity is wrong → error detected (but it cannot correct it). CRC is a stronger detection method.
+S: Finances 2014
+
+Q: Quelle norme IEEE correspond au Wi-Fi ?
+D: 2
+- IEEE 802.3
++ IEEE 802.11
+- IEEE 802.5
+- IEEE 1394
+E: 802.11 = Wi-Fi (wireless LAN). 802.3 = Ethernet, 802.5 = Token Ring, 802.15 = Bluetooth, 1394 = FireWire.
+S: Classique concours
+
+Q: Quelle norme est également appelée « FireWire 2 » ou « FireWire Gigabit » ?
+D: 3
+- IEEE 802.11b
+- IEEE 802.13b
++ IEEE 1394b
+- IEEE 1349b
+E: FireWire is IEEE 1394; the faster 800 Mbit/s+ revision is IEEE 1394b.
+S: QCM général
+
+Q: Quelle norme IEEE définit Ethernet ?
+D: 2
++ IEEE 802.3
+- IEEE 802.11
+- IEEE 802.1Q
+- IEEE 802.5
+E: Ethernet is IEEE 802.3. 802.1Q defines VLAN tagging.
+S: Classique concours
+
+Q: Quelle méthode d'accès au média est utilisée par Ethernet filaire classique ?
+D: 2
++ CSMA/CD
+- CSMA/CA
+- Jeton (Token)
+- TDMA
+E: Ethernet uses CSMA/CD (Carrier Sense Multiple Access with Collision Detection). Wi-Fi uses CSMA/CA (Collision Avoidance). Token Ring uses token passing.
+S: Classique concours
+
+Q: Quelle topologie relie chaque poste à un point central ?
+D: 1
+- Bus
+- Anneau
++ Étoile
+- Maillée
+E: In a star topology every node connects to a central device (hub/switch). Bus = one shared cable; ring = closed loop; mesh = many redundant links.
+S: Classique concours
+
+Q: Quel est le rôle d'un serveur DNS ?
+D: 1
+- Attribuer des adresses IP
++ Traduire un nom de domaine en adresse IP
+- Transférer des fichiers
+- Envoyer des e-mails
+E: DNS (Domain Name System) resolves names like www.example.com to IP addresses. DHCP assigns IP addresses.
+S: Classique concours
+
+Q: Un administrateur tente de résoudre un problème d'accès au site www.sante.ma. La saisie de l'adresse IP du serveur dans le navigateur permet d'accéder à la page. Quel protocole est à l'origine de la panne ?
+D: 2
+- DHCP
+- HTTPS
++ DNS
+- SMTP
+E: The site works with its IP address but not with its name, so name resolution (DNS) is failing.
+S: Santé 2021
+
+Q: Qu'est-ce que le NAT ?
+D: 2
+- Un protocole de messagerie
++ La traduction d'adresses IP privées en adresse(s) publique(s)
+- Un type de câble réseau
+- Un protocole de routage dynamique
+E: NAT (Network Address Translation), usually on the router, replaces private IP addresses with the public IP so many machines can share one Internet address.
+S: Classique concours
+
+Q: Qu'est-ce qu'une passerelle par défaut (default gateway) ?
+D: 2
++ Le routeur utilisé pour joindre les réseaux distants
+- Le serveur DNS principal
+- Le switch central du réseau
+- L'adresse de broadcast
+E: The default gateway is the router's IP address on the local network; any packet for a destination outside the local subnet is sent to it.
+S: Classique concours
+
+Q: Lequel est un protocole de routage dynamique ?
+D: 2
++ OSPF
+- ARP
+- DHCP
+- SNMP
+E: OSPF, RIP, EIGRP and BGP are routing protocols that exchange routes between routers. SNMP is for network management/monitoring.
+S: Classique concours
+
+Q: Quel type de réseau couvre une ville ?
+D: 1
+- LAN
++ MAN
+- WAN
+- PAN
+E: PAN = personal (a few meters, Bluetooth), LAN = local (building), MAN = metropolitan (city), WAN = wide area (countries, Internet).
+S: Classique concours
+
+Q: Quel câble est le moins sensible aux interférences électromagnétiques ?
+D: 1
+- Paire torsadée UTP
+- Câble coaxial
++ Fibre optique
+- Paire torsadée STP
+E: Fiber optics carries light, not electricity, so it is immune to electromagnetic interference and supports very long distances.
+S: Classique concours
+
+Q: Quelle est la longueur maximale recommandée d'un câble Ethernet en paire torsadée (cat 5e/6) ?
+D: 2
+- 50 m
++ 100 m
+- 185 m
+- 500 m
+E: Twisted-pair Ethernet segments are limited to 100 m. 185 m = thin coax (10Base2), 500 m = thick coax (10Base5).
+S: Classique concours
+
+Q: Une adresse MAC est codée sur :
+D: 2
+- 32 bits
++ 48 bits
+- 64 bits
+- 128 bits
+E: A MAC address is 48 bits (6 bytes), written in hexadecimal like 00:1A:2B:3C:4D:5E. The first 3 bytes identify the manufacturer (OUI).
+S: Classique concours
+
+Q: Quelle commande Windows affiche la configuration IP de la machine ?
+D: 1
+- ifconfig
++ ipconfig
+- netstat
+- tracert
+E: ipconfig (Windows) shows IP, mask, gateway; ipconfig /all adds MAC and DNS. ifconfig / ip a are the Linux equivalents. netstat shows connections/ports.
+S: Classique concours
+
+Q: Quelle commande permet de connaître le chemin (les routeurs) pour atteindre une machine distante ?
+D: 2
+- ping
++ tracert / traceroute
+- nslookup
+- arp -a
+E: tracert (Windows) / traceroute (Linux) lists each router (hop) on the path. nslookup queries DNS, arp -a shows the ARP cache.
+S: Classique concours
+
+Q: Une adresse de diffusion (broadcast) permet :
+D: 1
+- D'envoyer à un seul hôte
++ D'envoyer à tous les hôtes d'un réseau
+- D'envoyer à un groupe d'hôtes abonnés
+- De tester la carte réseau
+E: Broadcast = one to all on the subnet (host bits all 1). Unicast = one to one. Multicast = one to a subscribed group (class D 224.0.0.0-239.255.255.255).
+S: Classique concours
+
+Q: Quelle est l'adresse de broadcast du réseau contenant l'hôte 10.20.30.40/27 ?
+D: 3
++ 10.20.30.63
+- 10.20.30.31
+- 10.20.30.255
+- 10.20.30.47
+E: /27 → mask 255.255.255.224 → block 256 − 224 = 32. Subnets: 0, 32, 64… 40 is in 32-63, so the broadcast is 10.20.30.63.
+S: Classique concours
+
+Q: Combien de sous-réseaux /26 peut-on créer à partir d'un réseau /24 ?
+D: 2
++ 4
+- 2
+- 8
+- 64
+E: From /24 to /26 you borrow 2 bits → 2^2 = 4 subnets of 64 addresses each.
+S: Classique concours
+
+Q: L'hôte 172.16.45.200/20 appartient au réseau :
+D: 3
++ 172.16.32.0
+- 172.16.45.0
+- 172.16.40.0
+- 172.16.0.0
+E: /20 → mask 255.255.240.0, the interesting octet is the 3rd with block 16: 0, 16, 32, 48… 45 is in 32-47, so the network is 172.16.32.0 (broadcast 172.16.47.255).
+S: Classique concours
+
+Q: Quel masque permet d'avoir au moins 500 hôtes par sous-réseau en gaspillant le moins d'adresses ?
+D: 3
++ 255.255.254.0
+- 255.255.255.0
+- 255.255.252.0
+- 255.255.248.0
+E: You need 2^h − 2 ≥ 500 → h = 9 host bits (510 hosts). 32 − 9 = /23 = 255.255.254.0. /24 only gives 254 hosts; /22 gives 1022 (more waste).
+S: Classique concours
+
+Q: Quel est le dernier hôte utilisable du réseau 192.168.1.128/25 ?
+D: 3
++ 192.168.1.254
+- 192.168.1.255
+- 192.168.1.127
+- 192.168.1.253
+E: /25 → block 128: this network goes from .128 to .255. .255 is the broadcast, so the last usable host is .254.
+S: Classique concours
+
+Q: Les hôtes 192.168.1.10/28 et 192.168.1.20/28 sont-ils dans le même sous-réseau ?
+D: 3
+- Oui
++ Non
+E: /28 → block 16: subnets 0-15, 16-31… .10 is in 0-15 and .20 is in 16-31, so they are in different subnets and need a router to talk.
+S: Classique concours
+
+Q: Quelle commande affiche les connexions réseau actives et les ports en écoute ?
+D: 2
++ netstat (ou ss sous Linux)
+- ping
+- hostname
+- tracert
+E: netstat -an (Windows/Linux) or ss -tuln (Linux) lists open connections and listening ports.
+S: Classique concours
+
+Q: Le protocole HTTP fonctionne au-dessus de :
+D: 1
++ TCP
+- UDP
+- ICMP
+- ARP
+E: HTTP/1.1 and HTTP/2 use TCP (port 80, 443 for HTTPS). (HTTP/3 uses QUIC over UDP, but the concours answer is TCP.)
+S: Classique concours
+
+Q: Quelle commande permet d'interroger directement un serveur DNS ?
+D: 2
++ nslookup
+- ipconfig
+- arp
+- netstat
+E: nslookup www.site.ma (or dig on Linux) asks the DNS server for the IP address of a name.
+S: Classique concours
+
+Q: Un switch apprend les adresses MAC de sa table grâce :
+D: 2
++ Aux adresses MAC source des trames qu'il reçoit
+- Aux adresses IP de destination
+- Au serveur DHCP
+- Au routeur
+E: When a frame arrives on a port, the switch writes "this source MAC is on this port". Unknown destinations are flooded to all ports.
+S: Classique concours
+
+Q: Combien de domaines de collision crée un switch de 24 ports (tous utilisés) ?
+D: 2
++ 24
+- 1
+- 12
+- 48
+E: Each switch port is its own collision domain → 24. A 24-port hub would make only 1.
+S: Classique concours
+
+Q: Combien de domaines de diffusion (broadcast) forme un switch de 24 ports sans VLAN ?
+D: 3
++ 1
+- 24
+- 2
+- 0
+E: A switch splits collision domains but forwards broadcasts to every port: one broadcast domain. Only routers (or VLANs) split broadcast domains.
+S: Classique concours
+
+Q: Quelle est l'écriture abrégée correcte de l'adresse IPv6 2001:0db8:0000:0000:0000:0000:0000:0001 ?
+D: 3
++ 2001:db8::1
+- 2001:db8:0:1
+- 2001::db8::1
+- 2001:db8:1
+E: Drop leading zeros in each group (0db8 → db8) and replace ONE run of zero groups with "::". "::" can appear only once, otherwise the address is ambiguous.
+S: Classique concours
+
+Q: Le Wi-Fi utilise principalement les bandes de fréquences :
+D: 2
++ 2,4 GHz et 5 GHz
+- 900 MHz uniquement
+- 60 Hz
+- 10 GHz et 20 GHz
+E: Wi-Fi uses 2.4 GHz (longer range, more interference) and 5 GHz (faster, shorter range); Wi-Fi 6E adds 6 GHz.
+S: Classique concours

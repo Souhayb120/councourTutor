@@ -1,0 +1,488 @@
+@id ports
+@name Ports réseau & PC
+@icon 🔌
+@desc Numéros de ports TCP/UDP et connecteurs physiques du PC (USB, HDMI, RJ45…)
+
+Q: Quel est le port par défaut du protocole HTTPS ?
+D: 1
+- 25
+- 80
++ 443
+- 8080
+E: HTTPS = 443 (TCP). HTTP = 80, SMTP = 25, 8080 = common alternative HTTP port (proxies, Tomcat).
+S: Pupitreur 2016 / Finances 2014
+
+Q: Quel est le port par défaut du protocole HTTP ?
+D: 1
++ 80
+- 21
+- 110
+- 443
+E: HTTP listens on TCP 80. 21 = FTP control, 110 = POP3, 443 = HTTPS.
+S: Classique concours
+
+Q: Certains services sont assignés à des ports. Quelle est l'erreur dans les éléments ci-dessous ?
+D: 2
+- HTTP sur le port 80
++ NNTP sur le port 9
+- FTP sur le port 21
+- SMTP sur le port 25
+E: NNTP (Usenet news) uses port 119, not 9. The other three are correct.
+S: Équipement 2016
+
+Q: Quel port utilise le protocole FTP pour les commandes (contrôle) ?
+D: 2
+- 20
++ 21
+- 22
+- 23
+E: FTP uses 21 for the control connection and 20 for data in active mode. 22 = SSH, 23 = Telnet.
+S: Classique concours
+
+Q: Quel port utilise SSH ?
+D: 1
+- 21
++ 22
+- 23
+- 3389
+E: SSH (secure remote shell, also SFTP/SCP) = 22. Telnet (insecure, clear text) = 23. RDP (Windows remote desktop) = 3389.
+S: Classique concours
+
+Q: Quel port utilise Telnet ?
+D: 2
+- 22
++ 23
+- 25
+- 69
+E: Telnet = TCP 23 (unencrypted). It has been replaced by SSH (22).
+S: Classique concours
+
+Q: Quel est le port SMTP standard ?
+D: 1
++ 25
+- 110
+- 143
+- 993
+E: SMTP (sending mail) = 25 (587 for submission with STARTTLS, 465 for SMTPS). POP3 = 110, IMAP = 143, IMAPS = 993.
+S: Classique concours
+
+Q: Le protocole POP3 utilise le port :
+D: 2
+- 25
++ 110
+- 143
+- 995
+E: POP3 = 110 (POP3S over SSL = 995). It downloads mail from the server to the client.
+S: Classique concours
+
+Q: Le protocole IMAP utilise le port :
+D: 2
+- 110
++ 143
+- 993
+- 25
+E: IMAP = 143 (IMAPS = 993). Unlike POP3, IMAP keeps mail on the server and syncs folders.
+S: Classique concours
+
+Q: Quel port utilise le DNS ?
+D: 2
+- 25
++ 53
+- 67
+- 161
+E: DNS = 53 (UDP for normal queries, TCP for zone transfers and large answers).
+S: Classique concours
+
+Q: Quels ports utilise le DHCP ?
+D: 3
+- 53 et 54
++ 67 (serveur) et 68 (client)
+- 20 et 21
+- 161 et 162
+E: DHCP runs over UDP: server listens on 67, client on 68. 161/162 = SNMP.
+S: Classique concours
+
+Q: Le protocole TFTP utilise le port :
+D: 3
+- TCP 21
++ UDP 69
+- TCP 69
+- UDP 20
+E: TFTP (Trivial FTP, no authentication, used for router/IOS images and PXE boot) = UDP 69.
+S: Classique concours
+
+Q: Le protocole SNMP (supervision réseau) utilise le port :
+D: 3
+- 123
++ 161
+- 389
+- 514
+E: SNMP = UDP 161 (traps on 162). 123 = NTP, 389 = LDAP, 514 = Syslog.
+S: Classique concours
+
+Q: Quel port est utilisé par le Bureau à distance Windows (RDP) ?
+D: 2
+- 22
+- 5900
++ 3389
+- 8080
+E: RDP = TCP 3389. 5900 = VNC.
+S: Classique concours
+
+Q: Quel est le port par défaut de MySQL ?
+D: 2
+- 1433
+- 1521
++ 3306
+- 5432
+E: MySQL/MariaDB = 3306. SQL Server = 1433, Oracle = 1521, PostgreSQL = 5432.
+S: Classique concours
+
+Q: Quel est le port par défaut d'Oracle Database (listener) ?
+D: 3
+- 3306
++ 1521
+- 1433
+- 27017
+E: Oracle listener = 1521. MongoDB = 27017, SQL Server = 1433.
+S: Classique concours
+
+Q: Quel est le port par défaut de Microsoft SQL Server ?
+D: 3
++ 1433
+- 1521
+- 3306
+- 5432
+E: SQL Server = TCP 1433.
+S: Classique concours
+
+Q: Quel est le port par défaut de PostgreSQL ?
+D: 3
+- 3306
+- 1521
++ 5432
+- 6379
+E: PostgreSQL = 5432. Redis = 6379.
+S: Classique concours
+
+Q: Le protocole NTP (synchronisation de l'heure) utilise le port :
+D: 3
++ 123
+- 119
+- 137
+- 443
+E: NTP = UDP 123. 119 = NNTP, 137-139 = NetBIOS.
+S: Classique concours
+
+Q: Le protocole LDAP utilise le port :
+D: 3
+- 143
++ 389
+- 443
+- 636
+E: LDAP (directory, Active Directory) = 389. LDAPS (over SSL) = 636.
+S: Classique concours
+
+Q: Le partage de fichiers Windows SMB (moderne) utilise le port :
+D: 3
+- 139
++ 445
+- 3389
+- 21
+E: SMB directly over TCP = 445. Older NetBIOS-based SMB used 137-139.
+S: Classique concours
+
+Q: Le port 8080 est généralement utilisé pour :
+D: 2
+- SSH
++ Un serveur HTTP alternatif / proxy (ex : Tomcat)
+- La messagerie
+- Le DNS
+E: 8080 is a non-privileged alternative HTTP port used by Tomcat, development servers and proxies.
+S: Classique concours
+
+Q: Quelle plage correspond aux ports « bien connus » (well-known ports) ?
+D: 2
++ 0 à 1023
+- 1024 à 49151
+- 49152 à 65535
+- 0 à 65535
+E: Well-known ports 0-1023 (HTTP, FTP…), registered ports 1024-49151 (MySQL 3306…), dynamic/private ports 49152-65535 (client side).
+S: Classique concours
+
+Q: Combien de ports TCP existe-t-il au total ?
+D: 2
+- 1024
+- 32768
++ 65536
+- 256
+E: A port number is a 16-bit field, so 2^16 = 65,536 ports (0 to 65535), separately for TCP and for UDP.
+S: Classique concours
+
+Q: Quel est le protocole permettant la réception du courrier ?
+D: 1
+- ARP
+- SMTP
++ POP3
+- FTP
+E: POP3 (and IMAP) are used to RECEIVE/read mail. SMTP is only for SENDING.
+S: Santé 2021
+
+Q: Qu'est-ce que le SMTP ?
+D: 1
++ Un protocole de transmission de courrier électronique
+- Un protocole de réception de courrier électronique sécurisé
+- Un protocole réseau pour internet
+E: SMTP = Simple Mail Transfer Protocol: it sends/relays email between servers (port 25).
+S: QCM général
+
+Q: Quel protocole est dédié à la transmission de fichiers sur Internet ?
+D: 1
+- Gopher
+- HTTP
++ FTP
+E: FTP = File Transfer Protocol (ports 20/21).
+S: QCM général
+
+Q: Nom du protocole sécurisé utilisé sur Internet pour les pages web :
+D: 1
+- HTTP
+- SMTP
+- SHTP
++ HTTPS
+E: HTTPS = HTTP over TLS/SSL, encrypted, port 443.
+S: Équipement 2016
+
+Q: Quel protocole est dit sécurisé parmi les suivants ?
+D: 2
+- POP
++ SSL
+- Telnet
+- Aucun
+E: SSL (now TLS) encrypts communications. POP3 and Telnet send data, including passwords, in clear text.
+S: Équipement 2016
+
+Q: Une carte réseau Ethernet 10/100 Mb/s base T dispose :
+D: 1
+- D'un connecteur RJ11
+- D'un ou plusieurs voyants lumineux
++ D'un connecteur RJ45
+- D'un connecteur PCI
+E: Twisted-pair Ethernet (BaseT) uses the 8-pin RJ45 connector. RJ11 is the smaller telephone/modem connector. (It may also have LEDs, but RJ45 is the defining element.)
+S: Santé 2021
+
+Q: Le connecteur RJ11 est utilisé pour :
+D: 1
++ La ligne téléphonique / modem
+- Le réseau Ethernet
+- L'écran
+- Le clavier
+E: RJ11 (4 or 6 pins) = telephone line, ADSL modem. RJ45 (8 pins) = Ethernet.
+S: Classique concours
+
+Q: Quel port transmet à la fois la vidéo et l'audio numériques ?
+D: 1
+- VGA
++ HDMI
+- DVI-A
+- PS/2
+E: HDMI carries digital video AND audio. VGA is analog video only; DVI is video only; PS/2 is for old keyboards/mice.
+S: Classique concours
+
+Q: Le port VGA transmet un signal :
+D: 2
++ Vidéo analogique
+- Vidéo numérique et audio
+- Audio uniquement
+- Réseau
+E: VGA (DB-15 blue connector) carries analog RGB video, no audio.
+S: Classique concours
+
+Q: Le connecteur PS/2 (violet/vert) sert à brancher :
+D: 1
+- L'imprimante
++ Le clavier et la souris
+- L'écran
+- Le disque dur
+E: PS/2 round 6-pin connectors: purple = keyboard, green = mouse. Replaced by USB.
+S: Classique concours
+
+Q: Quel est le débit théorique de l'USB 2.0 ?
+D: 2
+- 12 Mbit/s
++ 480 Mbit/s
+- 5 Gbit/s
+- 10 Gbit/s
+E: USB 1.1 = 12 Mbit/s, USB 2.0 = 480 Mbit/s (High Speed), USB 3.0 (3.2 Gen 1) = 5 Gbit/s, USB 3.1 Gen 2 = 10 Gbit/s.
+S: Classique concours
+
+Q: Quel est le débit théorique de l'USB 3.0 ?
+D: 2
+- 480 Mbit/s
++ 5 Gbit/s
+- 10 Gbit/s
+- 40 Gbit/s
+E: USB 3.0 SuperSpeed = 5 Gbit/s (blue connectors). Thunderbolt 3/4 and USB4 reach 40 Gbit/s.
+S: Classique concours
+
+Q: Le port USB permet de connecter jusqu'à combien de périphériques (avec des hubs) ?
+D: 3
+- 16
+- 63
++ 127
+- 255
+E: USB uses 7-bit device addresses: up to 127 devices per host controller.
+S: Classique concours
+
+Q: Quelle interface est utilisée pour connecter les disques durs et SSD modernes en interne ?
+D: 1
+- IDE (PATA)
++ SATA
+- PS/2
+- VGA
+E: SATA (Serial ATA) replaced IDE/PATA. The fastest SSDs use M.2 NVMe over PCI Express.
+S: Classique concours
+
+Q: Le port parallèle (LPT / DB-25) était surtout utilisé pour :
+D: 2
++ Les imprimantes
+- Les écrans
+- Les claviers
+- Le réseau
+E: The parallel LPT port (25 pins) was used for printers before USB.
+S: Classique concours
+
+Q: Le port série (COM / DB-9) transmet les données :
+D: 2
++ Bit par bit, sur un seul fil de données
+- Par 8 bits simultanément
+- Uniquement en sans-fil
+- En vidéo
+E: Serial = one bit after another (RS-232). Parallel = several bits at the same time on several wires. Still used for router console ports.
+S: Classique concours
+
+Q: Quel bus d'extension est utilisé pour les cartes graphiques modernes ?
+D: 2
+- ISA
+- PCI
+- AGP
++ PCI Express (PCIe)
+E: Modern GPUs use PCIe x16. AGP was the previous dedicated graphics port; ISA and PCI are older general buses.
+S: Classique concours
+
+Q: Quel connecteur est utilisé par la fibre optique ?
+D: 3
+- RJ45
++ SC / LC
+- BNC
+- DB-9
+E: Fiber uses SC, LC, ST connectors. BNC is used for coaxial cable (10Base2, video).
+S: Classique concours
+
+Q: Le port SMTPS (SMTP sur SSL implicite) est :
+D: 3
++ 465
+- 25
+- 993
+- 110
+E: 465 = SMTPS, 587 = mail submission with STARTTLS, 25 = server-to-server SMTP.
+S: Classique concours
+
+Q: Le port 993 correspond à :
+D: 3
++ IMAPS
+- POP3S
+- SMTPS
+- LDAPS
+E: Secure versions: IMAPS 993, POP3S 995, SMTPS 465, LDAPS 636, HTTPS 443.
+S: Classique concours
+
+Q: Le port 995 correspond à :
+D: 3
++ POP3S
+- IMAPS
+- HTTPS
+- FTPS
+E: POP3 = 110, POP3 over SSL/TLS = 995.
+S: Classique concours
+
+Q: Le port 5900 est généralement utilisé par :
+D: 3
++ VNC
+- RDP
+- SSH
+- MySQL
+E: VNC remote control listens on 5900 (+ display number). RDP uses 3389.
+S: Classique concours
+
+Q: MongoDB écoute par défaut sur le port :
+D: 3
++ 27017
+- 3306
+- 6379
+- 8080
+E: MongoDB = 27017, Redis = 6379, MySQL = 3306.
+S: Classique concours
+
+Q: Redis écoute par défaut sur le port :
+D: 3
++ 6379
+- 27017
+- 5432
+- 11211
+E: Redis = 6379. 11211 = Memcached.
+S: Classique concours
+
+Q: Le port 636 correspond à :
+D: 3
++ LDAPS
+- LDAP
+- SMB
+- RDP
+E: LDAP = 389, LDAP over SSL = 636.
+S: Classique concours
+
+Q: Dans l'URL http://serveur:8080/app, le nombre 8080 désigne :
+D: 1
++ Le port
+- L'adresse IP
+- Le chemin
+- Le protocole
+E: The format is protocol://host:port/path. Without ":8080" the browser would use the default port 80.
+S: Classique concours
+
+Q: Quel connecteur moderne permet de brancher un écran ET de recharger un ordinateur portable avec un seul câble ?
+D: 2
++ USB-C (Thunderbolt)
+- VGA
+- PS/2
+- RJ45
+E: USB-C with Power Delivery and DisplayPort Alt Mode (or Thunderbolt) carries power, video and data.
+S: Classique concours
+
+Q: Quel port physique sert à configurer un routeur Cisco neuf, sans adresse IP ?
+D: 2
++ Le port console (câble rollover / USB-console)
+- Le port HDMI
+- Le port VGA
+- Le port PS/2
+E: A brand-new router has no IP yet, so you connect to its console port with a rollover (console) cable and a terminal program.
+S: Classique concours
+
+Q: Quel protocole utilise à la fois le port 20 et le port 21 ?
+D: 1
++ FTP
+- SSH
+- TFTP
+- Telnet
+E: FTP: port 21 for commands (control), port 20 for data in active mode.
+S: Classique concours
+
+Q: Quel protocole utilise le port 443 ?
+D: 1
++ HTTPS
+- HTTP
+- FTP
+- SMTP
+E: 443 = HTTPS (HTTP over TLS). Plain HTTP is 80.
+S: Classique concours
