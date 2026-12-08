@@ -2,9 +2,9 @@
    COLOUR: cream / warm charcoal surfaces, terracotta accent; green and red only mean right and wrong, amber only "à revoir"
    TYPE: Source Serif 4 for titles, Inter for UI text, JetBrains Mono for code and numbers */
 :root{color-scheme:light dark;
-  --bg:light-dark(#faf9f5,#262624);--ink:light-dark(#1f1e1d,#f0eee6);--muted:light-dark(#6b6a63,#b5b3a8);
-  --sheet:light-dark(#b8552f,#d97757);--onsheet:#fff;--soft:light-dark(#f0eee6,#30302e);--line:light-dark(#e5e2d9,#3e3e3a);
-  --edge:light-dark(#c8c4b8,#5e5d58);--lead:light-dark(#1f1e1d,#f0eee6);--paper:light-dark(#ffffff,#2b2b29);
+  --bg:light-dark(#efece3,#1c1c1a);--ink:light-dark(#1f1e1d,#f0eee6);--muted:light-dark(#6b6a63,#b5b3a8);
+  --sheet:light-dark(#b8552f,#d97757);--onsheet:#fff;--soft:light-dark(#e8e4d9,#2c2c29);--line:light-dark(#dcd7ca,#3a3a36);
+  --edge:light-dark(#c8c4b8,#5e5d58);--lead:light-dark(#1f1e1d,#f0eee6);--paper:light-dark(#fbfaf6,#262624);
   --accent:light-dark(#c96442,#d97757);--ok:light-dark(#2f7d4f,#5fc58a);--okbg:light-dark(#eaf4ec,#203a2a);--bad:light-dark(#b3261e,#f28b82);--badbg:light-dark(#fbecea,#3d2522);
   --serif:"Source Serif 4",Georgia,serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -17,7 +17,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-of
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 [hidden]{display:none!important}
-.top{background:var(--bg);border-bottom:1px solid var(--line)}
+.top{background:transparent;border-bottom:1px solid var(--line)}
 .top p{color:var(--muted);max-width:62ch;margin:12px 0 0}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
 .stats div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
@@ -42,7 +42,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-of
 .note{font-size:14px;color:var(--muted)}
 /* quiz: sticky header, question card, answer-sheet navigator beside it */
 .quiz{padding:0 max(4vw,16px) 40px}
-.qtop{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 calc(-1*max(4vw,16px));padding:8px max(4vw,16px) 0;border-bottom:1px solid var(--line)}
+.qtop{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);margin:0 calc(-1*max(4vw,16px));padding:8px max(4vw,16px) 0;border-bottom:1px solid var(--line)}
 .qbar{display:flex;align-items:center;gap:10px 18px;max-width:1180px;margin:0 auto}
 .back{border:0;background:none;color:var(--muted);font-weight:700;padding:10px 0;min-height:44px}
 .meta{flex:1;display:flex;flex-direction:column;line-height:1.25}
@@ -145,7 +145,7 @@ footer code{font:13px "JetBrains Mono",monospace;background:var(--soft);padding:
   .row{grid-template-columns:22px minmax(0,1fr) 48px}.row .bubbles{grid-column:2/4;grid-row:2}.bubbles i{width:12px;height:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* nav */
-.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px max(5vw,16px)}
 .brand{display:flex;align-items:center;gap:10px;border:0;background:none;font:600 18px var(--serif);min-height:44px;padding:0}
 .brand i{width:18px;height:18px;border-radius:50%;background:var(--sheet);box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--edge)}
@@ -273,3 +273,10 @@ th{background:var(--soft);font-weight:700}tr:last-child td{border-bottom:0}
 .verdict{font:500 19px var(--serif);color:var(--ink)!important}
 @media(prefers-reduced-motion:reduce){.confetti{display:none}}
 @media(prefers-reduced-motion:reduce){.gain{display:none}}
+
+/* living background: two slow, soft glows drifting behind everything */
+body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;
+  background:radial-gradient(38vmax 38vmax at 20% 25%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%),
+    radial-gradient(34vmax 34vmax at 80% 70%,color-mix(in srgb,light-dark(#e0a458,#8a6a3a) 24%,transparent),transparent 70%);
+  animation:drift 28s ease-in-out infinite alternate}
+@keyframes drift{50%{transform:translate(6vmax,-4vmax) rotate(8deg)}to{transform:translate(-5vmax,5vmax) rotate(-6deg)}}
