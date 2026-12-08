@@ -280,3 +280,8 @@ body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:n
     radial-gradient(34vmax 34vmax at 80% 70%,color-mix(in srgb,light-dark(#e0a458,#8a6a3a) 24%,transparent),transparent 70%);
   animation:drift 28s ease-in-out infinite alternate}
 @keyframes drift{50%{transform:translate(6vmax,-4vmax) rotate(8deg)}to{transform:translate(-5vmax,5vmax) rotate(-6deg)}}
+
+/* spaced repetition card: highlighted when something is due */
+.mode.srs.due{border-color:var(--sheet);background:color-mix(in srgb,var(--sheet) 8%,var(--paper))}
+.mode.srs.due b{color:var(--sheet)}
+.mode.srs:disabled{opacity:.75}

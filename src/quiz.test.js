@@ -57,3 +57,22 @@ for (const q of withCat) { const l = lessonFor(q); assert.ok(l.cat === q.catId |
 for (const l of LESSONS) assert.ok(questionsFor(l, withCat).length >= 5, l.id);
 assert.equal(new Set(LESSONS.map(l => l.id)).size, LESSONS.length);
 console.log(`lessons.js OK (${LESSONS.length} lessons)`);
+
+// spaced repetition
+{
+  const { schedule, dueNow, GAPS } = await import('./quiz.js');
+  const t = new Date(2026, 0, 10, 15).getTime(), day = 864e5, mid = new Date(2026, 0, 10).getTime();
+  let due = schedule({}, 'q', true, t);
+  assert.deepEqual(due, {});                                   // right and never missed: no review
+  due = schedule(due, 'q', false, t);
+  assert.deepEqual(due.q, { lvl: 0, at: mid + day });           // missed: back tomorrow from midnight
+  assert.deepEqual(dueNow(due, t), []);
+  assert.deepEqual(dueNow(due, mid + day), ['q']);
+  due = schedule(due, 'q', true, mid + day);
+  assert.equal(due.q.at, mid + day + GAPS[1] * day);            // right: gap grows
+  due = schedule(due, 'q', false, mid + day);
+  assert.equal(due.q.lvl, 0);                                   // missed again: back to the start
+  for (let k = 0; k < GAPS.length; k++) due = schedule(due, 'q', true, t);
+  assert.deepEqual(due, {});                                    // learned for good: leaves the queue
+  console.log('spaced repetition OK');
+}

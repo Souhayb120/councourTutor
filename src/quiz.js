@@ -33,9 +33,29 @@ export const pickExam = (cats, n = 60) => {
 
 const KEY = 'qcm-st';
 export const loadStats = () => {
-  try { const s = JSON.parse(localStorage.getItem(KEY)) || {}; return { r: s.r || {}, best: s.best || 0, read: s.read || {} }; }
-  catch { return { r: {}, best: 0, read: {} }; }
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY)) || {}, r = s.r || {};
+    // first load with spaced repetition: every question already missed is due now
+    const due = s.due || Object.fromEntries(Object.keys(r).filter(id => r[id] === 0).map(id => [id, { lvl: 0, at: 0 }]));
+    return { r, best: s.best || 0, read: s.read || {}, due };
+  } catch { return { r: {}, best: 0, read: {}, due: {} }; }
 };
+
+// Spaced repetition: a missed question comes back tomorrow, then after 3, 7, 14 and 30 days of right answers.
+export const GAPS = [1, 3, 7, 14, 30];
+const DAY = 864e5;
+const today = now => { const d = new Date(now); d.setHours(0, 0, 0, 0); return d.getTime(); };
+export const schedule = (due, id, ok, now = Date.now()) => {
+  const cur = due[id];
+  if (!ok) return { ...due, [id]: { lvl: 0, at: today(now) + GAPS[0] * DAY } };
+  if (!cur) return due; // never missed: nothing to review
+  const lvl = cur.lvl + 1;
+  const { [id]: _, ...rest } = due;
+  return lvl >= GAPS.length ? rest : { ...rest, [id]: { lvl, at: today(now) + GAPS[lvl] * DAY } };
+};
+export const dueNow = (due, now = Date.now()) => Object.keys(due).filter(id => due[id].at <= now);
+// the next day something becomes due, for "rien aujourd'hui, prochain : …"
+export const nextDue = due => Math.min(...Object.values(due).map(d => d.at));
 export const saveStats = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* storage unavailable */ } };
 
 // The quiz in progress, so a run can be resumed after closing the page.

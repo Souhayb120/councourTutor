@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { LETTERS, LEVELS, shuffle, prep, isRight, pickExam, byLevel, loadStats, saveStats, loadRun, saveRun, clearRun } from './quiz.js';
+import { LETTERS, LEVELS, shuffle, prep, isRight, pickExam, byLevel, loadStats, saveStats, loadRun, saveRun, clearRun, schedule, dueNow, nextDue } from './quiz.js';
 import { LESSONS, lessonFor } from './lessons.js';
 import { Courses, LessonPage, LessonDrawer } from './Learn.jsx';
 
@@ -64,7 +64,7 @@ export default function App() {
   const go = h => { if (location.hash.slice(1) !== h) location.hash = h; setView(parseHash(h)); };
   // every run goes from easy to hard
   const start = (qs, mode, title) => qs.length && setView({ name: 'quiz', qs: byLevel(qs).map(prep), mode, title, key: Date.now() });
-  const record = (q, ok, streak) => setStats(s => ({ ...s, r: { ...s.r, [q.id]: ok ? 1 : 0 }, best: Math.max(s.best, streak) }));
+  const record = (q, ok, streak) => setStats(s => ({ ...s, r: { ...s.r, [q.id]: ok ? 1 : 0 }, best: Math.max(s.best, streak), due: schedule(s.due, q.id, ok) }));
   const review = q => setDrawer(lessonFor(q));
   const resume = r => setView({ name: 'quiz', qs: r.qs, mode: r.mode, title: r.title, saved: r, key: Date.now() });
   const run = view.name === 'home' && loadRun();
@@ -104,6 +104,9 @@ function Home({ cats, all, stats, start, run, resume, celebrate, openCourses }) 
   const seen = all.filter(q => q.id in stats.r);
   const ok = seen.filter(q => stats.r[q.id] === 1).length;
   const wrong = all.filter(q => stats.r[q.id] === 0);
+  const dueIds = new Set(dueNow(stats.due)), today = all.filter(q => dueIds.has(q.id));
+  const later = Object.keys(stats.due).length - dueIds.size;
+  const when = t => { const d = Math.round((t - new Date().setHours(0, 0, 0, 0)) / 864e5); return d <= 1 ? 'demain' : `dans ${d} jours`; };
 
   // celebrate, once each, a subject whose 10 bubbles just filled up and a new best streak
   useEffect(() => {
@@ -162,6 +165,10 @@ function Home({ cats, all, stats, start, run, resume, celebrate, openCourses }) 
           <b>Examen blanc</b><span>60 questions de toutes les matières, du facile au difficile, 90 minutes</span></button>
         <button className="mode" onClick={() => start(shuffle(all).slice(0, 20), 'learn', 'Révision express')}>
           <b>Révision express</b><span>20 questions au hasard, du facile au difficile, correction immédiate</span></button>
+        <button className={`mode srs${today.length ? ' due' : ''}`} disabled={!today.length} onClick={() => start(shuffle(today), 'learn', 'Révision du jour')}>
+          <b>À revoir aujourd'hui ({today.length})</b>
+          <span>{today.length ? "Tes erreurs reviennent après 1, 3, 7, 14 puis 30 jours : c'est comme ça qu'on retient."
+            : later ? `Rien pour aujourd'hui. Prochaine révision ${when(nextDue(stats.due))}.` : 'Les questions ratées reviendront ici au bon moment.'}</span></button>
         <button className="mode" disabled={!wrong.length} onClick={() => start(shuffle(wrong), 'learn', 'Mes erreurs')}>
           <b>Mes erreurs ({wrong.length})</b><span>Rejoue seulement les questions ratées</span></button>
         <button className="mode" onClick={openCourses}>
