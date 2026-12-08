@@ -42,10 +42,7 @@ export default function App() {
   const start = (qs, mode, title) => qs.length && setView({ name: 'quiz', qs: byLevel(qs).map(prep), mode, title, key: Date.now() });
   const record = (q, ok, streak) => setStats(s => ({ ...s, r: { ...s.r, [q.id]: ok ? 1 : 0 }, best: Math.max(s.best, streak) }));
   const review = q => setDrawer(lessonFor(q));
-  // an unfinished run (learn mode, last answer given) goes straight to its result
-  const resume = r => r.answers.length >= r.qs.length
-    ? (clearRun(), setView({ name: 'result', title: r.title, qs: r.qs, answers: r.answers }))
-    : setView({ name: 'quiz', ...r, saved: r, key: Date.now() });
+  const resume = r => setView({ name: 'quiz', qs: r.qs, mode: r.mode, title: r.title, saved: r, key: Date.now() });
   const run = view.name === 'home' && loadRun();
   const tab = view.name === 'courses' || view.name === 'lesson' ? 'cours' : 'qcm';
 
@@ -68,11 +65,11 @@ export default function App() {
       {view.name === 'result' && <Result {...view} onHome={() => go('')} start={start} review={review} />}
     </main>
     {drawer && <LessonDrawer lesson={drawer} onClose={closeDrawer} />}
-    <footer className="band"><div className="wrap">
+    {view.name !== 'quiz' && <footer className="band"><div className="wrap">
       API JSON ouverte (fichiers statiques) : <code>api/categories.json</code> · <code>api/questions/{'{id}'}.json</code> · <code>api/all.json</code>.
       Format d'une question : <code>{'{"q","o":[options],"a":[index bonnes réponses],"e":"explication","s":"source","code"?}'}</code>.
       La progression est enregistrée dans ce navigateur uniquement.
-    </div></footer>
+    </div></footer>}
   </>;
 }
 
@@ -122,8 +119,8 @@ function Home({ cats, all, stats, start, run, resume, openCourses }) {
         })}</div>
       </div>
       <aside className="modes">
-        {run && <button className="mode main" onClick={() => resume(run)}>
-          <b>Reprendre : {run.title}</b><span>Question {Math.min(run.answers.length + 1, run.qs.length)} / {run.qs.length}, là où tu t'es arrêté</span></button>}
+        {run && <button className="mode resume" onClick={() => resume(run)}>
+          <b>Reprendre : {run.title}</b><span>Question {(run.i ?? run.answers?.length ?? 0) + 1} / {run.qs.length}, là où tu t'es arrêté</span></button>}
         <button className="mode main" onClick={() => start(pickExam(cats), 'exam', 'Examen blanc')}>
           <b>Examen blanc</b><span>60 questions de toutes les matières, du facile au difficile, 90 minutes</span></button>
         <button className="mode" onClick={() => start(shuffle(all).slice(0, 20), 'learn', 'Révision express')}>
@@ -144,134 +141,206 @@ function Home({ cats, all, stats, start, run, resume, openCourses }) {
 
 function Quiz({ qs, mode, title, saved, record, onFinish, onQuit, review, drawerOpen }) {
   const exam = mode === 'exam';
-  const [i, setI] = useState(saved?.answers.length ?? 0);
+  // picks[k] = the options ticked for question k: a draft in exam mode, the validated answer in learn mode
+  const [picks, setPicks] = useState(() => saved?.picks ?? saved?.answers?.map(a => a.sel) ?? []);
+  const [i, setI] = useState(() => saved?.i ?? Math.min(saved?.answers?.length ?? 0, qs.length - 1));
+  const [flags, setFlags] = useState(saved?.flags ?? []);
   const [sel, setSel] = useState([]);
-  const [done, setDone] = useState(false);
-  const [answers, setAnswers] = useState(saved?.answers ?? []);
   const [streak, setStreak] = useState(saved?.streak ?? 0);
   const [praise, setPraise] = useState('');
   const [left, setLeft] = useState(saved?.left ?? EXAM_MS);
-  // exam clock pauses while the page is closed: resume from the time left
+  const [confirm, setConfirm] = useState(false);
   const end = useRef(Date.now() + (saved?.left ?? EXAM_MS));
-  const fbRef = useRef(null);
+  const fbRef = useRef(null), dlg = useRef(null);
   const q = qs[i];
-  const toggle = q.multi || exam;
+  const done = !exam && !!picks[i];
+  const cur = exam || done ? picks[i] || [] : sel;
   const last = i + 1 === qs.length;
+  const answered = qs.filter((_, k) => picks[k]?.length).length;
+  const flagged = flags.filter(Boolean).length;
+
+  const results = () => qs.flatMap((x, k) => (picks[k]?.length ? [{ q: x, sel: picks[k], ok: isRight(x, picks[k]) }] : []));
+  function finish() {
+    const r = results();
+    if (exam) r.forEach(a => record(a.q, a.ok, 0));
+    onFinish(r);
+  }
 
   // latest values for the timer and keyboard handlers
   const live = useRef();
-  live.current = { answers, pick, go, done, sel, drawerOpen };
+  live.current = { finish, pick, go, move, done, sel, busy: drawerOpen || confirm };
 
   useEffect(() => {
     if (!exam) return;
     const id = setInterval(() => {
       const l = Math.max(0, end.current - Date.now());
       setLeft(l);
-      if (!l) { clearInterval(id); onFinish(live.current.answers); }
+      if (!l) { clearInterval(id); live.current.finish(); }
     }, 1000);
     return () => clearInterval(id);
-  }, [exam, onFinish]);
+  }, [exam]);
 
   useEffect(() => {
     const onKey = e => {
-      if (live.current.drawerOpen || e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (live.current.busy || e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
       const k = e.key.toUpperCase(), n = /^[1-8]$/.test(k) ? +k - 1 : LETTERS.indexOf(k);
       if (k.length === 1 && n >= 0) live.current.pick(n);
-      else if (e.key === 'Enter' && (live.current.done || live.current.sel.length)) { e.preventDefault(); live.current.go(); }
+      else if (e.key === 'Enter') { e.preventDefault(); live.current.go(); }
+      else if (exam && e.key === 'ArrowRight') live.current.move(1);
+      else if (exam && e.key === 'ArrowLeft') live.current.move(-1);
     };
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
-  }, []);
+  }, [exam]);
 
-  useEffect(() => { saveRun({ qs, mode, title, answers, streak, left: end.current - Date.now() }); }, [answers]); // eslint-disable-line react-hooks/exhaustive-deps
-
+  useEffect(() => { saveRun({ qs, mode, title, picks, flags, i, streak, left: end.current - Date.now() }); }, [picks, flags, i]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (done) fbRef.current?.scrollIntoView({ block: 'nearest' }); }, [done]);
+  useEffect(() => { confirm ? dlg.current?.showModal() : dlg.current?.close(); }, [confirm]);
 
+  const setPick = v => setPicks(p => { const n = [...p]; n[i] = v; return n; });
   function validate(chosen) {
-    const ok = isRight(q, chosen);
-    const s = ok ? streak + 1 : 0;
-    const next = [...answers, { q, sel: chosen, ok }];
+    const ok = isRight(q, chosen), s = ok ? streak + 1 : 0;
     record(q, ok, s);
-    setAnswers(next); setStreak(s);
+    setPick(chosen); setStreak(s);
     setPraise(PRAISE[Math.random() * PRAISE.length | 0]);
-    if (exam) advance(next); else setDone(true);
   }
-  function advance(list = answers) {
-    if (last) return onFinish(list);
-    setI(i + 1); setSel([]); setDone(false);
-  }
+  function move(d) { const k = i + d; if (k >= 0 && k < qs.length) { setI(k); setSel([]); } }
   function pick(k) {
     if (done || k >= q.o.length) return;
-    if (!toggle) { setSel([k]); return validate([k]); }
-    setSel(s => (s.includes(k) ? s.filter(x => x !== k) : [...s, k]));
+    const flip = s => (s.includes(k) ? s.filter(x => x !== k) : [...s, k]);
+    if (exam) return setPick(flip(cur));
+    if (!q.multi) { setSel([k]); return validate([k]); }
+    setSel(flip);
   }
-  function go() { done ? advance() : sel.length && validate(sel); }
+  function go() {
+    if (exam) return last ? setConfirm(true) : move(1);
+    if (!done) return sel.length && validate(sel);
+    last ? finish() : move(1);
+  }
 
   const mm = left / 60e3 | 0, ss = String((left / 1e3 | 0) % 60).padStart(2, '0');
-  const ok = done && answers.at(-1).ok;
-  const cls = k => !done ? (sel.includes(k) ? 'opt sel' : 'opt')
-    : q.a.includes(k) ? 'opt good' : sel.includes(k) ? 'opt bad' : 'opt dim';
+  const ok = done && isRight(q, picks[i]);
+  const cls = k => !done ? (cur.includes(k) ? 'opt sel' : 'opt')
+    : q.a.includes(k) ? 'opt good' : cur.includes(k) ? 'opt bad' : 'opt dim';
+  const cell = k => [k === i && 'cur', exam ? picks[k]?.length && 'fill' : picks[k] && (isRight(qs[k], picks[k]) ? 'good' : 'bad'), flags[k] && 'flag'].filter(Boolean).join(' ');
 
-  return <section className="band">
-    <div className="qbar">
-      <button className="back" onClick={onQuit}>← Feuille</button>
-      <span className="meta">{title} · {i + 1} / {qs.length}</span>
+  return <section className="quiz">
+    <header className="qtop"><div className="qbar">
+      <button className="back" onClick={onQuit} title="Ta progression est sauvegardée">← Quitter</button>
+      <span className="meta"><b>{title}</b><span>Question {i + 1} sur {qs.length} · {answered} répondue{answered > 1 ? 's' : ''}</span></span>
       {!exam && <span className="pill">Série {streak}</span>}
-      {exam && <span className="pill">{mm}:{ss}</span>}
+      {exam && <span className={`pill clock${left < 5 * 60e3 ? ' warn' : ''}`} role="timer" aria-label="Temps restant">{mm}:{ss}</span>}
     </div>
-    <div className="track"><i style={{ width: `${i / qs.length * 100}%` }} /></div>
-    <div className="card">
-      <div className="qhead"><span className="qnum">Q{i + 1}</span><span className={`lvl l${q.d}`}>{LEVELS[q.d]}</span><span className="qcat">{q.cat}{q.s && ` · ${q.s}`}</span></div>
-      <div className="qtext">{q.q}</div>
-      {q.code && <pre>{q.code}</pre>}
-      <div className="hint">{exam ? 'Cochez la ou les bonnes réponses'
-        : q.multi ? 'Plusieurs bonnes réponses : coche-les toutes puis valide' : 'Une seule bonne réponse'}</div>
-      <div className="opts">{q.o.map((o, k) =>
-        <button key={`${i}-${k}`} className={cls(k)} disabled={done} onClick={() => pick(k)}>
-          <span className="bub">{LETTERS[k]}</span><span>{o}</span>
-        </button>)}
+    <div className="track"><i style={{ width: `${answered / qs.length * 100}%` }} /></div></header>
+
+    <div className="qlayout">
+      <div className="card">
+        <div className="qhead"><span className="qnum">Q{i + 1}</span><span className={`lvl l${q.d}`}>{LEVELS[q.d]}</span><span className="qcat">{q.cat}{q.s && ` · ${q.s}`}</span>
+          {exam && <button className={`flagbtn${flags[i] ? ' on' : ''}`} aria-pressed={!!flags[i]}
+            onClick={() => setFlags(f => { const n = [...f]; n[i] = !n[i]; return n; })}>⚑ {flags[i] ? 'Marquée' : 'À revoir'}</button>}</div>
+        <div className="qtext">{q.q}</div>
+        {q.code && <pre>{q.code}</pre>}
+        <div className="hint">{exam ? 'Coche la ou les bonnes réponses. Tu peux revenir sur chaque question avant de rendre ta copie.'
+          : q.multi ? 'Plusieurs bonnes réponses : coche-les toutes puis valide' : 'Une seule bonne réponse'}</div>
+        <div className="opts" role="group" aria-label="Réponses">{q.o.map((o, k) =>
+          <button key={`${i}-${k}`} className={cls(k)} disabled={done} aria-pressed={cur.includes(k)} onClick={() => pick(k)}>
+            <span className="bub">{LETTERS[k]}</span><span>{o}</span>
+          </button>)}
+        </div>
+        {done && <div ref={fbRef} className={`fb ${ok ? 'ok' : 'ko'}`} aria-live="polite">
+          <b>{ok ? praise + (streak >= 3 ? ` ${streak} d'affilée` : '') : `Faux. Bonne réponse : ${q.a.map(k => LETTERS[k]).join(', ')}`}</b>
+          <div className="en">Why (English)</div><p>{q.e}</p>
+          {lessonFor(q) && <button className="revoir" onClick={() => review(q)}>Revoir le cours : {lessonFor(q).title}</button>}
+        </div>}
+        <div className="actions">
+          {exam && <button className="ghost" disabled={!i} onClick={() => move(-1)}>← Précédente</button>}
+          <button className="go" disabled={!exam && !done && !sel.length} onClick={go}>
+            {exam ? (last ? 'Rendre la copie' : 'Suivante →') : !done ? 'Valider' : last ? 'Voir le résultat' : 'Question suivante →'}
+          </button>
+        </div>
       </div>
-      {done && <div ref={fbRef} className={`fb ${ok ? 'ok' : 'ko'}`}>
-        <b>{ok ? praise + (streak >= 3 ? ` ${streak} d'affilée` : '') : `Faux. Bonne réponse : ${q.a.map(k => LETTERS[k]).join(', ')}`}</b>
-        <div className="en">Why (English)</div><p>{q.e}</p>
-        {lessonFor(q) && <button className="revoir" onClick={() => review(q)}>Revoir le cours : {lessonFor(q).title}</button>}
-      </div>}
+
+      <aside className="omr" aria-label="Feuille de réponses">
+        <div className="omr-head"><b>Feuille de réponses</b><span>{answered}/{qs.length}</span></div>
+        <div className="omr-grid">{qs.map((_, k) => exam
+          ? <button key={k} className={cell(k)} aria-current={k === i} aria-label={`Question ${k + 1}`} onClick={() => { setI(k); setSel([]); }}>{k + 1}</button>
+          : <span key={k} className={cell(k)}>{k + 1}</span>)}</div>
+        <div className="legend">{exam
+          ? <><span><i className="fill" />répondue</span><span><i className="flag" />à revoir</span></>
+          : <><span><i className="good" />juste</span><span><i className="bad" />faux</span></>}</div>
+        {exam && <button className="go wide" onClick={() => setConfirm(true)}>Rendre la copie</button>}
+      </aside>
+    </div>
+    <p className="keys">Clavier : A–H ou 1–8 pour cocher · Entrée pour {exam ? 'passer à la suivante · ← → pour naviguer' : 'valider'}</p>
+
+    {exam && <dialog ref={dlg} className="modal" onClose={() => setConfirm(false)}>
+      <h2>Rendre la copie ?</h2>
+      <p>{answered} question{answered > 1 ? 's' : ''} répondue{answered > 1 ? 's' : ''} sur {qs.length}.
+        {answered < qs.length && <> <b className="warntxt">{qs.length - answered} sans réponse</b> (comptées fausses).</>}
+        {flagged > 0 && <> {flagged} marquée{flagged > 1 ? 's' : ''} à revoir.</>}</p>
+      <p className="note">Temps restant : {mm}:{ss}. Une fois rendue, la copie est corrigée et tu ne peux plus la modifier.</p>
       <div className="actions">
-        <button className="go" disabled={!done && !sel.length} onClick={go}>
-          {!done ? (exam ? 'Valider et continuer' : 'Valider') : last ? 'Voir le résultat' : 'Question suivante'}
-        </button>
+        <button className="ghost" onClick={() => setConfirm(false)}>Continuer l'épreuve</button>
+        <button className="go" onClick={finish}>Rendre la copie</button>
       </div>
-    </div>
-    <p className="keys">Clavier : A–F ou 1–6 pour cocher, Entrée pour valider</p>
+    </dialog>}
   </section>;
 }
 
 function Result({ title, qs, answers, onHome, start, review }) {
+  const [all, setAll] = useState(false);
+  const byId = new Map(answers.map(a => [a.q.id, a]));
   const good = answers.filter(a => a.ok).length;
-  const answered = new Set(answers.map(a => a.q.id));
-  const missed = answers.filter(a => !a.ok).concat(qs.filter(q => !answered.has(q.id)).map(q => ({ q, sel: [] })));
+  const missed = qs.filter(q => !byId.get(q.id)?.ok);
   const note = good / qs.length * 20, pass = note >= 10;
   const fmt = (q, ks) => ks.map(k => `${LETTERS[k]}) ${q.o[k]}`).join(' · ');
+  const cats = Object.values(qs.reduce((m, q) => {
+    const c = m[q.cat] ??= { name: q.cat, n: 0, ok: 0 };
+    c.n++; if (byId.get(q.id)?.ok) c.ok++;
+    return m;
+  }, {})).sort((a, b) => a.ok / a.n - b.ok / b.n);
+  const list = all ? qs : missed;
 
   return <section className="band"><div className="res">
     <button className="back" onClick={onHome}>← Retour à la feuille</button>
-    <h1>{title}</h1>
-    <div className="score">
-      <span className="big">{note.toFixed(1).replace('.0', '')}/20</span>
-      <span className={`stamp ${pass ? 'ok' : 'ko'}`}>{pass ? 'ADMIS' : 'À REVOIR'}</span>
+    <div className="reshead">
+      <div>
+        <h1>{title}</h1>
+        <p>{good} bonnes réponses sur {qs.length}{answers.length < qs.length && ` · ${qs.length - answers.length} sans réponse`}.</p>
+      </div>
+      <div className="score">
+        <span className="big">{note.toFixed(1).replace('.0', '')}<small>/20</small></span>
+        <span className={`stamp ${pass ? 'ok' : 'ko'}`}>{pass ? 'ADMIS' : 'À REVOIR'}</span>
+      </div>
     </div>
-    <p>{good} bonnes réponses sur {qs.length}. {missed.length ? 'Lis les corrections ci-dessous : c\'est là que tu progresses.' : 'Aucune erreur, sans faute !'}</p>
-    {missed.length > 0 && <div className="actions" style={{ justifyContent: 'flex-start' }}>
-      <button className="go" onClick={() => start(shuffle(missed.map(m => m.q)), 'learn', 'Rejouer les erreurs')}>Rejouer les erreurs</button>
+
+    {cats.length > 1 && <div className="breakdown">
+      <h2>Par matière</h2>
+      {cats.map(c => { const p = Math.round(c.ok / c.n * 100); return <div key={c.name} className="brow">
+        <span>{c.name}</span>
+        <span className="bar"><i className={p >= 50 ? 'ok' : 'ko'} style={{ width: `${p}%` }} /></span>
+        <b>{c.ok}/{c.n}</b>
+      </div>; })}
     </div>}
-    <div className="review">{missed.map(({ q, sel }) => <article key={q.id}>
-      <div className="qcat">{q.cat}{q.s && ` · ${q.s}`}</div>
+
+    <div className="actions" style={{ justifyContent: 'flex-start' }}>
+      {missed.length > 0 && <button className="go" onClick={() => start(shuffle(missed), 'learn', 'Rejouer les erreurs')}>Rejouer les {missed.length} erreurs</button>}
+      <button className="ghost" onClick={onHome}>Nouvelle épreuve</button>
+    </div>
+
+    <div className="seg" role="tablist">
+      <button role="tab" aria-selected={!all} className={all ? '' : 'on'} onClick={() => setAll(false)}>Erreurs ({missed.length})</button>
+      <button role="tab" aria-selected={all} className={all ? 'on' : ''} onClick={() => setAll(true)}>Toutes ({qs.length})</button>
+    </div>
+    {!list.length && <p>Aucune erreur, sans faute !</p>}
+    <div className="review">{list.map(q => { const a = byId.get(q.id), sel = a?.sel || []; return <article key={q.id} className={a?.ok ? 'ok' : 'ko'}>
+      <div className="qcat">Q{qs.indexOf(q) + 1} · {q.cat}{q.s && ` · ${q.s}`}</div>
       <h3>{q.q}</h3>
       {q.code && <pre>{q.code}</pre>}
-      <p className="you">Ta réponse : {sel.length ? fmt(q, sel) : 'aucune'}</p>
+      {!a?.ok && <p className="you">Ta réponse : {sel.length ? fmt(q, sel) : 'aucune'}</p>}
       <p className="right">Bonne réponse : {fmt(q, q.a)}</p>
       <p>{q.e}</p>
       {lessonFor(q) && <button className="revoir" onClick={() => review(q)}>Revoir le cours : {lessonFor(q).title}</button>}
-    </article>)}</div>
+    </article>; })}</div>
   </div></section>;
 }
