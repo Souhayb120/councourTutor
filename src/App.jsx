@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { LETTERS, LEVELS, shuffle, prep, isRight, pickExam, byLevel, loadStats, saveStats, loadRun, saveRun, clearRun, schedule, dueNow, nextDue } from './quiz.js';
+import { LETTERS, LEVELS, shuffle, prep, isRight, pickExam, byLevel, loadStats, saveStats, loadRun, saveRun, clearRun, schedule, dueNow, nextDue, dailySession } from './quiz.js';
 import { LESSONS, lessonFor } from './lessons.js';
 import { Courses, LessonPage, LessonDrawer } from './Learn.jsx';
+import { Drill } from './Drill.jsx';
 
 const PRAISE = ['Juste !', 'Bien vu !', 'Parfait !', 'Exact !', 'Bravo !', 'Excellent !', 'Tu gères !'];
 const OOPS = ['Pas tout à fait…', 'Presque !', 'Question piège, celle-là.', 'Raté, mais tu vas la retenir.', 'Pas grave, on apprend en se trompant.'];
@@ -19,7 +20,8 @@ function Confetti() {
 const EXAM_MS = 90 * 60e3;
 
 // Plain #name routes so courses can be bookmarked and the back button works: #cours, #cours-<lesson id>.
-const parseHash = h => (h === 'cours' ? { name: 'courses' } : h.startsWith('cours-') ? { name: 'lesson', id: h.slice(6) } : { name: 'home' });
+const parseHash = h => (h === 'cours' ? { name: 'courses' } : h.startsWith('cours-') ? { name: 'lesson', id: h.slice(6) }
+  : h === 'exercices' ? { name: 'drill' } : { name: 'home' });
 
 export default function App() {
   const [cats, setCats] = useState(null);
@@ -64,7 +66,9 @@ export default function App() {
   const go = h => { if (location.hash.slice(1) !== h) location.hash = h; setView(parseHash(h)); };
   // every run goes from easy to hard
   const start = (qs, mode, title) => qs.length && setView({ name: 'quiz', qs: byLevel(qs).map(prep), mode, title, key: Date.now() });
-  const record = (q, ok, streak) => setStats(s => ({ ...s, r: { ...s.r, [q.id]: ok ? 1 : 0 }, best: Math.max(s.best, streak), due: schedule(s.due, q.id, ok) }));
+  // unsure = right but "J'hésite": not counted as mastered (0.5) and reviewed again tomorrow like a miss
+  const record = (q, ok, streak, unsure) => setStats(s => ({ ...s, r: { ...s.r, [q.id]: ok ? (unsure ? 0.5 : 1) : 0 },
+    best: Math.max(s.best, streak), due: schedule(s.due, q.id, ok && !unsure) }));
   const review = q => setDrawer(lessonFor(q));
   const resume = r => setView({ name: 'quiz', qs: r.qs, mode: r.mode, title: r.title, saved: r, key: Date.now() });
   const run = view.name === 'home' && loadRun();
@@ -79,7 +83,8 @@ export default function App() {
       </div>
     </div></nav>}
     <main>
-      {view.name === 'home' && <Home cats={cats} all={all} stats={stats} start={start} run={run} resume={resume} celebrate={celebrate} openCourses={() => go('cours')} />}
+      {view.name === 'home' && <Home cats={cats} all={all} stats={stats} start={start} run={run} resume={resume} celebrate={celebrate} openCourses={() => go('cours')} openDrill={() => go('exercices')} />}
+      {view.name === 'drill' && <Drill back={() => go('')} celebrate={celebrate} />}
       {view.name === 'courses' && <Courses cats={cats} read={stats.read} open={id => go('cours-' + id)} />}
       {view.name === 'lesson' && <LessonPage id={view.id} cats={cats} all={all} markRead={markRead}
         open={id => go('cours-' + id)} back={() => go('cours')} practise={(l, qs) => start(shuffle(qs), 'learn', l.title)} />}
@@ -98,12 +103,13 @@ export default function App() {
   </>;
 }
 
-function Home({ cats, all, stats, start, run, resume, celebrate, openCourses }) {
+function Home({ cats, all, stats, start, run, resume, celebrate, openCourses, openDrill }) {
   const [term, setTerm] = useState('');
   const [msg, setMsg] = useState('');
   const seen = all.filter(q => q.id in stats.r);
   const ok = seen.filter(q => stats.r[q.id] === 1).length;
   const wrong = all.filter(q => stats.r[q.id] === 0);
+  const session = useMemo(() => dailySession(cats, stats), [cats, stats]);
   const dueIds = new Set(dueNow(stats.due)), today = all.filter(q => dueIds.has(q.id));
   const later = Object.keys(stats.due).length - dueIds.size;
   const when = t => { const d = Math.round((t - new Date().setHours(0, 0, 0, 0)) / 864e5); return d <= 1 ? 'demain' : `dans ${d} jours`; };
@@ -161,7 +167,10 @@ function Home({ cats, all, stats, start, run, resume, celebrate, openCourses }) 
       <aside className="modes">
         {run && <button className="mode resume" onClick={() => resume(run)}>
           <b>Reprendre : {run.title}</b><span>Question {(run.i ?? run.answers?.length ?? 0) + 1} / {run.qs.length}, là où tu t'es arrêté</span></button>}
-        <button className="mode main" onClick={() => start(pickExam(cats), 'exam', 'Examen blanc')}>
+        <button className="mode main" onClick={() => start(session.qs, 'learn', 'Session du jour')}>
+          <b>Session du jour</b><span>{session.qs.length} questions, environ 15 min : {[session.review && `${session.review} à revoir`,
+            session.weakest && `ta matière la plus faible (${session.weakest.name})`, 'des nouvelles'].filter(Boolean).join(', ')}.</span></button>
+        <button className="mode" onClick={() => start(pickExam(cats), 'exam', 'Examen blanc')}>
           <b>Examen blanc</b><span>60 questions de toutes les matières, du facile au difficile, 90 minutes</span></button>
         <button className="mode" onClick={() => start(shuffle(all).slice(0, 20), 'learn', 'Révision express')}>
           <b>Révision express</b><span>20 questions au hasard, du facile au difficile, correction immédiate</span></button>
@@ -171,6 +180,8 @@ function Home({ cats, all, stats, start, run, resume, celebrate, openCourses }) 
             : later ? `Rien pour aujourd'hui. Prochaine révision ${when(nextDue(stats.due))}.` : 'Les questions ratées reviendront ici au bon moment.'}</span></button>
         <button className="mode" disabled={!wrong.length} onClick={() => start(shuffle(wrong), 'learn', 'Mes erreurs')}>
           <b>Mes erreurs ({wrong.length})</b><span>Rejoue seulement les questions ratées</span></button>
+        <button className="mode" onClick={openDrill}>
+          <b>Exercices de calcul</b><span>Sous-réseaux et conversions binaire / hexa, avec des valeurs nouvelles à chaque fois</span></button>
         <button className="mode" onClick={openCourses}>
           <b>Cours express</b><span>{LESSONS.length} fiches courtes : binaire, sous-réseaux, SQL, Merise…</span></button>
         <form className="search" onSubmit={search}>
@@ -198,6 +209,7 @@ function Quiz({ qs, mode, title, saved, record, celebrate, onFinish, onQuit, rev
   const [gain, setGain] = useState(null);
   const [jokers, setJokers] = useState(saved?.jokers ?? 3);
   const [cut, setCut] = useState([]);
+  const [unsure, setUnsure] = useState(false);
   const end = useRef(Date.now() + (saved?.left ?? EXAM_MS));
   const fbRef = useRef(null), dlg = useRef(null);
   const q = qs[i];
@@ -216,7 +228,7 @@ function Quiz({ qs, mode, title, saved, record, celebrate, onFinish, onQuit, rev
 
   // latest values for the timer and keyboard handlers
   const live = useRef();
-  live.current = { finish, pick, go, move, done, sel, busy: drawerOpen || confirm };
+  live.current = { finish, pick, go, move, done, sel, setUnsure, busy: drawerOpen || confirm };
 
   useEffect(() => {
     if (!exam) return;
@@ -234,6 +246,7 @@ function Quiz({ qs, mode, title, saved, record, celebrate, onFinish, onQuit, rev
       const k = e.key.toUpperCase(), n = /^[1-8]$/.test(k) ? +k - 1 : LETTERS.indexOf(k);
       if (k.length === 1 && n >= 0) live.current.pick(n);
       else if (e.key === 'Enter') { e.preventDefault(); live.current.go(); }
+      else if (!exam && e.key === '?' && !live.current.done) live.current.setUnsure(u => !u);
       else if (exam && e.key === 'ArrowRight') live.current.move(1);
       else if (exam && e.key === 'ArrowLeft') live.current.move(-1);
     };
@@ -257,11 +270,11 @@ function Quiz({ qs, mode, title, saved, record, celebrate, onFinish, onQuit, rev
   const setPick = v => setPicks(p => { const n = [...p]; n[i] = v; return n; });
   function validate(chosen) {
     const ok = isRight(q, chosen), s = ok ? streak + 1 : 0;
-    record(q, ok, s);
+    record(q, ok, s, unsure);
     setPick(chosen); setStreak(s);
     setPraise(pickOne(ok ? PRAISE : OOPS));
     if (!ok) return;
-    const n = 10 + Math.min(s - 1, 5) * 2; // streak bonus, capped
+    const n = unsure ? 5 : 10 + Math.min(s - 1, 5) * 2; // streak bonus, capped; half points for a hesitant answer
     setPts(p => p + n); setGain({ n, key: Date.now() });
     if (cheer(s)) celebrate(cheer(s));
   }
@@ -272,7 +285,7 @@ function Quiz({ qs, mode, title, saved, record, celebrate, onFinish, onQuit, rev
     if (!canJoker) return;
     setCut(shuffle(wrongs).slice(0, Math.min(2, wrongs.length - 1))); setJokers(j => j - 1); setSel([]);
   }
-  function move(d) { const k = i + d; if (k >= 0 && k < qs.length) { setI(k); setSel([]); setCut([]); } }
+  function move(d) { const k = i + d; if (k >= 0 && k < qs.length) { setI(k); setSel([]); setCut([]); setUnsure(false); } }
   function pick(k) {
     if (done || k >= q.o.length || cut.includes(k)) return;
     const flip = s => (s.includes(k) ? s.filter(x => x !== k) : [...s, k]);
@@ -306,7 +319,9 @@ function Quiz({ qs, mode, title, saved, record, celebrate, onFinish, onQuit, rev
       <div className="card" key={i}>
         <div className="qhead"><span className="qnum">Q{i + 1}</span><span className={`lvl l${q.d}`}>{LEVELS[q.d]}</span><span className="qcat">{q.cat}{q.s && ` · ${q.s}`}</span>
           {exam && <button className={`flagbtn${flags[i] ? ' on' : ''}`} aria-pressed={!!flags[i]}
-            onClick={() => setFlags(f => { const n = [...f]; n[i] = !n[i]; return n; })}>⚑ {flags[i] ? 'Marquée' : 'À revoir'}</button>}</div>
+            onClick={() => setFlags(f => { const n = [...f]; n[i] = !n[i]; return n; })}>⚑ {flags[i] ? 'Marquée' : 'À revoir'}</button>}
+          {!exam && !done && <button className={`flagbtn unsure${unsure ? ' on' : ''}`} aria-pressed={unsure} onClick={() => setUnsure(u => !u)}
+            title="Touche ? · une bonne réponse donnée en hésitant reviendra demain">{unsure ? 'J\'hésite ✓' : 'J\'hésite'}</button>}</div>
         <div className="qtext">{q.q}</div>
         {q.code && <pre>{q.code}</pre>}
         <div className="hint">{exam ? 'Coche la ou les bonnes réponses. Tu peux revenir sur chaque question avant de rendre ta copie.'
@@ -317,7 +332,8 @@ function Quiz({ qs, mode, title, saved, record, celebrate, onFinish, onQuit, rev
           </button>)}
         </div>
         {done && <div ref={fbRef} className={`fb ${ok ? 'ok' : 'ko'}`} aria-live="polite">
-          <b>{ok ? `${praise}${streak >= 3 ? ` ${streak} d'affilée` : ''} +${gain?.n ?? 10} pts` : `${praise} La bonne réponse : ${q.a.map(k => LETTERS[k]).join(', ')}`}</b>
+          <b>{ok && unsure ? `Juste ! Tu hésitais : on la revoit demain pour bien l'ancrer. +${gain?.n ?? 5} pts`
+            : ok ? `${praise}${streak >= 3 ? ` ${streak} d'affilée` : ''} +${gain?.n ?? 10} pts` : `${praise} La bonne réponse : ${q.a.map(k => LETTERS[k]).join(', ')}`}</b>
           <div className="en">Why (English)</div><p>{q.e}</p>
           {lessonFor(q) && <button className="revoir" onClick={() => review(q)}>Revoir le cours : {lessonFor(q).title}</button>}
         </div>}
@@ -342,7 +358,7 @@ function Quiz({ qs, mode, title, saved, record, celebrate, onFinish, onQuit, rev
         {exam && <button className="go wide" onClick={() => setConfirm(true)}>Rendre la copie</button>}
       </aside>
     </div>
-    <p className="keys">Clavier : A–H ou 1–8 pour cocher · Entrée pour {exam ? 'passer à la suivante · ← → pour naviguer' : 'valider'}</p>
+    <p className="keys">Clavier : A–H ou 1–8 pour cocher · Entrée pour {exam ? 'passer à la suivante · ← → pour naviguer' : 'valider · ? pour « J\'hésite »'}</p>
 
     {exam && <dialog ref={dlg} className="modal" onClose={() => setConfirm(false)}>
       <h2>Rendre la copie ?</h2>

@@ -285,3 +285,15 @@ body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:n
 .mode.srs.due{border-color:var(--sheet);background:color-mix(in srgb,var(--sheet) 8%,var(--paper))}
 .mode.srs.due b{color:var(--sheet)}
 .mode.srs:disabled{opacity:.75}
+
+/* "J'hésite" toggle */
+.flagbtn.unsure:hover{border-color:var(--sheet);color:var(--sheet)}
+.flagbtn.unsure.on{background:color-mix(in srgb,var(--sheet) 14%,transparent);border-color:var(--sheet);color:var(--sheet)}
+/* calculation drills */
+.drill .seg{margin:18px 0 0}
+.drillcard{margin-top:18px}
+.drillcard .qtext{font-size:clamp(20px,2.6vw,24px);font-family:"JetBrains Mono",monospace;font-weight:600}
+.drillcard .tinput{margin-top:8px;font-size:20px;background:var(--bg)}
+.drillcard .tinput:focus{outline:2px solid var(--sheet);outline-offset:1px}
+.tinput.ok{border-color:var(--ok);background:var(--okbg)}.tinput.ko{border-color:var(--bad);background:var(--badbg)}
+.drillcard .qhead .pts{margin-left:auto}

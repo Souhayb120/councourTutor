@@ -63,3 +63,18 @@ const RUN = 'qcm-run';
 export const loadRun = () => { try { return JSON.parse(localStorage.getItem(RUN)); } catch { return null; } };
 export const saveRun = r => { try { localStorage.setItem(RUN, JSON.stringify(r)); } catch { /* storage unavailable */ } };
 export const clearRun = () => { try { localStorage.removeItem(RUN); } catch { /* storage unavailable */ } };
+
+// Daily session: what is due for review, then the weakest subject, then new questions (topped up to n).
+export function dailySession(cats, stats, now = Date.now(), n = 20) {
+  const all = cats.flatMap(c => c.questions), taken = new Set();
+  const take = qs => { qs.forEach(q => taken.add(q.id)); return qs; };
+  const due = new Set(dueNow(stats.due, now));
+  const review = take(shuffle(all.filter(q => due.has(q.id))).slice(0, n / 2));
+  // success rate per subject, only once at least 3 of its questions were answered
+  const rate = c => { const seen = c.questions.filter(q => q.id in stats.r); return seen.length >= 3 ? seen.filter(q => stats.r[q.id] === 1).length / seen.length : 1; };
+  const weakest = [...cats].sort((a, b) => rate(a) - rate(b))[0];
+  const weak = rate(weakest) < 1 ? take(shuffle(weakest.questions.filter(q => stats.r[q.id] !== 1 && !taken.has(q.id))).slice(0, 5)) : [];
+  const fresh = take(shuffle(all.filter(q => !(q.id in stats.r) && !taken.has(q.id))).slice(0, n - taken.size));
+  const more = shuffle(all.filter(q => !taken.has(q.id))).slice(0, n - taken.size);
+  return { qs: [...review, ...weak, ...fresh, ...more], review: review.length, weakest: weak.length ? weakest : null };
+}

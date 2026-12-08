@@ -76,3 +76,32 @@ console.log(`lessons.js OK (${LESSONS.length} lessons)`);
   assert.deepEqual(due, {});                                    // learned for good: leaves the queue
   console.log('spaced repetition OK');
 }
+
+// daily session
+{
+  const { dailySession } = await import('./quiz.js');
+  const mk = (id, k) => Array.from({ length: k }, (_, i) => ({ id: `${id}-${i}` }));
+  const cats = [{ id: 'a', questions: mk('a', 30) }, { id: 'b', questions: mk('b', 30) }];
+  const stats = { r: { 'a-0': 1, 'a-1': 1, 'a-2': 1, 'b-0': 0, 'b-1': 0, 'b-2': 1 }, due: { 'b-0': { lvl: 0, at: 0 }, 'b-1': { lvl: 0, at: 9e15 } } };
+  const s = dailySession(cats, stats, 1000);
+  const ids = s.qs.map(q => q.id);
+  assert.equal(ids.length, 20);
+  assert.equal(new Set(ids).size, 20);                       // no duplicates
+  assert.equal(ids[0], 'b-0'); assert.equal(s.review, 1);    // due first; b-1 is not due yet
+  assert.equal(s.weakest.id, 'b');                           // b: 1/3 right, a: 3/3
+  assert.ok(!ids.includes('a-0'));                           // mastered questions are not "new"
+  assert.equal(dailySession(cats, { r: {}, due: {} }).weakest, null);
+  console.log('daily session OK');
+}
+
+// generated exercises: the expected answer always passes its own check, and a few known cases
+{
+  const { makeDrill } = await import('./drills.js');
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (let k = 0; k < 400; k++) { const d = makeDrill('mix', rnd); assert.ok(d.check(d.answer), `${d.q} -> ${d.answer}`); assert.ok(d.explain); }
+  const fixed = v => { const a = [...v]; return () => a.shift(); };
+  // n = 202, 10 -> 2 (first pair), shown as 8 bits
+  const b = makeDrill('base', fixed([202 / 256 + 1e-9, 0]));
+  assert.equal(b.answer, '11001010'); assert.ok(b.check(' 11001010 ')); assert.ok(!b.check('11001011'));
+  console.log('drills.js OK');
+}
