@@ -3,7 +3,19 @@ import { LETTERS, LEVELS, shuffle, prep, isRight, pickExam, byLevel, loadStats, 
 import { LESSONS, lessonFor } from './lessons.js';
 import { Courses, LessonPage, LessonDrawer } from './Learn.jsx';
 
-const PRAISE = ['Juste !', 'Bien vu !', 'Parfait !', 'Exact !', 'Bravo !'];
+const PRAISE = ['Juste !', 'Bien vu !', 'Parfait !', 'Exact !', 'Bravo !', 'Excellent !', 'Tu gères !'];
+const OOPS = ['Pas tout à fait…', 'Presque !', 'Question piège, celle-là.', 'Raté, mais tu vas la retenir.', 'Pas grave, on apprend en se trompant.'];
+const pickOne = a => a[Math.random() * a.length | 0];
+// streak milestones get a little party
+const cheer = s => (s === 3 ? 'Série de 3, tu chauffes !' : s === 5 ? 'Série de 5, impressionnant !' : s >= 10 && s % 5 === 0 ? `${s} d'affilée, inarrêtable !` : '');
+
+function Confetti() {
+  const bits = useMemo(() => Array.from({ length: 36 }, (_, k) => ({
+    '--x': `${Math.random() * 100}%`, '--d': `${Math.random() * .35}s`, '--h': (k * 47) % 360,
+    '--r': `${Math.random() * 720 - 360}deg`, '--s': `${6 + Math.random() * 6}px`,
+  })), []);
+  return <div className="confetti" aria-hidden="true">{bits.map((st, k) => <i key={k} style={st} />)}</div>;
+}
 const EXAM_MS = 90 * 60e3;
 
 // Plain #name routes so courses can be bookmarked and the back button works: #cours, #cours-<lesson id>.
@@ -150,6 +162,11 @@ function Quiz({ qs, mode, title, saved, record, onFinish, onQuit, review, drawer
   const [praise, setPraise] = useState('');
   const [left, setLeft] = useState(saved?.left ?? EXAM_MS);
   const [confirm, setConfirm] = useState(false);
+  const [pts, setPts] = useState(saved?.pts ?? 0);
+  const [gain, setGain] = useState(null);
+  const [jokers, setJokers] = useState(saved?.jokers ?? 3);
+  const [cut, setCut] = useState([]);
+  const [party, setParty] = useState(null);
   const end = useRef(Date.now() + (saved?.left ?? EXAM_MS));
   const fbRef = useRef(null), dlg = useRef(null);
   const q = qs[i];
@@ -193,8 +210,9 @@ function Quiz({ qs, mode, title, saved, record, onFinish, onQuit, review, drawer
     return () => removeEventListener('keydown', onKey);
   }, [exam]);
 
-  useEffect(() => { saveRun({ qs, mode, title, picks, flags, i, streak, left: end.current - Date.now() }); }, [picks, flags, i]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { saveRun({ qs, mode, title, picks, flags, i, streak, pts, jokers, left: end.current - Date.now() }); }, [picks, flags, i]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (done) fbRef.current?.scrollIntoView({ block: 'nearest' }); }, [done]);
+  useEffect(() => { if (party) { const t = setTimeout(() => setParty(null), 2200); return () => clearTimeout(t); } }, [party]);
   useEffect(() => { confirm ? dlg.current?.showModal() : dlg.current?.close(); }, [confirm]);
 
   const setPick = v => setPicks(p => { const n = [...p]; n[i] = v; return n; });
@@ -202,11 +220,22 @@ function Quiz({ qs, mode, title, saved, record, onFinish, onQuit, review, drawer
     const ok = isRight(q, chosen), s = ok ? streak + 1 : 0;
     record(q, ok, s);
     setPick(chosen); setStreak(s);
-    setPraise(PRAISE[Math.random() * PRAISE.length | 0]);
+    setPraise(pickOne(ok ? PRAISE : OOPS));
+    if (!ok) return;
+    const n = 10 + Math.min(s - 1, 5) * 2; // streak bonus, capped
+    setPts(p => p + n); setGain({ n, key: Date.now() });
+    if (cheer(s)) setParty({ msg: cheer(s), key: Date.now() });
   }
-  function move(d) { const k = i + d; if (k >= 0 && k < qs.length) { setI(k); setSel([]); } }
+  // 50/50 joker: hide wrong options until one wrong and the right one remain
+  const wrongs = q.o.map((_, k) => k).filter(k => !q.a.includes(k));
+  const canJoker = !exam && !done && !q.multi && jokers > 0 && !cut.length && wrongs.length >= 2;
+  function joker() {
+    if (!canJoker) return;
+    setCut(shuffle(wrongs).slice(0, Math.min(2, wrongs.length - 1))); setJokers(j => j - 1); setSel([]);
+  }
+  function move(d) { const k = i + d; if (k >= 0 && k < qs.length) { setI(k); setSel([]); setCut([]); } }
   function pick(k) {
-    if (done || k >= q.o.length) return;
+    if (done || k >= q.o.length || cut.includes(k)) return;
     const flip = s => (s.includes(k) ? s.filter(x => x !== k) : [...s, k]);
     if (exam) return setPick(flip(cur));
     if (!q.multi) { setSel([k]); return validate([k]); }
@@ -220,7 +249,7 @@ function Quiz({ qs, mode, title, saved, record, onFinish, onQuit, review, drawer
 
   const mm = left / 60e3 | 0, ss = String((left / 1e3 | 0) % 60).padStart(2, '0');
   const ok = done && isRight(q, picks[i]);
-  const cls = k => !done ? (cur.includes(k) ? 'opt sel' : 'opt')
+  const cls = k => !done ? (cut.includes(k) ? 'opt gone' : cur.includes(k) ? 'opt sel' : 'opt')
     : q.a.includes(k) ? 'opt good' : cur.includes(k) ? 'opt bad' : 'opt dim';
   const cell = k => [k === i && 'cur', exam ? picks[k]?.length && 'fill' : picks[k] && (isRight(qs[k], picks[k]) ? 'good' : 'bad'), flags[k] && 'flag'].filter(Boolean).join(' ');
 
@@ -228,6 +257,7 @@ function Quiz({ qs, mode, title, saved, record, onFinish, onQuit, review, drawer
     <header className="qtop"><div className="qbar">
       <button className="back" onClick={onQuit} title="Ta progression est sauvegardée">← Quitter</button>
       <span className="meta"><b>{title}</b><span>Question {i + 1} sur {qs.length} · {answered} répondue{answered > 1 ? 's' : ''}</span></span>
+      {!exam && <span className="pts" aria-label={`${pts} points`}>{pts} pts{gain && <i key={gain.key} className="gain">+{gain.n}</i>}</span>}
       {!exam && <span key={streak} className={`pill${streak >= 3 ? ' hot' : ''}`}>Série {streak}</span>}
       {exam && <span className={`pill clock${left < 5 * 60e3 ? ' warn' : ''}`} role="timer" aria-label="Temps restant">{mm}:{ss}</span>}
     </div>
@@ -248,12 +278,14 @@ function Quiz({ qs, mode, title, saved, record, onFinish, onQuit, review, drawer
           </button>)}
         </div>
         {done && <div ref={fbRef} className={`fb ${ok ? 'ok' : 'ko'}`} aria-live="polite">
-          <b>{ok ? praise + (streak >= 3 ? ` ${streak} d'affilée` : '') : `Faux. Bonne réponse : ${q.a.map(k => LETTERS[k]).join(', ')}`}</b>
+          <b>{ok ? `${praise}${streak >= 3 ? ` ${streak} d'affilée` : ''} +${gain?.n ?? 10} pts` : `${praise} La bonne réponse : ${q.a.map(k => LETTERS[k]).join(', ')}`}</b>
           <div className="en">Why (English)</div><p>{q.e}</p>
           {lessonFor(q) && <button className="revoir" onClick={() => review(q)}>Revoir le cours : {lessonFor(q).title}</button>}
         </div>}
         <div className="actions">
           {exam && <button className="ghost" disabled={!i} onClick={() => move(-1)}>← Précédente</button>}
+          {!exam && !done && <button className="ghost joker" disabled={!canJoker} onClick={joker}
+            title="Retire deux mauvaises réponses (questions à une seule réponse)">50/50 · {jokers} joker{jokers > 1 ? 's' : ''}</button>}
           <button className="go" disabled={!exam && !done && !sel.length} onClick={go}>
             {exam ? (last ? 'Rendre la copie' : 'Suivante →') : !done ? 'Valider' : last ? 'Voir le résultat' : 'Question suivante →'}
           </button>
@@ -271,6 +303,7 @@ function Quiz({ qs, mode, title, saved, record, onFinish, onQuit, review, drawer
         {exam && <button className="go wide" onClick={() => setConfirm(true)}>Rendre la copie</button>}
       </aside>
     </div>
+    {party && <div key={party.key}><Confetti /><div className="toast" role="status">{party.msg}</div></div>}
     <p className="keys">Clavier : A–H ou 1–8 pour cocher · Entrée pour {exam ? 'passer à la suivante · ← → pour naviguer' : 'valider'}</p>
 
     {exam && <dialog ref={dlg} className="modal" onClose={() => setConfirm(false)}>
@@ -314,11 +347,14 @@ function Result({ title, qs, answers, onHome, start, review }) {
   const list = all ? qs : missed;
 
   return <section className="band"><div className="res">
+    {pass && <Confetti />}
     <button className="back" onClick={onHome}>← Retour à la feuille</button>
     <div className="reshead">
       <div>
         <h1>{title}</h1>
         <p>{good} bonnes réponses sur {qs.length}{answers.length < qs.length && ` · ${qs.length - answers.length} sans réponse`}.</p>
+        <p className="verdict">{note >= 16 ? 'Excellent ! Tu es prêt pour le concours.' : note >= 10 ? 'Bien joué ! Encore un effort sur les matières en rouge.'
+          : note >= 5 ? 'Bon début. Lis les corrections : chaque erreur comprise est un point gagné.' : 'Courage ! On recommence doucement, les cours sont là pour t\'aider.'}</p>
       </div>
       <div className="score">
         <span className="big"><CountUp to={note} /><small>/20</small></span>
