@@ -170,7 +170,7 @@ export const LESSONS = [
   ],
 },
 {
-  id: 'sql-groupby', cat: 'sql', min: 4,
+  id: 'sql-groupby', cat: 'sql', also: ['sgbd'], min: 4,
   title: 'SQL : WHERE, GROUP BY, HAVING enfin clairs',
   summary: 'The execution order that explains the #1 SQL trap.',
   tags: /having|group by|count|avg\(|sum\(|round\(|where/i,
@@ -187,7 +187,7 @@ export const LESSONS = [
   ],
 },
 {
-  id: 'sql-jointures', cat: 'sql', min: 4,
+  id: 'sql-jointures', cat: 'sql', also: ['sgbd'], min: 4,
   title: 'Jointures et sous-requêtes : NOT IN, NOT EXISTS, (+)',
   summary: 'Inner and outer joins, Oracle (+), and the "never…" queries.',
   tags: /join|jointure|not in|exists|\(\+\)|externe|cascade|jamais/i,
@@ -206,7 +206,7 @@ export const LESSONS = [
   ],
 },
 {
-  id: 'sql-familles', cat: 'sgbd', min: 3,
+  id: 'sql-familles', cat: 'sgbd', also: ['sql'], min: 3,
   title: 'LDD, LMD, LCD, transactions et ACID',
   summary: 'Sort any SQL command into its family, and the DB objects vocabulary.',
   tags: /commit|rollback|grant|revoke|drop|truncate|delete|transaction|acid|trigger|vue\b|index|séquence|privil|rôle|role\b|clé/i,
@@ -433,10 +433,11 @@ export const LESSONS = [
 
 const text = q => [q.q, ...q.o, q.code || ''].join(' ');
 
-// The lesson that best explains a question: tag match in its own category, then any tag match, then its category.
+// The lesson that best explains a question: tag match in its own category (or a lesson that lists it in `also`),
+// else its category's first lesson. Never a tag match from an unrelated category: loose tags like "pour " mislink.
 export const lessonFor = q =>
   LESSONS.find(l => l.cat === q.catId && l.tags.test(text(q)))
-  || LESSONS.find(l => l.tags.test(text(q)))
+  || LESSONS.find(l => l.also?.includes(q.catId) && l.tags.test(text(q)))
   || LESSONS.find(l => l.cat === q.catId);
 
 // Questions to practise after a lesson: those it explains, or its whole category if too few match.

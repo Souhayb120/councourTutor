@@ -52,6 +52,8 @@ console.log('netcalc.js OK');
 const { LESSONS, lessonFor, questionsFor } = await import('./lessons.js');
 const withCat = cats.flatMap(c => c.questions.map(q => ({ ...q, catId: c.id })));
 assert.deepEqual(withCat.filter(q => !lessonFor(q)).map(q => q.id), []);
+// a lesson is only linked from its own category or one it lists in `also` (loose tags used to mislink, e.g. SMTP -> algorithms)
+for (const q of withCat) { const l = lessonFor(q); assert.ok(l.cat === q.catId || l.also?.includes(q.catId), `${q.id} -> ${l.id}`); }
 for (const l of LESSONS) assert.ok(questionsFor(l, withCat).length >= 5, l.id);
 assert.equal(new Set(LESSONS.map(l => l.id)).size, LESSONS.length);
 console.log(`lessons.js OK (${LESSONS.length} lessons)`);
