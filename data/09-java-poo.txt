@@ -609,3 +609,152 @@ System.out.println(l.size());
 - Erreur de compilation
 E: A List keeps duplicates, so it holds 5, 3, 5 → size 3. A HashSet would only keep 2 elements.
 S: Classique concours
+
+Q: En Java, quel type primitif sert à stocker un nombre entier ?
+D: 1
+- String
+- boolean
+- double
++ int
+E: Integer primitives: byte, short, int (32 bits), long. double/float = decimals, boolean = true/false, String is a class (not a primitive).
+S: Prépa 100 QCM
+
+Q: En Java, quelle instruction affiche du texte dans la console ?
+D: 1
+- echo "texte";
++ System.out.println("texte");
+- console.log("texte");
+- cout << "texte";
+E: System.out.println in Java. echo = PHP, console.log = JavaScript, cout << = C++.
+S: Prépa 100 QCM
+
+Q: Quelle est la signature du point d'entrée d'un programme Java standard ?
+D: 1
+- public void start()
++ public static void main(String[] args)
+- public static void run()
+- private void init()
+E: The JVM starts the program by calling public static void main(String[] args): public (called from outside), static (no object needed), void (returns nothing), args = command-line arguments.
+S: Prépa 100 QCM
+
+Q: Quelle est la principale différence entre une classe et un objet en programmation orientée objet ?
+D: 1
+- Une classe est une instance d'un objet
++ Un objet est une instance d'une classe
+- Les termes sont interchangeables, il n'y a pas de différence
+E: The class is the model (attributes + methods); an object is a concrete instance created from it with new. Voiture is a class, new Voiture("Dacia") is an object.
+S: ESR 2023
+
+Q: L'héritage permet :
+D: 1
++ à une classe de réutiliser les attributs et méthodes d'une autre classe
+- de supprimer une classe
+- de masquer les attributs privés
+- de compiler plusieurs fichiers
+E: With class Chien extends Animal, Chien inherits Animal's (non-private) attributes and methods and can add or override some. Hiding attributes is encapsulation.
+S: Prépa 100 QCM
+
+Q: En Java, une classe peut :
+D: 1
+- hériter de plusieurs classes
++ hériter d'une seule classe et implémenter plusieurs interfaces
+- n'implémenter aucune interface
+- hériter uniquement d'interfaces
+E: Java has single inheritance of classes (one extends) but a class may implement several interfaces: class A extends B implements I1, I2. Implementing no interface is also allowed, so "n'implémenter aucune interface" is not a rule.
+S: Prépa 100 QCM
+
+Q: Une classe abstraite :
+D: 1
++ ne peut pas être instanciée directement
+- peut toujours être instanciée
+- ne peut contenir aucune méthode
+- est obligatoirement finale
+E: new Forme() is refused if Forme is abstract; you instantiate a concrete subclass (new Cercle()). It can contain concrete methods, attributes and constructors. abstract and final are incompatible.
+S: Prépa 100 QCM
+
+Q: Un attribut déclaré private en Java est accessible :
+D: 1
+- depuis toutes les classes du programme
+- depuis les classes du même package uniquement
+- depuis le réseau
++ uniquement depuis l'intérieur de la classe
+E: private = the class itself only (other classes use getters/setters). No modifier = package. protected = package + subclasses. public = everywhere.
+S: Prépa 100 QCM
+
+Q: Quel sera le résultat du code Java suivant ?
+```
+int x = 10;
+int y = x++;
+System.out.println("y = " + y);
+System.out.println("x = " + x);
+for (int i = 0; i < 3; ++i)
+    for (int j = 0; j < 2; ++j)
+        System.out.print(i + "" + j);
+```
+D: 3
++ y = 10 / x = 11 / 000110112021
+- y = 11 / x = 11 / 000110112021
+- y = 10 / x = 11 / 001020011121
+- y = 10 / x = 10 / 0001101120
+E: x++ is post-increment: y gets the OLD value 10, then x becomes 11. The loops print i then j for i = 0..2 and j = 0..1: 00 01 10 11 20 21 → 000110112021 (print, not println, so on one line).
+S: Oujda 2023
+
+Q: Qu'est-ce qui s'affiche lorsque le programme Java suivant est compilé et exécuté ?
+```
+public class MS {
+    int x, y;
+    String var1 = "0";
+    String var2;
+    public static void main(String args[]) {
+        MS MSPS = new MS();
+        System.out.println(MSPS.var2 + " " + MSPS.var1 + " " + MSPS.x + " " + MSPS.y);
+    }
+}
+```
+D: 2
+- null null null null
+- null 0 null 0
+- null
++ null 0 0 0
+E: Attributes (not local variables) get default values: objects (String) → null, int → 0. var2 is null, var1 was set to "0", x and y are 0.
+S: Santé (QCM informatique)
+
+Q: Qu'est-ce qui s'affiche lorsque le programme Java suivant est compilé et exécuté ?
+```
+int var1, var2;
+var1 = 3 & 6;
+var2 = 1 | 2;
+System.out.println(var1 + var2);
+```
+D: 3
+- 3
+- 9
++ 5
+- Toutes les propositions sont fausses
+E: & and | on int are bitwise operators. 3 & 6 = 011 & 110 = 010 = 2. 1 | 2 = 01 | 10 = 11 = 3. 2 + 3 = 5.
+S: Santé (QCM informatique)
+
+Q: Qu'est-ce qui s'affiche lorsque le programme Java suivant est compilé et exécuté ?
+```
+int i, j;
+i = j = 1;
+int n = 3 * ++i;
+int m = 1 * j++;
+System.out.println(i + j + " " + n + " " + m);
+```
+D: 3
+- 5 5 1
+- 4 4 3
++ 4 6 1
+- Toutes les propositions sont fausses
+E: ++i increments first: i = 2, n = 3*2 = 6. j++ uses the old value: m = 1*1 = 1, then j = 2. In println, i + j is computed first as an int addition (2+2 = 4) before meeting the string: "4 6 1".
+S: Santé (QCM informatique)
+
+Q: En Java, comment connaître la classe mère de Classe01 ?
+D: 3
+- Classe01.getSuperclass()
+- Classe01.class.getClass()
+- Classe01.getClass()
++ Toutes les propositions sont fausses
+E: The right call is Classe01.class.getSuperclass() (or obj.getClass().getSuperclass()). getSuperclass() is a method of the Class object, not of Classe01 itself, and getClass() returns the class, not its parent.
+S: Santé (QCM informatique)

@@ -657,3 +657,182 @@ D: 2
 - 10 GHz et 20 GHz
 E: Wi-Fi uses 2.4 GHz (longer range, more interference) and 5 GHz (faster, shorter range); Wi-Fi 6E adds 6 GHz.
 S: Classique concours
+
+Q: Qu'arrive-t-il à une route statique dans une table de routage lorsque l'interface de sortie n'est plus disponible ?
+D: 3
+- Le routeur demande aux voisins une route de remplacement
+- Le routeur redirige la route statique vers le saut suivant
++ La route est supprimée de la table
+- La route est conservée dans la table car elle a été définie en tant que route statique
+E: A static route stays in the routing table only while its exit interface is up. When the interface goes down the route is removed (it stays in the configuration and comes back when the link is up). Routers do not ask neighbours for a replacement: that is what dynamic routing does.
+S: QCM concours (réseaux Cisco)
+
+Q: Quelle adresse change lorsqu'un paquet traverse plusieurs sauts Ethernet de couche 3 jusqu'à sa destination finale ?
+D: 2
+- Le port de destination
+- L'adresse IP de destination
++ L'adresse de couche 2 (MAC) source
+- L'adresse IP source
+E: At each router the frame is rebuilt: new source MAC (the router's outgoing interface) and new destination MAC (next hop). The IP addresses (layer 3) and ports (layer 4) stay the same end to end (without NAT).
+S: QCM concours (réseaux Cisco)
+
+Q: Quel énoncé est correct à propos des adresses IPv6 ?
+D: 1
+- Les adresses IPv6 ont une longueur de 64 bits
+- Les adresses IPv6 ont une longueur de 32 bits
++ Les adresses IPv6 sont représentées par des chiffres hexadécimaux
+E: IPv6 = 128 bits, written as 8 groups of 4 hexadecimal digits separated by ":" (2001:0db8::1). 32 bits is IPv4.
+S: QCM concours (réseaux Cisco)
+
+Q: Une adresse IPv6 est codée sur :
+D: 2
+- 48 bits
+- 32 bits
+- 126 bits
++ Toutes les propositions sont fausses
+E: IPv6 = 128 bits (16 octets). 48 bits is a MAC address, 32 bits is IPv4, 126 is a trap close to 128.
+S: Santé (QCM informatique)
+
+Q: Comment peut-on écrire en abrégé l'adresse IPv6 A123:654D:0000:0000:0031:DFAB:0000:AB23 ?
+D: 3
++ A123:654D::31:DFAB:0:AB23
+- A123:654D::31:DFAB::AB23
+- A123:654D:31:DFAB:0:AB23
+- A123:654D::0031:DFAB::0:AB23
+E: Two rules: drop leading zeros in each group (0031 → 31, 0000 → 0) and replace ONE run of consecutive zero groups by "::". "::" may appear only once, otherwise the address is ambiguous. Removing a group without "::" changes the address.
+S: Santé (QCM informatique)
+
+Q: Dans un réseau Cisco, quelle commande l'administrateur peut-il exécuter sur un routeur pour afficher les protocoles de routage pris en charge ?
+D: 3
++ Router(config)# router ?
+- Router(config)# ip forward-protocol ?
+- Router(config)# ip route ?
+- Router(config)# service ?
+E: In Cisco IOS "?" lists what can follow a command. After "router" come the routing protocols the IOS supports (rip, ospf, eigrp, bgp…). "ip route" is for static routes.
+S: QCM concours (réseaux Cisco)
+
+Q: Quelle couche du modèle OSI spécifie la méthode d'encapsulation utilisée pour un type de média spécifique (Ethernet, Wi-Fi…) ?
+D: 2
+- Application
+- Transport
+- Réseau
++ Liaison de données
+E: Layer 2 (data link) builds the frame for the medium in use: Ethernet frame, 802.11 frame, PPP… with MAC addresses and the FCS.
+S: QCM concours (questions de cours)
+
+Q: Quelle est la fonction du champ FCS présent dans une trame ?
+D: 2
+- Indiquer l'adresse MAC de destination
++ Détecter les erreurs de transmission de la trame
+- Indiquer le protocole de couche 3 transporté
+- Numéroter les trames pour les remettre dans l'ordre
+E: FCS (Frame Check Sequence) is a CRC computed by the sender and recomputed by the receiver at the end of the frame. If they differ the frame is corrupted and dropped.
+S: QCM concours (questions de cours)
+
+Q: Quelle fonctionnalité différencie les routeurs des commutateurs de couche 2 ?
+D: 2
+- Les routeurs utilisent les adresses MAC pour acheminer les trames
++ Les routeurs acheminent les paquets entre réseaux différents selon l'adresse IP et ne transmettent pas les diffusions
+- Les routeurs augmentent le nombre de domaines de collision mais pas de diffusion
+- Les routeurs ne possèdent qu'une seule interface
+E: A layer-2 switch forwards frames by MAC address inside one network and floods broadcasts. A router works at layer 3: it chooses a path between networks by IP address and stops broadcasts (each interface = one broadcast domain).
+S: QCM concours (questions de cours)
+
+Q: Quels sont les avantages du routage statique par rapport au routage dynamique ?
+D: 2
++ Il ne consomme pas de bande passante ni de processeur pour échanger des routes
++ Il est plus sûr, car aucune route n'est annoncée sur le réseau
+- Il s'adapte automatiquement aux pannes de liens
+- Il est plus simple à maintenir sur un grand réseau
+E: Static routes cost nothing (no routing updates) and reveal nothing to the network. But they don't react to link failures and become heavy to maintain as the network grows: those are the strengths of dynamic routing (RIP, OSPF, EIGRP).
+S: QCM concours (questions de cours)
+
+Q: Le routage dynamique est basé sur :
+D: 1
+- L'ajout et la suppression automatiques des stations
++ Des tables de routage créées et maintenues par des protocoles de routage spécialisés
+- Le DHCP
+- Toutes les propositions sont fausses
+E: In dynamic routing, routers exchange their routes with a routing protocol (RIP, OSPF, EIGRP, BGP) and update their tables automatically. DHCP gives addresses to hosts, it doesn't route.
+S: Santé (QCM informatique)
+
+Q: Quelle est la fonction principale d'un routeur dans un réseau informatique ?
+D: 1
+- Connecter les périphériques (imprimantes, scanners) au réseau
++ Acheminer les paquets entre des réseaux différents
+- Gérer les adresses IP des périphériques
+E: A router links networks together (your LAN to the Internet, two sites…) and chooses the path of each packet using its routing table. Assigning IP addresses is DHCP's job (a home "box" does both, but that is not the router function).
+S: ESR 2023
+
+Q: Qu'est-ce qu'une adresse IP privée ?
+D: 1
+- Une adresse réservée pour les sites web
+- Une adresse utilisée à des fins de test
++ Une adresse assignée à un périphérique sur un réseau local, non routable sur Internet
+E: Private ranges (RFC 1918): 10.0.0.0/8, 172.16.0.0/12 (172.16 to 172.31), 192.168.0.0/16. They are reused in every LAN and reach the Internet through NAT. Test/loopback is 127.0.0.0/8.
+S: ESR 2023
+
+Q: On donne la plage d'adresses 192.10.20.33/28. Quelles sont la première et la dernière adresse IP adressables (hôtes) ?
+D: 3
++ 192.10.20.33
+- 192.0.0.1
++ 192.10.20.46
+- 192.10.20.47
+E: /28 → block of 16. 33 falls in the block 32–47: network 192.10.20.32, broadcast 192.10.20.47. Hosts go from .33 to .46 (14 hosts).
+S: Santé (QCM informatique)
+
+Q: Parmi les adresses IP suivantes, lesquelles sont des adresses privées ?
+D: 2
+- 192.30.45.88
+- 172.168.33.10
+- 172.35.16.5
++ Toutes les propositions sont fausses
+E: Private ranges: 10.x.x.x, 172.16.x.x to 172.31.x.x, 192.168.x.x. 192.30 is not 192.168; 172.168 and 172.35 are outside 172.16–172.31. None of them is private.
+S: Santé (QCM informatique)
+
+Q: Parmi les adresses IP suivantes, lesquelles peuvent être affectées à des machines ET sont routables sur Internet ?
+D: 2
++ 196.12.25.13
+- 127.0.0.1
+- 10.10.0.1
++ 15.10.20.23
+- 192.168.1.1
+- 192.168.1.256
+E: 127.0.0.1 is loopback (never on the network). 10.10.0.1 and 192.168.1.1 are private (not routed on the Internet). 192.168.1.256 is invalid (an octet is at most 255). 196.12.25.13 (class C) and 15.10.20.23 (class A) are public.
+S: Oujda 2023
+
+Q: Quelle est la classe et le masque par défaut de l'adresse 196.12.25.13 ?
+D: 1
+- Classe A, 255.0.0.0
+- Classe B, 255.255.0.0
++ Classe C, 255.255.255.0
+- Classe D, pas de masque
+E: The first octet decides the class: 1–126 A (/8), 128–191 B (/16), 192–223 C (/24), 224–239 D (multicast). 196 → class C, mask 255.255.255.0.
+S: Oujda 2023
+
+Q: Quelle est la notation binaire de 127.0.0.1 ?
+D: 2
++ 01111111.00000000.00000000.00000001
+- 11111111.00000000.00000000.00000001
+- 01111110.00000000.00000000.00000001
+- 01111111.00000000.00000000.10000000
+E: 127 = 64+32+16+8+4+2+1 = 01111111. 1 = 00000001 (the 1 is the rightmost bit). Each octet is written on 8 bits.
+S: Oujda 2023
+
+Q: Lequel de ces protocoles n'est PAS un protocole utilisé pour créer un VPN ?
+D: 2
+- L2TP
+- PPTP
+- IPSec
++ L2PP
+E: L2TP (Layer 2 Tunneling Protocol), PPTP (Point-to-Point Tunneling Protocol), IPSec, plus OpenVPN, WireGuard, SSL/TLS are VPN protocols. "L2PP" does not exist.
+S: Santé (QCM informatique)
+
+Q: Les serveurs proxy sont notamment utilisés pour assurer les fonctions suivantes :
+D: 2
++ La sécurité du réseau local
++ Le filtrage et l'anonymat
++ La journalisation des requêtes
++ La mémoire cache
+E: A proxy sits between the LAN and the Internet: it hides the internal addresses (security, anonymity), filters sites, logs who visited what, and caches pages to save bandwidth. All four are proxy functions.
+S: Santé (QCM informatique)

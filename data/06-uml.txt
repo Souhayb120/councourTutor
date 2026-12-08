@@ -353,3 +353,21 @@ D: 1
 - Le W3C
 E: UML is an OMG standard (also published by ISO). The W3C standardises web technologies.
 S: Classique concours
+
+Q: Un concepteur souhaite décrire l'architecture des codes source, des bibliothèques et des différents fichiers exécutables ainsi que les liens entre eux. Quel diagramme UML doit-il utiliser ?
+D: 2
+- Séquences
+- Paquetages
++ Composants
+- Déploiement
+E: The component diagram shows the physical software pieces (source files, libraries, executables, modules) and their dependencies. Deployment = those components on hardware nodes; packages = logical grouping of model elements.
+S: Santé (QCM informatique)
+
+Q: UML signifie :
+D: 1
+- Universal Machine Language
+- United Markup Language
+- Unique Modeling Logic
++ Unified Modeling Language
+E: UML = Unified Modeling Language, a standard graphical notation (OMG) for modelling software: use case, class, sequence, activity diagrams…
+S: Prépa 100 QCM

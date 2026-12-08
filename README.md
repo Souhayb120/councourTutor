@@ -2,11 +2,11 @@
 
 Practice app for the Moroccan *Technicien 3ème grade — Développement informatique* concours (Finances, Santé, Intérieur, Équipement, Justice…).
 
-- **791 QCM** in 16 categories, questions in French, corrections explained in English
+- **1048 QCM** in 17 categories (16 technical + Culture générale & Maroc), questions in French, corrections explained in English
 - Every quiz goes **easy → medium → hard**
 - **Examen blanc** (60 questions, 90 min, mark /20), Révision express, Mes erreurs, topic search
 - **Problèmes types**: case studies from real papers (SQL on a schema, algorithms, subnetting, elections…)
-- **22 short courses** with interactive tools (binary converter, subnet calculator, chmod)
+- **26 short courses** with interactive tools (binary converter, subnet calculator, chmod)
 - A static **JSON API**: `api/categories.json`, `api/questions/{id}.json`, `api/all.json`
 
 ## Run

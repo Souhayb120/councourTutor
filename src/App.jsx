@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { LETTERS, LEVELS, shuffle, prep, isRight, pickExam, byLevel, loadStats, saveStats } from './quiz.js';
+import { LETTERS, LEVELS, shuffle, prep, isRight, pickExam, byLevel, loadStats, saveStats, loadRun, saveRun, clearRun } from './quiz.js';
 import { LESSONS, lessonFor } from './lessons.js';
 import { Courses, LessonPage, LessonDrawer } from './Learn.jsx';
 
@@ -42,6 +42,11 @@ export default function App() {
   const start = (qs, mode, title) => qs.length && setView({ name: 'quiz', qs: byLevel(qs).map(prep), mode, title, key: Date.now() });
   const record = (q, ok, streak) => setStats(s => ({ ...s, r: { ...s.r, [q.id]: ok ? 1 : 0 }, best: Math.max(s.best, streak) }));
   const review = q => setDrawer(lessonFor(q));
+  // an unfinished run (learn mode, last answer given) goes straight to its result
+  const resume = r => r.answers.length >= r.qs.length
+    ? (clearRun(), setView({ name: 'result', title: r.title, qs: r.qs, answers: r.answers }))
+    : setView({ name: 'quiz', ...r, saved: r, key: Date.now() });
+  const run = view.name === 'home' && loadRun();
   const tab = view.name === 'courses' || view.name === 'lesson' ? 'cours' : 'qcm';
 
   return <>
@@ -53,13 +58,13 @@ export default function App() {
       </div>
     </div></nav>}
     <main>
-      {view.name === 'home' && <Home cats={cats} all={all} stats={stats} start={start} openCourses={() => go('cours')} />}
+      {view.name === 'home' && <Home cats={cats} all={all} stats={stats} start={start} run={run} resume={resume} openCourses={() => go('cours')} />}
       {view.name === 'courses' && <Courses cats={cats} read={stats.read} open={id => go('cours-' + id)} />}
       {view.name === 'lesson' && <LessonPage id={view.id} cats={cats} all={all} markRead={markRead}
         open={id => go('cours-' + id)} back={() => go('cours')} practise={(l, qs) => start(shuffle(qs), 'learn', l.title)} />}
-      {view.name === 'quiz' && <Quiz key={view.key} qs={view.qs} mode={view.mode} title={view.title} record={record} onQuit={() => go('')}
+      {view.name === 'quiz' && <Quiz key={view.key} qs={view.qs} mode={view.mode} title={view.title} saved={view.saved} record={record} onQuit={() => go('')}
         review={review} drawerOpen={!!drawer}
-        onFinish={answers => setView({ name: 'result', title: view.title, qs: view.qs, answers })} />}
+        onFinish={answers => clearRun() || setView({ name: 'result', title: view.title, qs: view.qs, answers })} />}
       {view.name === 'result' && <Result {...view} onHome={() => go('')} start={start} review={review} />}
     </main>
     {drawer && <LessonDrawer lesson={drawer} onClose={closeDrawer} />}
@@ -71,7 +76,7 @@ export default function App() {
   </>;
 }
 
-function Home({ cats, all, stats, start, openCourses }) {
+function Home({ cats, all, stats, start, run, resume, openCourses }) {
   const [term, setTerm] = useState('');
   const [msg, setMsg] = useState('');
   const seen = all.filter(q => q.id in stats.r);
@@ -97,7 +102,7 @@ function Home({ cats, all, stats, start, openCourses }) {
   return <section>
     <div className="top band"><div className="wrap">
       <h1>Feuille de révision · Concours technicien développement informatique</h1>
-      <p>QCM tirés des concours Finances, Santé, Équipement et autres ministères, plus les classiques qui reviennent chaque année. Questions en français, corrections expliquées en anglais.</p>
+      <p>QCM tirés des concours Finances, Santé, Équipement et autres ministères, plus les classiques qui reviennent chaque année, et une matière Culture générale & Maroc pour l'épreuve théorique. Questions en français, corrections expliquées en anglais.</p>
       <div className="stats">{tiles.map(([v, l]) => <div key={l}><b>{v}</b><span>{l}</span></div>)}</div>
     </div></div>
     <div className="band"><div className="wrap home">
@@ -117,6 +122,8 @@ function Home({ cats, all, stats, start, openCourses }) {
         })}</div>
       </div>
       <aside className="modes">
+        {run && <button className="mode main" onClick={() => resume(run)}>
+          <b>Reprendre : {run.title}</b><span>Question {Math.min(run.answers.length + 1, run.qs.length)} / {run.qs.length}, là où tu t'es arrêté</span></button>}
         <button className="mode main" onClick={() => start(pickExam(cats), 'exam', 'Examen blanc')}>
           <b>Examen blanc</b><span>60 questions de toutes les matières, du facile au difficile, 90 minutes</span></button>
         <button className="mode" onClick={() => start(shuffle(all).slice(0, 20), 'learn', 'Révision express')}>
@@ -135,16 +142,17 @@ function Home({ cats, all, stats, start, openCourses }) {
   </section>;
 }
 
-function Quiz({ qs, mode, title, record, onFinish, onQuit, review, drawerOpen }) {
+function Quiz({ qs, mode, title, saved, record, onFinish, onQuit, review, drawerOpen }) {
   const exam = mode === 'exam';
-  const [i, setI] = useState(0);
+  const [i, setI] = useState(saved?.answers.length ?? 0);
   const [sel, setSel] = useState([]);
   const [done, setDone] = useState(false);
-  const [answers, setAnswers] = useState([]);
-  const [streak, setStreak] = useState(0);
+  const [answers, setAnswers] = useState(saved?.answers ?? []);
+  const [streak, setStreak] = useState(saved?.streak ?? 0);
   const [praise, setPraise] = useState('');
-  const [left, setLeft] = useState(EXAM_MS);
-  const end = useRef(Date.now() + EXAM_MS);
+  const [left, setLeft] = useState(saved?.left ?? EXAM_MS);
+  // exam clock pauses while the page is closed: resume from the time left
+  const end = useRef(Date.now() + (saved?.left ?? EXAM_MS));
   const fbRef = useRef(null);
   const q = qs[i];
   const toggle = q.multi || exam;
@@ -174,6 +182,8 @@ function Quiz({ qs, mode, title, record, onFinish, onQuit, review, drawerOpen })
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
   }, []);
+
+  useEffect(() => { saveRun({ qs, mode, title, answers, streak, left: end.current - Date.now() }); }, [answers]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { if (done) fbRef.current?.scrollIntoView({ block: 'nearest' }); }, [done]);
 

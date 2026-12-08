@@ -398,3 +398,111 @@ D: 3
 - Optimisé
 E: CMMI levels: 1 Initial (chaotic), 2 Managed (géré), 3 Defined (défini), 4 Quantitatively Managed (maîtrisé quantitativement), 5 Optimizing (optimisé).
 S: Classique concours
+
+Q: Le cycle de développement en V met en correspondance :
+D: 1
+- chaque phase avec une phase de maintenance
+- les développeurs avec les clients
+- le code avec la documentation uniquement
++ chaque phase de conception avec une phase de test
+E: Left branch (specifications, general design, detailed design) ↔ right branch (acceptance, integration tests, unit tests). Each test level checks the matching design level.
+S: Prépa 100 QCM
+
+Q: Dans Scrum, un sprint est :
+D: 1
+- une réunion de fin de projet
++ une itération de durée fixe et courte qui produit un incrément du produit
+- un document de spécifications
+- un outil de versionnement
+E: A sprint lasts 1 to 4 weeks (fixed). It starts with sprint planning, has a daily scrum, and ends with the review and the retrospective, delivering a usable increment.
+S: Prépa 100 QCM
+
+Q: Dans Scrum, le backlog produit est :
+D: 1
+- le code source final
+- la liste des bugs corrigés uniquement
++ une liste priorisée des fonctionnalités et besoins à réaliser
+- le planning des congés de l'équipe
+E: The Product Backlog lists everything wanted in the product (user stories, fixes), ordered by the Product Owner. The team pulls items into the Sprint Backlog.
+S: Prépa 100 QCM
+
+Q: Le cahier des charges est :
+D: 1
+- le code source final
+- le manuel de l'utilisateur uniquement
+- le planning de maintenance
++ le document exprimant les besoins, les exigences et les contraintes du projet
+E: Written by the client (MOA), it states what is expected: functional needs, technical constraints, deadlines, budget. It is the reference for acceptance (recette).
+S: Prépa 100 QCM
+
+Q: Un test unitaire vérifie :
+D: 1
+- l'ensemble de l'application avec les utilisateurs
++ le bon fonctionnement d'une petite unité de code (fonction, classe) de manière isolée
+- uniquement la vitesse du réseau
+- uniquement l'interface graphique
+E: Unit test = one function or class alone (JUnit, PHPUnit, pytest). Then integration tests (modules together), system tests, and acceptance tests with the client.
+S: Prépa 100 QCM
+
+Q: Un test d'intégration vérifie :
+D: 1
++ que plusieurs modules ou composants fonctionnent correctement ensemble
+- la syntaxe d'un seul fichier
+- la couleur des boutons
+- la sauvegarde du code source
+E: After unit tests, integration tests check the interfaces between modules (service + database, front + API).
+S: Prépa 100 QCM
+
+Q: Git est :
+D: 1
+- un langage de programmation
+- un SGBD relationnel
+- un navigateur web
++ un système de gestion de versions décentralisé
+E: Git keeps the full history of the code; each developer has a complete copy of the repository (distributed). GitHub/GitLab host Git repositories online.
+S: Prépa 100 QCM
+
+Q: La commande git commit :
+D: 2
+- envoie directement le code sur le serveur distant
+- supprime le dépôt
++ enregistre dans l'historique local les modifications préalablement indexées
+- crée une base de données
+E: Workflow: git add (stage/index) → git commit (save a snapshot locally) → git push (send to the remote). commit alone sends nothing to the server.
+S: Prépa 100 QCM
+
+Q: Dans Git, une branche est :
+D: 1
+- une sauvegarde sur CD
++ une ligne de développement indépendante qui permet de travailler sans toucher à la branche principale
+- un type de variable
+- un serveur de test
+E: git branch feature / git switch feature: you develop on it, then merge it into main when it is ready.
+S: Prépa 100 QCM
+
+Q: La commande git clone :
+D: 1
++ copie un dépôt distant en local
+- supprime un dépôt distant
+- annule le dernier commit
+- compile le projet
+E: git clone <url> downloads the whole repository with its history. git pull fetches new commits later; git revert/reset undo commits.
+S: Prépa 100 QCM
+
+Q: Le refactoring (refactorisation) consiste à :
+D: 2
+- ajouter de nouvelles fonctionnalités visibles
+- supprimer les tests
++ restructurer le code pour l'améliorer sans modifier son comportement externe
+- réécrire le cahier des charges
+E: Refactoring improves readability and design (rename, extract method, remove duplication) while the program does exactly the same thing. Tests prove nothing broke.
+S: Prépa 100 QCM
+
+Q: Le principe DRY (Don't Repeat Yourself) recommande :
+D: 1
+- de répéter le code pour plus de sécurité
++ d'éviter la duplication de code en factorisant les parties communes
+- de supprimer tous les commentaires
+- de n'utiliser qu'une seule classe
+E: Each piece of knowledge should exist in one place: put repeated code in a function, class or constant, so a change is made once.
+S: Prépa 100 QCM

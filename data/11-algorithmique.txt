@@ -457,3 +457,178 @@ D: 3
 - [3, 1, 4]
 E: Compare 4 and 1 → swap → [1, 4, 3]. Compare 4 and 3 → swap → [1, 3, 4]. After each pass the biggest value has "bubbled" to the end.
 S: Classique concours
+
+Q: Un algorithme est :
+D: 1
+- un langage de programmation
++ une suite finie d'instructions non ambiguës permettant de résoudre un problème
+- un logiciel installé sur l'ordinateur
+- un schéma de base de données
+E: An algorithm is a finite, precise sequence of steps that solves a problem, independent of any language. A program is an algorithm written in a programming language.
+S: Prépa 100 QCM
+
+Q: Une variable est :
+D: 1
++ un emplacement mémoire nommé dont la valeur peut changer pendant l'exécution
+- une valeur qui ne peut jamais changer
+- un type de boucle
+- une instruction conditionnelle
+E: A variable has a name, a type and a value that can change (x ← x + 1). A value that never changes is a constant.
+S: Prépa 100 QCM
+
+Q: Quel type de donnée convient pour stocker une valeur vrai/faux ?
+D: 1
+- Le type chaîne (String)
+- Le type réel (double)
++ Le type booléen (boolean)
+- Le type tableau
+E: A boolean has only two values: VRAI/FAUX (true/false). It is what conditions produce (x > 3).
+S: Prépa 100 QCM
+
+Q: Quelle structure répète des instructions tant qu'une condition est vraie ?
+D: 1
+- La structure Si… alors
+- La déclaration de variable
+- Le commentaire
++ La boucle Tant que
+E: Tant que condition Faire … FinTantQue tests the condition before each turn and stops as soon as it is false (possibly zero turns).
+S: Prépa 100 QCM
+
+Q: La boucle Pour est adaptée lorsque :
+D: 1
+- le nombre d'itérations est totalement inconnu
+- on ne veut exécuter qu'une seule fois
++ le nombre d'itérations est connu à l'avance
+- on veut arrêter le programme
+E: Pour i de 1 à n: the number of turns is known before starting. When it depends on a condition (user input, search) use Tant que or Répéter.
+S: Prépa 100 QCM
+
+Q: Qu'est-ce qu'une boucle « for » en programmation ?
+D: 1
+- Une boucle qui s'exécute indéfiniment
++ Une boucle qui permet d'itérer sur une séquence de valeurs
+- Une boucle exclusivement utilisée pour les opérations arithmétiques
+E: for (int i = 0; i < n; i++) or for x in liste: a counter or an iterator walks through a sequence of values.
+S: ESR 2023
+
+Q: Quels sont les résultats de 17 div 5 (division entière) et de 17 mod 5 (reste de la division) ?
+D: 1
++ 17 div 5 = 3 et 17 mod 5 = 2
+- 17 div 5 = 3,4 et 17 mod 5 = 2
+- 17 div 5 = 2 et 17 mod 5 = 3
+- 17 div 5 = 4 et 17 mod 5 = 0
+E: 17 = 5 × 3 + 2: quotient 3 (div), remainder 2 (mod). 3,4 is the real division 17/5.
+S: Prépa 100 QCM
+
+Q: Une file (queue) est une structure de type :
+D: 1
+- LIFO (dernier entré, premier sorti)
+- triée en permanence
++ FIFO (premier entré, premier sorti)
+- à accès direct par indice uniquement
+E: A queue works like a waiting line: the first element added is the first removed (FIFO). A stack (pile) is LIFO.
+S: Prépa 100 QCM
+
+Q: Qu'est-ce qu'une file de priorité en structures de données ?
+D: 2
+- Une structure où les éléments sont organisés selon leur ordre d'insertion
++ Une structure où les éléments sont organisés selon leur priorité
+- Une structure qui stocke des données de manière aléatoire
+E: In a priority queue the element removed first is the one with the highest priority, not the oldest (a plain FIFO queue). Usually implemented with a heap (tas). Example: hospital emergencies, task scheduling.
+S: ESR 2023
+
+Q: Quelle méthode itérative est la plus couramment utilisée pour résoudre numériquement des équations non linéaires ?
+D: 3
++ La méthode de Newton-Raphson
+- La méthode des moindres carrés
+- La méthode de Gauss
+E: Newton-Raphson finds a root of f(x) = 0 by iterating x(n+1) = x(n) − f(x(n)) / f'(x(n)). Least squares fits a curve to data; Gauss (pivot) solves LINEAR systems.
+S: ESR 2023
+
+Q: Dans le pire cas, la recherche séquentielle d'un élément dans un tableau de n éléments a une complexité de :
+D: 2
+- O(1)
++ O(n)
+- O(log n)
+- O(n²)
+E: Sequential search compares the elements one by one: if the element is last or missing, n comparisons → O(n). Binary search (sorted array) is O(log n).
+S: Prépa 100 QCM
+
+Q: La recherche dichotomique ne peut s'appliquer que sur :
+D: 1
++ un tableau trié
+- un tableau non trié
+- un tableau de nombres négatifs
+- un tableau de plus de 1000 éléments
+E: Dichotomy compares with the middle element and drops the half that cannot contain the value. That only works if the array is sorted.
+S: Prépa 100 QCM
+
+Q: Un tableau de 10 éléments indexé à partir de 0 a pour dernier indice :
+D: 1
+- 10
+- 11
++ 9
+- 8
+E: Indices go from 0 to n − 1: 0 to 9 for 10 elements. Accessing t[10] is out of bounds (ArrayIndexOutOfBoundsException in Java).
+S: Prépa 100 QCM
+
+Q: Quel opérateur logique renvoie vrai seulement si les deux conditions sont vraies ?
+D: 1
+- OU (OR, ||)
+- NON (NOT, !)
+- OU exclusif seulement
++ ET (AND, &&)
+E: A ET B is true only when both are true. A OU B is true when at least one is. XOR is true when exactly one is.
+S: Prépa 100 QCM
+
+Q: Un tableau associatif (dictionnaire, map) stocke :
+D: 1
+- uniquement des nombres triés
+- uniquement des chaînes de caractères
++ des paires clé-valeur
+- des instructions exécutables
+E: Each value is reached by its key instead of a numeric index: {"nom": "Ali", "age": 30} in Python, HashMap in Java, associative arrays in PHP.
+S: Prépa 100 QCM
+
+Q: Quelles seront les valeurs des variables A et B après exécution des instructions suivantes ?
+```
+Variables A, B en Entier
+Début
+A ← 5
+B ← 2
+A ← B
+B ← A
+Fin
+```
+D: 2
+- A = 2 et B = 5 (les valeurs sont échangées)
++ A = 2 et B = 2
+- A = 5 et B = 5
+- A = 5 et B = 2
+E: A ← B puts 2 in A and the 5 is lost. Then B ← A copies that 2 back into B. To swap you need a third variable: C ← A ; A ← B ; B ← C. Inverting the last two lines gives A = 5, B = 5: still no swap.
+S: Équipement 2019
+
+Q: Quel(s) algorithme(s) est (sont) équivalent(s) à l'algorithme suivant, sans utiliser l'opérateur « OU » ?
+```
+Si Tutu > Toto + 4 OU Tata = "OK" Alors
+    Tutu ← Tutu + 1
+Sinon
+    Tutu ← Tutu - 1
+FinSi
+```
+D: 3
++ Si Tutu > Toto + 4 Alors Tutu ← Tutu + 1 / Sinon Si Tata = "OK" Alors Tutu ← Tutu + 1 / Sinon Tutu ← Tutu - 1
++ Si Tutu <= Toto + 4 ET Tata <> "OK" Alors Tutu ← Tutu - 1 / Sinon Tutu ← Tutu + 1
+- Si Tutu > Toto + 4 Alors Si Tata = "OK" Alors Tutu ← Tutu + 1 / Sinon Tutu ← Tutu - 1
+- Si Tutu > Toto + 4 ET Tata = "OK" Alors Tutu ← Tutu + 1 / Sinon Tutu ← Tutu - 1
+E: "A OU B" can be written with two nested tests (if A is false, test B), or with De Morgan: NON(A OU B) = (NON A) ET (NON B), swapping the two branches. Nesting "Si A Alors Si B" is A ET B, which is a different condition.
+S: Équipement 2019
+
+Q: Un algorithme lit l'heure h et les minutes m (heure valide) et doit afficher l'heure qu'il sera une minute plus tard (21 h 32 → 21 h 33 ; 23 h 59 → 0 h 0). Quelle suite d'instructions est correcte ?
+D: 2
++ m ← m + 1 ; Si m = 60 Alors m ← 0 ; h ← h + 1 FinSi ; Si h = 24 Alors h ← 0 FinSi
+- m ← m + 1 ; h ← h + 1
+- m ← m + 1 ; Si m = 60 Alors m ← 0 FinSi
+- m ← m + 1 ; Si m = 60 Alors h ← h + 1 FinSi
+E: Two carries: 60 minutes → back to 0 and one more hour; 24 hours → back to 0. Test with 21:32, 21:59 and 23:59. The other versions forget to reset the minutes, forget the hour, or always add an hour.
+S: Équipement 2019

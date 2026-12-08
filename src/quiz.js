@@ -37,3 +37,9 @@ export const loadStats = () => {
   catch { return { r: {}, best: 0, read: {} }; }
 };
 export const saveStats = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* storage unavailable */ } };
+
+// The quiz in progress, so a run can be resumed after closing the page.
+const RUN = 'qcm-run';
+export const loadRun = () => { try { return JSON.parse(localStorage.getItem(RUN)); } catch { return null; } };
+export const saveRun = r => { try { localStorage.setItem(RUN, JSON.stringify(r)); } catch { /* storage unavailable */ } };
+export const clearRun = () => { try { localStorage.removeItem(RUN); } catch { /* storage unavailable */ } };

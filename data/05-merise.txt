@@ -315,3 +315,28 @@ D: 1
 - En italique
 E: The identifier is underlined (and listed first). In the MLD, primary keys are underlined and foreign keys are marked with #.
 S: Classique concours
+
+Q: Dans la méthode Merise, le MLD (modèle logique de données) est :
+D: 1
++ la traduction du MCD en modèle relationnel (tables, clés)
+- un planning de tâches
+- un diagramme de classes UML
+- un jeu de tests
+E: MCD (entities, associations) → MLD (relations/tables with primary and foreign keys, still independent of the DBMS) → MPD (the real CREATE TABLE for MySQL, Oracle…).
+S: Prépa 100 QCM
+
+Q: Quelle est la principale étape du modèle conceptuel dans la méthode Merise ?
+D: 1
+- La spécification des traitements
+- La conception physique des bases de données
++ La modélisation des données
+E: The conceptual level of Merise models the data (MCD: entities, associations, properties, cardinalities) independently of any technique. Processes are modelled separately in the MCT; physical database design comes later (MPD).
+S: ESR 2023
+
+Q: Qu'est-ce qu'une entité dans le modèle entité-association de Merise ?
+D: 1
+- Une table dans la base de données
++ Un ensemble d'attributs décrivant un concept métier (objet du domaine)
+- Une opération effectuée sur les données
+E: An entity represents a business object (Client, Produit, Commande) described by properties, one of which is the identifier. It becomes a table only at the logical/physical level.
+S: ESR 2023

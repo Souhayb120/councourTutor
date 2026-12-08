@@ -401,3 +401,12 @@ D: 3
 - L'ADD
 E: DGSSI (Direction Générale de la Sécurité des Systèmes d'Information), with its CERT (maCERT). CNDP = personal data protection; ANRT = telecoms regulator; ADD = Agence de Développement du Digital.
 S: Classique concours
+
+Q: Comment stocker correctement les mots de passe dans une base de données ?
+D: 2
+- En clair pour pouvoir les envoyer en cas d'oubli
++ Sous forme hachée avec un sel, par un algorithme adapté (bcrypt, Argon2)
+- Encodés en Base64
+- Chiffrés avec une clé écrite dans le code source
+E: Store only a slow salted hash (bcrypt, Argon2, scrypt, PBKDF2) and compare hashes at login. Base64 is an encoding, reversible by anyone. A key in the source code leaks with the code. "Forgot password" must send a reset link, never the password.
+S: Prépa 100 QCM

@@ -436,3 +436,252 @@ D: 2
 - <script href="style.css">
 E: External CSS is linked in the <head> with <link>. <style> holds CSS written directly in the page; <script> is for JavaScript.
 S: Classique concours
+
+Q: HTML signifie :
+D: 1
+- HyperText Modeling Language
+- High Tech Markup Language
++ HyperText Markup Language
+- Hyperlink and Text Markup Language
+E: HTML = HyperText Markup Language: the tag language that structures web pages. Hypertext = text with links.
+S: Prépa 100 QCM
+
+Q: Quel est le rôle de CSS dans le développement web ?
+D: 1
+- Gérer la logique côté serveur
++ Définir la présentation et le style des pages web
+- Assurer la sécurité des transactions en ligne
+E: HTML = structure/content, CSS = presentation (colours, fonts, layout, responsive), JavaScript = behaviour. Server logic is PHP, Java, Node…
+S: ESR 2023
+
+Q: Quelle balise HTML permet de créer un lien hypertexte ?
+D: 1
++ <a>
+- <link>
+- <href>
+- <url>
+E: <a href="page.html">texte</a>. <link> (in <head>) attaches a resource such as a CSS file; href is an attribute, not a tag.
+S: Prépa 100 QCM
+
+Q: À l'origine, JavaScript est un langage exécuté :
+D: 1
+- uniquement dans le SGBD
+- uniquement par le compilateur Java
++ côté client, dans le navigateur
+- dans le BIOS de l'ordinateur
+E: JavaScript was created (1995) to run in the browser and make pages interactive. It is unrelated to Java. It can now also run on the server with Node.js.
+S: Prépa 100 QCM
+
+Q: En JavaScript, quelle instruction affiche un message dans la console du navigateur ?
+D: 1
++ console.log("message");
+- System.out.println("message");
+- echo "message";
+- printf("message");
+E: console.log writes to the developer tools console (F12). System.out.println = Java, echo = PHP, printf = C.
+S: Prépa 100 QCM
+
+Q: Quelle méthode HTTP sert principalement à récupérer une ressource ?
+D: 1
+- POST
+- DELETE
++ GET
+- TRACE uniquement
+E: GET reads a resource (parameters in the URL). POST sends data (forms), PUT replaces, DELETE deletes.
+S: Prépa 100 QCM
+
+Q: Quelles sont les différentes méthodes HTTP valides ? (Sélectionner toutes les réponses possibles)
+D: 1
++ GET
+- SAVE
++ DELETE
+- START
+E: HTTP methods: GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS, TRACE, CONNECT. SAVE and START do not exist.
+S: Équipement 2019
+
+Q: Que signifie le code de statut HTTP 404 ?
+D: 1
+- Requête réussie
++ Ressource introuvable
+- Erreur interne du serveur
+- Redirection permanente
+E: 404 Not Found. 200 = OK, 301 = moved permanently, 403 = forbidden, 500 = internal server error.
+S: Prépa 100 QCM
+
+Q: Que signifie le code de statut HTTP 500 ?
+D: 1
++ Erreur interne du serveur
+- Ressource introuvable
+- Requête réussie
+- Accès refusé
+E: 500 Internal Server Error: the server crashed while handling the request (exception in the PHP/Java code…). 5xx = server's fault, 4xx = client's fault.
+S: Prépa 100 QCM
+
+Q: Les codes de réponse HTTP qui commencent par 4 indiquent :
+D: 1
+- des informations
++ des erreurs client
+- des erreurs serveur
+- des redirections
+E: 1xx information, 2xx success, 3xx redirection, 4xx client error (400, 401, 403, 404), 5xx server error (500, 503).
+S: QCM concours (Web / Java EE)
+
+Q: Que fait un bouton <input type="submit"> dans un formulaire HTML ?
+D: 1
+- Il réinitialise les champs
+- Il ferme le navigateur
++ Il envoie les données du formulaire
+- Il envoie le formulaire par e-mail automatiquement
+E: submit sends the form to the URL in action, with the method in method (GET/POST). type="reset" clears the fields.
+S: Prépa 100 QCM
+
+Q: L'attribut alt d'une balise <img> sert à :
+D: 1
+- définir la taille de l'image
++ fournir un texte alternatif à l'image (accessibilité, image non chargée)
+- changer la couleur de l'image
+- lier l'image à une base de données
+E: alt is read by screen readers and shown if the image can't load; it also helps SEO. Size = width/height.
+S: Prépa 100 QCM
+
+Q: JSON signifie :
+D: 1
++ JavaScript Object Notation
+- Java Server Object Network
+- JavaScript Online Navigation
+- Joint Standard Object Notation
+E: JSON = JavaScript Object Notation, a text format for data: {"nom": "Ali", "notes": [12, 15]}. Used by most web APIs, lighter than XML.
+S: Prépa 100 QCM
+
+Q: Un site web dynamique est un site :
+D: 1
+- qui ne contient que des pages HTML figées
+- qui n'utilise aucun serveur
+- composé uniquement d'animations
++ dont le contenu est généré à la demande, souvent à partir d'une base de données
+E: Dynamic: the server builds each page on request (PHP, Java, Python + database), so content changes with the user and data. Static: the same .html files are sent to everyone.
+S: Prépa 100 QCM
+
+Q: À quoi sert une « session » dans une application web ?
+D: 1
+- À réserver une durée de temps à un client
+- À accélérer l'échange de messages entre clients
+- À parcourir un tableau
++ À sauvegarder des informations liées à un client
+E: HTTP is stateless; a session keeps data for one visitor on the server (logged-in user, cart) between requests, identified by a session cookie (PHPSESSID, JSESSIONID).
+S: Équipement 2019
+
+Q: En JavaScript, comment ajouter un élément à la fin d'un tableau ? (Sélectionner toutes les réponses possibles)
+D: 2
+- arr[arr.length - 1] = value
++ arr[arr.length] = value
+- arr[arr.length + 1] = value
++ arr.push(value)
+E: Indices go from 0 to length − 1, so the first free slot is arr[arr.length]. push() does the same and returns the new length. arr[length − 1] overwrites the last element; arr[length + 1] leaves a hole.
+S: Équipement 2019
+
+Q: Comment obtenir un nombre entier au hasard entre 3 et 8 (3 et 8 inclus) en JavaScript ?
+D: 3
+- Math.floor(Math.random() * 6 + 2)
+- Math.floor(Math.random() * 5 + 2)
+- Math.floor(Math.random() * 5 + 3)
++ Math.floor(Math.random() * 6 + 3)
+E: Math.random() gives [0, 1). × 6 → [0, 6), floor → 0..5, + 3 → 3..8. General formula: Math.floor(Math.random() * (max − min + 1)) + min. "* 5 + 3" never gives 8.
+S: Équipement 2019
+
+Q: La méthode Ajax :
+D: 2
+- Ajax est l'acronyme d'Asynchronous JVM and XML
++ désigne un type de conception de pages web permettant l'actualisation de certaines données d'une page sans rechargement total
++ est une méthode de conception qui combine des technologies existantes : HTML/CSS, JavaScript/DOM, XML et les requêtes HTTP
++ vise à augmenter la réactivité de l'application web
+E: AJAX = Asynchronous JavaScript And XML (not JVM). JavaScript sends an HTTP request in the background (XMLHttpRequest / fetch) and updates part of the page through the DOM, so the page reacts without reloading. JSON has largely replaced XML.
+S: Santé (QCM informatique)
+
+Q: Comment indiquer à un robot de référencement de suivre les liens d'une page tout en lui interdisant d'indexer celle-ci ?
+D: 2
+- <meta name="spider" index="none" follow="all" />
++ <meta name="robots" content="noindex,follow" />
+- <meta name="robots" content="index,nofollow" />
+- Toutes les propositions sont fausses
+E: The robots meta tag goes in <head>: name="robots" and content with index/noindex and follow/nofollow. There is no "spider" meta tag or index/follow attributes.
+S: Santé (QCM informatique)
+
+Q: Comment va s'afficher le texte « Dimanche 02 Avril 2023 » dans : <div style="writing-mode:tb-rl;">Dimanche 02 Avril 2023</div> ?
+D: 3
+- En tabulation centrée à gauche
+- En tabulation centrée à droite
+- Horizontalement
++ Toutes les propositions sont fausses
+E: writing-mode: tb-rl (old syntax of vertical-rl) writes text vertically, top to bottom, lines from right to left (as in Japanese). It is neither horizontal nor a tab alignment.
+S: Santé (QCM informatique)
+
+Q: Quel attribut de la balise <link> liait historiquement une feuille de style adaptée à l'écran d'un smartphone (petit appareil tenu en main) ?
+D: 3
++ media="handheld"
+- media="mobile"
+- media="smartphone"
+- media="small"
+E: CSS 2 media types: screen, print, handheld, projection, tv, all… handheld was meant for small devices. It is obsolete today: use media queries, e.g. media="(max-width: 600px)".
+S: Santé (QCM informatique)
+
+Q: En CSS, comment définir un espacement de 10 px entre plusieurs colonnes ?
+D: 2
++ p { column-gap: 10px; }
+- p { column-width: 10px; }
+- p { column-margin: 10px; }
+- Toutes les propositions sont fausses
+E: Multi-column layout: column-count (number), column-width (ideal width of a column), column-gap (space between columns), column-rule (separator line). column-margin doesn't exist.
+S: Santé (QCM informatique)
+
+Q: Pour changer le port d'écoute par défaut (8080) de Tomcat, il faut :
+D: 2
+- Modifier le fichier web.xml
+- Modifier le fichier context.xml
++ Modifier le fichier server.xml
+- Modifier le fichier tomcat.xml
+E: conf/server.xml contains <Connector port="8080" protocol="HTTP/1.1" …/>: change the port there and restart. web.xml describes a web application (servlets, mappings); context.xml configures a context (datasources…).
+S: QCM concours (Web / Java EE)
+
+Q: Le dossier de déploiement d'une application web dans Tomcat est :
+D: 1
+- Deploy
+- Autodeploy
++ Webapps
+- Webdeploy
+E: Drop a .war file or a folder into TOMCAT_HOME/webapps and Tomcat deploys it (autoDeploy is an attribute of <Host> in server.xml, not a folder).
+S: QCM concours (Web / Java EE)
+
+Q: Dans Tomcat, quel fichier permet de changer le dossier de déploiement par défaut (webapps) des applications web ?
+D: 3
+- contextPath.xml
++ server.xml
+- web.xml
+- C'est impossible
+E: The deployment folder is the appBase attribute of the <Host> element in conf/server.xml (appBase="webapps" by default). web.xml configures one application, not where applications are deployed.
+S: QCM concours (Web / Java EE)
+
+Q: La méthode getSession de l'interface HttpServletRequest, lorsqu'elle reçoit la valeur false, crée une session même si elle n'existe pas.
+D: 2
+- Vrai
++ Faux
+E: getSession() or getSession(true) returns the current session and creates one if needed. getSession(false) returns the existing session or null: it never creates one.
+S: QCM concours (Web / Java EE)
+
+Q: Quel est l'outil qui permet l'accès aux pages web ?
+D: 1
++ Le navigateur web (Chrome, Firefox, Edge…)
+- Le serveur DNS
+- Le moteur de recherche
+- Le pare-feu
+E: The browser (client) sends HTTP requests and displays the HTML it receives. A search engine helps find pages; DNS translates names to IP addresses.
+S: QCM concours (questions de cours)
+
+Q: Quelles extensions de fichier sont associées à des pages web ?
+D: 1
++ .html / .htm
++ .php
+- .exe
+- .docx
+E: Web pages: .html/.htm (static), .php, .jsp, .asp/.aspx (generated by the server). .exe is a Windows program, .docx a Word document.
+S: QCM concours (questions de cours)

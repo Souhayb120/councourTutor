@@ -466,3 +466,128 @@ D: 1
 - COBOL
 E: Kotlin (fully interoperable with Java) is Google's preferred Android language. Swift is for Apple iOS.
 S: Classique concours
+
+Q: En Python, quelle fonction renvoie le nombre d'éléments d'une liste ?
+D: 1
+- size()
+- length()
+- count()
++ len()
+E: len(liste) gives the number of elements (also for strings, tuples, dicts). liste.count(x) counts occurrences of x.
+S: Prépa 100 QCM
+
+Q: En Python, quel est le résultat de 7 // 2 ?
+D: 1
+- 3.5
+- 4
++ 3
+- 2
+E: // is integer (floor) division: 7 // 2 = 3. / gives 3.5, % gives the remainder 1.
+S: Prépa 100 QCM
+
+Q: Lors d'un passage de paramètre par valeur :
+D: 1
+- l'adresse de la variable est transmise et la variable d'origine est modifiée
++ une copie de la valeur est transmise et la variable d'origine n'est pas modifiée
+- la variable est supprimée
+- aucune valeur n'est transmise
+E: By value, the function works on a copy. By reference (or via a pointer in C: f(&x)), it receives the address and can modify the original.
+S: Prépa 100 QCM
+
+Q: En langage C, quel opérateur donne l'adresse d'une variable ?
+D: 1
++ &
+- *
+- #
+- @
+E: &x = address of x (scanf("%d", &x)). * declares a pointer or dereferences it (*p = value at address p).
+S: Prépa 100 QCM
+
+Q: Qu'est-ce qu'un pointeur en programmation C/C++ ?
+D: 1
+- Une variable qui stocke les coordonnées d'un point dans l'espace
++ Une variable qui contient l'adresse mémoire d'une autre variable
+- Une variable qui stocke les résultats d'une opération mathématique
+E: int *p = &x; p holds the address of x and *p reads or writes x through it.
+S: ESR 2023
+
+Q: L'expression « A ? B : C » (appelée opérateur ternaire) est équivalente à :
+D: 1
++ if (A) { B } else { C }
+- if (A == B) { C }
+- if (A != B) { C }
+- if (A) { B ; C }
+E: condition ? valeurSiVrai : valeurSiFaux. Example: max = (a > b) ? a : b;
+S: Équipement 2019
+
+Q: PHP est un langage exécuté :
+D: 1
+- uniquement côté client dans le navigateur
++ côté serveur
+- dans la carte réseau
+- uniquement dans le SGBD
+E: PHP runs on the web server (Apache/Nginx + PHP) and sends the generated HTML to the browser. The browser never sees the PHP code. JavaScript, by contrast, runs in the browser.
+S: Prépa 100 QCM
+
+Q: En PHP, l'instruction echo sert à :
+D: 1
++ afficher du texte ou une valeur
+- déclarer une variable
+- se connecter à une base de données
+- répéter une action plusieurs fois
+E: echo "Bonjour " . $nom; writes to the page sent to the browser (print works too). Variables start with $, connection uses mysqli/PDO.
+S: Prépa 100 QCM
+
+Q: En PHP, comment afficher le numéro de ligne en cours du script d'exécution ?
+D: 2
+- print(line_number())
+- print($SERVER["line"])
++ print(__LINE__)
+- print($_SERVER["line"])
+E: __LINE__ is a "magic constant" (like __FILE__, __DIR__, __FUNCTION__, __CLASS__). $_SERVER holds request/server info, not the line number.
+S: Santé (QCM informatique)
+
+Q: En PHP, que fait la fonction array_shift() ?
+D: 2
+- Elle retourne le dernier élément d'un tableau sans le supprimer
+- Elle retourne le premier élément d'un tableau sans le supprimer
+- Elle retourne le dernier élément d'un tableau et le supprime
++ Toutes les propositions sont fausses
+E: array_shift() returns the FIRST element and REMOVES it (the keys are renumbered). array_pop() = last element, removed. reset()/current() read the first without removing.
+S: Santé (QCM informatique)
+
+Q: En Python, si chaine = "Ministre de la Santé et de la Protection Sociale", que retourne chaine[30:] ?
+D: 2
+- Ministre de la Santé et de la Protection Sociale
++ Protection Sociale
+- Ministre de la Santé
+- la Protection Sociale
+E: chaine[30:] = from index 30 (the 31st character, counting from 0) to the end. Index 30 is the "P" of "Protection", so the result is "Protection Sociale".
+S: Santé (QCM informatique)
+
+Q: En Python, quel module permet d'utiliser les expressions régulières ?
+D: 1
+- Pyregex
+- Regex
+- Exreg
++ re
+E: import re, then re.search(), re.match(), re.findall(), re.sub().
+S: Santé (QCM informatique)
+
+Q: En Python, que donne [0, 1, 0] + [1, 0] ?
+D: 1
+- 2
+- Invalid Syntax
+- [1, 2, 0, 0]
++ [0, 1, 0, 1, 0]
+E: + on lists concatenates them (it does not add element by element). For element-wise sums use a loop, zip or numpy.
+S: Santé (QCM informatique)
+
+Q: En Python, si var1 = 2023 et var2 = var1, que donne id(var1) == id(var2) ?
+D: 2
++ True
+- False
+- 2023
+- Invalid Syntax
+E: var2 = var1 doesn't copy the value: both names point to the SAME object, so they have the same id (memory identity). == compares the two ids → True.
+S: Santé (QCM informatique)

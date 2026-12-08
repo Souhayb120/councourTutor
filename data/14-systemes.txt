@@ -361,3 +361,62 @@ D: 1
 - C:\
 E: / is the root of the single Linux tree, e.g. /home/ali/doc.txt. A relative path starts from the current directory.
 S: Classique concours
+
+Q: Qu'est-ce qu'un processus en informatique ?
+D: 1
++ Un programme en cours d'exécution
+- Un ensemble d'instructions stockées sur le disque dur
+- Une unité de stockage de données
+E: A program is a file on disk; a process is that program running in memory, with its own PID, memory space and state. One program can run as several processes.
+S: ESR 2023
+
+Q: Unix est un système :
+D: 2
++ À temps partagé
++ Multi-utilisateur
++ Multitâche
+- À temps réel strict
+E: Unix shares CPU time between processes (time-sharing, multitasking) and lets several users work at the same time (multi-user). It is not a hard real-time system (that is QNX, VxWorks…).
+S: Santé (QCM informatique)
+
+Q: Soit le poste de travail « station1 » ayant l'adresse IP 192.168.0.10. Pour que la commande « ping station1 », lancée à partir du poste « station2 », réussisse (sans DNS), on doit rajouter la ligne « 192.168.0.10 station1 » :
+D: 2
++ Dans le fichier /etc/hosts de station2
+- Dans le fichier /etc/resolv.conf de station2
+- Dans les fichiers de configuration des interfaces de station2
+- Toutes les propositions sont fausses
+E: /etc/hosts is the local name → IP table, read before DNS. It must be on the machine that RESOLVES the name (station2). /etc/resolv.conf only lists the DNS servers to ask.
+S: Santé (QCM informatique)
+
+Q: Sous Linux, que fait la commande : # ifconfig eth0 10.20.11.254 netmask 255.255.255.0 up
+D: 2
+- Active une interface de classe A
++ Active une interface de classe A avec l'utilisation des sous-réseaux
+- Cette commande génère une erreur à cause du masque
+- Toutes les propositions sont fausses
+E: 10.x.x.x is class A (default mask 255.0.0.0). Here the mask is 255.255.255.0, so the class A network is subnetted. The command is valid: it assigns the address and brings eth0 up.
+S: Santé (QCM informatique)
+
+Q: Sous Linux, on trouve dans le fichier dhcpd.conf l'extrait suivant. Que peut-on en penser ?
+```
+subnet 192.168.10.0
+netmask 255.255.255.192
+{ range 192.168.10.128 192.168.10.140
+option routers 192.168.10.160 }
+```
+D: 3
++ Configuration erronée à cause du masque de sous-réseau
+- Définition d'une étendue DHCP et de tous les routeurs du sous-réseau
+- Définition d'une étendue DHCP et de la passerelle par défaut pour les clients
+- Toutes les propositions sont fausses
+E: 192.168.10.0 with mask .192 (/26) covers only 192.168.10.0 to .63. The range .128–.140 and the router .160 are outside that subnet, so the declaration is inconsistent.
+S: Santé (QCM informatique)
+
+Q: Pour effacer toutes les règles de translation d'adresse (NAT) existantes dans iptables, la commande est :
+D: 3
+- rm iptables
+- iptables -t nat clear
+- iptables -F
++ Toutes les propositions sont fausses
+E: The right command is iptables -t nat -F. iptables -F alone flushes only the default table (filter), not the nat table; "clear" is not an iptables option.
+S: Santé (QCM informatique)

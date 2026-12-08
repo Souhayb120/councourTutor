@@ -652,3 +652,105 @@ D: 3
 - SELECT ville FROM client HAVING COUNT(*) > 50
 E: Order of clauses: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY. The condition on COUNT goes in HAVING (never WHERE), and HAVING comes before ORDER BY.
 S: Classique concours
+
+Q: Quelle commande SQL permet de lire des données ?
+D: 1
+- INSERT
++ SELECT
+- UPDATE
+- CREATE
+E: SELECT reads (queries) data. INSERT adds rows, UPDATE modifies them, CREATE creates objects (tables, views…).
+S: Prépa 100 QCM
+
+Q: Quelle clause SQL permet de filtrer les lignes ?
+D: 1
++ WHERE
+- ORDER BY
+- GROUP BY
+- LIMIT uniquement
+E: WHERE keeps only the rows that satisfy a condition (before grouping). HAVING filters groups after GROUP BY. ORDER BY sorts, LIMIT cuts the number of rows.
+S: Prépa 100 QCM
+
+Q: Quelle clause SQL permet de regrouper les lignes ayant la même valeur dans une colonne ?
+D: 1
+- ORDER BY
++ GROUP BY
+- JOIN
+- WHERE
+E: GROUP BY makes one group per distinct value so aggregate functions (COUNT, SUM, AVG…) are computed per group: SELECT ville, COUNT(*) FROM client GROUP BY ville.
+S: Prépa 100 QCM
+
+Q: Quelle fonction d'agrégation SQL compte le nombre de lignes ?
+D: 1
++ COUNT
+- SUM
+- AVG
+- MAX
+E: COUNT(*) counts rows, COUNT(col) counts non-NULL values. SUM adds, AVG averages, MAX returns the largest value.
+S: Prépa 100 QCM
+
+Q: Une jointure interne (INNER JOIN) renvoie :
+D: 2
+- toutes les lignes de la première table même sans correspondance
+- uniquement les lignes sans correspondance
+- le produit des deux tables sans condition
++ les lignes pour lesquelles il existe une correspondance dans les deux tables
+E: INNER JOIN keeps only matching pairs. LEFT JOIN also keeps the left rows without a match (NULLs on the right). Without condition you get the cartesian product (CROSS JOIN).
+S: Prépa 100 QCM
+
+Q: Quelle commande SQL permet d'ajouter une ligne dans une table ?
+D: 1
+- ADD ROW
+- SELECT INTO
++ INSERT INTO
+- APPEND TABLE
+E: INSERT INTO table (col1, col2) VALUES (v1, v2). SELECT INTO copies query results into a NEW table (SQL Server).
+S: Prépa 100 QCM
+
+Q: Que fait une commande UPDATE sans clause WHERE ?
+D: 2
+- Elle ne modifie aucune ligne
++ Elle modifie toutes les lignes de la table
+- Elle provoque systématiquement une erreur
+- Elle modifie uniquement la première ligne
+E: Without WHERE, UPDATE (and DELETE) applies to every row of the table. Classic production accident: always write the WHERE first.
+S: Prépa 100 QCM
+
+Q: Quel est le format par défaut du type de données « DATE » (MySQL, norme SQL) ?
+D: 1
+- DD-MM-YYYY
+- MM-YYYY-DD
++ YYYY-MM-DD
+E: The SQL standard and MySQL use ISO 8601: 'YYYY-MM-DD' (e.g. '2019-12-15'). DATETIME adds ' HH:MM:SS'.
+S: Équipement 2019
+
+Q: Que peut-on dire de la requête suivante ? select salaire, date embauche from personnel where nom = ALI
+D: 2
++ La requête ne peut pas être exécutée (elle donne une erreur)
+- La requête est exécutable et sensée (selon les définitions des colonnes)
+- La requête renvoie les employés dont le nom est ALI
+E: Two errors: a text value must be in quotes (nom = 'ALI'; without quotes ALI is read as a column name), and "date embauche" with a space is not a valid column name (date_embauche). The DBMS rejects the query.
+S: Équipement 2019
+
+Q: En SQL Server, quelle est la sortie du script suivant ?
+```
+declare @var1 varchar(100)
+set @var1 = NULL
+select 'Ministère de la santé' + @var1 + ' et de la Protection sociale.'
+```
+D: 3
+- Ministère de la santé et de la Protection sociale.
++ NULL
+- et de la Protection sociale.
+- Ministère de la santé
+E: In SQL Server (default CONCAT_NULL_YIELDS_NULL ON) concatenating anything with NULL using + gives NULL. To ignore NULLs use CONCAT() or ISNULL(@var1, '').
+S: Santé (QCM informatique)
+
+Q: En SQL Server, quelle affirmation décrit SELECT … INTO par rapport à INSERT INTO … SELECT ?
+D: 3
++ SELECT … INTO crée une nouvelle table pour y copier les lignes ; INSERT INTO … SELECT ajoute les lignes dans une table qui existe déjà
+- SELECT … INTO ajoute les lignes dans une table existante qui contient déjà des enregistrements
+- Il n'y a aucune différence entre les deux
+- INSERT INTO … SELECT crée automatiquement la table cible
+E: SELECT col INTO NouvelleTable FROM Source creates the target table (it must not exist). INSERT INTO TableExistante SELECT … FROM Source needs an existing table and appends to it.
+S: Santé (QCM informatique)

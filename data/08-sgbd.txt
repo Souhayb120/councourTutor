@@ -344,3 +344,66 @@ D: 3
 - Chaque utilisateur possède sa propre base
 E: ANSI/SPARC 3 levels: external (views), conceptual (schema), internal (storage). Physical independence = change indexes, files or disks without touching applications. Logical independence = change the schema without touching external views.
 S: Classique concours
+
+Q: Parmi ces logiciels, lequel est un SGBD relationnel ?
+D: 1
++ MySQL
+- Apache HTTP Server
+- Eclipse
+- Notepad++
+E: Relational DBMS: MySQL/MariaDB, PostgreSQL, Oracle, SQL Server. Apache is a web server, Eclipse an IDE, Notepad++ a text editor.
+S: Prépa 100 QCM
+
+Q: Qu'est-ce qu'une base de données relationnelle ?
+D: 1
+- Un ensemble de fichiers texte
+- Une collection de données non structurées
++ Une collection de tables liées entre elles par des clés
+- Une structure qui stocke des données de manière aléatoire
+E: The relational model stores data in tables (relations) of rows and columns; tables are linked by primary key / foreign key pairs and queried with SQL.
+S: ESR 2023
+
+Q: Un « ORM » permet de :
+D: 1
++ faire la correspondance entre les objets métier et les tables d'une base de données relationnelle
+- dessiner une interface graphique directement sur un navigateur
+- lier deux ou plusieurs serveurs d'application
+- exécuter du code source sans passer par la compilation
+E: ORM = Object-Relational Mapping: each class maps to a table, each object to a row, so the program works with objects instead of writing SQL. Examples: Hibernate/JPA (Java), Doctrine (PHP), Entity Framework (.NET), Django ORM.
+S: Équipement 2019
+
+Q: MongoDB est :
+D: 1
+- Une base de données orientée clé-valeur
++ Une base de données orientée documents
++ Une base de données NoSQL
+- Une base de données orientée colonnes
+E: MongoDB stores JSON-like documents (BSON) in collections: a document-oriented NoSQL database. Key-value: Redis; column-oriented: Cassandra, HBase.
+S: Santé (QCM informatique)
+
+Q: Quelle est la différence entre @@IDENTITY et SCOPE_IDENTITY() en SQL Server ?
+D: 3
+- @@IDENTITY retourne la dernière identité créée pour une table spécifique dans toute session, SCOPE_IDENTITY() la dernière identité créée dans la même session
++ @@IDENTITY retourne la dernière identité créée dans la même session, SCOPE_IDENTITY() la dernière identité créée dans la même session et la même portée
+- @@IDENTITY retourne la dernière identité créée dans la même portée, SCOPE_IDENTITY() la dernière identité créée dans la même session
+- Toutes les propositions sont fausses
+E: Both are limited to the current session. @@IDENTITY ignores scope, so if a trigger inserts into another table you get the trigger's identity. SCOPE_IDENTITY() stays in the current scope (your procedure/batch): it is the safe one. IDENT_CURRENT('table') = last identity of a table in any session.
+S: Santé (QCM informatique)
+
+Q: En SQL Server, quelle est la différence entre les 3 types de tables suivants : #table1, ##table1, @table1 ?
+D: 3
+- #table1 est une table temporaire locale, ##table1 une table temporaire globale (créée dans la mémoire) et @table1 une variable de table
+- #table1 et ##table1 sont des tables de mémoire, @table1 est une variable de table
++ #table1 est une table temporaire locale, ##table1 une table temporaire globale (créées dans TempDB) et @table1 une variable de table
+- Toutes les propositions sont fausses
+E: # = local temporary table (visible to your session only), ## = global temporary table (visible to all sessions); both live in the tempdb database. @ declares a table variable (DECLARE @t TABLE (...)), scoped to the batch.
+S: Santé (QCM informatique)
+
+Q: En SQL Server, quel objet de la base de données devez-vous utiliser pour manipuler des données ligne par ligne dans un ensemble de résultats ?
+D: 3
+- Fonctions définies par l'utilisateur
+- Les procédures stockées
+- Le déclencheur
++ Toutes les propositions sont fausses
+E: Row-by-row processing is done with a CURSOR (DECLARE … CURSOR, OPEN, FETCH NEXT, CLOSE, DEALLOCATE). Functions, procedures and triggers can contain a cursor but are not the tool itself.
+S: Santé (QCM informatique)

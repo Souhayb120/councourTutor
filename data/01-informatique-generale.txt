@@ -517,3 +517,66 @@ D: 2
 - Une référence circulaire
 E: $ freezes what follows it when you copy the formula. $A$1 = absolute (column and row fixed); A$1 or $A1 = mixed; A1 = relative.
 S: Classique concours
+
+Q: Un compilateur :
+D: 1
+- exécute le code ligne par ligne sans produire de fichier
++ traduit l'ensemble du code source en code exécutable avant l'exécution
+- corrige automatiquement les erreurs de logique
+- sauvegarde le code source
+E: A compiler translates the whole program once (C → machine code, Java → bytecode) before it runs. An interpreter (Python, PHP, JS) reads and executes it line by line. Neither fixes logic errors.
+S: Prépa 100 QCM
+
+Q: Parmi ces erreurs, laquelle survient typiquement à l'exécution (et non à la compilation) ?
+D: 2
++ Une division entière par zéro
+- Un mot-clé mal orthographié
+- Une accolade fermante oubliée
+- Un point-virgule oublié en Java
+E: Syntax errors (typo in a keyword, missing brace or semicolon) are caught by the compiler. A division by zero depends on the values at run time: it is a runtime error (ArithmeticException in Java).
+S: Prépa 100 QCM
+
+Q: Le débogage consiste à :
+D: 1
+- ajouter des commentaires au code
+- compresser le code source
+- installer un compilateur
++ rechercher et corriger les erreurs d'un programme
+E: Debugging = finding and fixing bugs, often with a debugger (breakpoints, step by step, watching variables).
+S: Prépa 100 QCM
+
+Q: Un IDE (Integrated Development Environment) est :
+D: 1
+- un système d'exploitation
+- un langage de requêtes
+- un protocole réseau
++ un environnement de développement intégré (éditeur, compilation/exécution, débogueur)
+E: An IDE bundles an editor, build/run tools and a debugger: Eclipse, IntelliJ IDEA, NetBeans, Visual Studio, VS Code (with extensions).
+S: Prépa 100 QCM
+
+Q: À quoi sert un plug-in ?
+D: 1
++ À ajouter une fonctionnalité à un logiciel existant sans le modifier
+- À brancher un périphérique sur l'ordinateur
+- À protéger un logiciel contre les virus
+- À compiler un programme
+E: A plug-in (extension, module) adds a feature to a host program: a PDF reader in a browser, an extension in Eclipse or VS Code.
+S: QCM concours (questions de cours)
+
+Q: À quoi sert la défragmentation du disque dur sous Windows ?
+D: 2
+- À supprimer les virus du disque
+- À augmenter la capacité du disque
++ À regrouper les morceaux dispersés des fichiers pour accélérer leur lecture
+- À formater le disque
+E: Over time a file is stored in fragments scattered across the disk; defragmenting puts them back side by side so the read head moves less. It adds no space. It is useless (and wears the drive) on an SSD.
+S: QCM concours (questions de cours)
+
+Q: Qu'est-ce qu'un spam ?
+D: 1
+- Un virus qui détruit les fichiers
++ Un courrier électronique non sollicité, envoyé en masse
+- Un logiciel de messagerie
+- Un protocole de réception des e-mails
+E: Spam = unsolicited bulk e-mail (advertising, scams). It is not necessarily a virus, but it can carry phishing links or infected attachments.
+S: QCM concours (questions de cours)

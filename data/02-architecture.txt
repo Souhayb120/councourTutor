@@ -428,3 +428,12 @@ D: 2
 - Picosecondes
 E: HDD access ≈ 5 to 15 ms (mechanical movement). RAM access ≈ tens of nanoseconds, about 100 000 times faster.
 S: Classique concours
+
+Q: Quelle(s) affirmation(s) décri(ven)t correctement la différence entre un microprocesseur et un coprocesseur ?
+D: 2
+- Le microprocesseur peut abriter un coprocesseur
+- Le coprocesseur peut abriter un microprocesseur
++ Le microprocesseur est plus généraliste qu'un coprocesseur en termes de traitement
++ Le coprocesseur est spécialisé dans certains calculs (calcul flottant, graphique…)
+E: The CPU executes all kinds of instructions; a coprocessor helps it with one specialised task (FPU for floating-point maths, GPU for graphics, crypto chips). It works alongside the CPU, one does not "contain" the other in this definition.
+S: Santé (QCM informatique)
