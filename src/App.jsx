@@ -109,7 +109,7 @@ function Home({ cats, all, stats, start, run, resume, openCourses }) {
         <div className="sheet">{cats.map((c, i) => {
           const m = c.questions.filter(q => stats.r[q.id] === 1).length, f = Math.round(m / c.count * 10);
           const n = d => c.questions.filter(q => q.d === d).length;
-          return <button className="row" key={c.id} onClick={() => practice(c)}>
+          return <button className="row" key={c.id} onClick={() => practice(c)} style={{ '--h': i * 360 / cats.length | 0, '--i': i }}>
             <span className="n">{String(i + 1).padStart(2, '0')}</span>
             <span className="name">{c.name}<small>{c.desc}</small>
               <span className="lvls"><span className="lvl l1">{n(1)} faciles</span><span className="lvl l2">{n(2)} moyennes</span><span className="lvl l3">{n(3)} difficiles</span></span></span>
@@ -228,13 +228,13 @@ function Quiz({ qs, mode, title, saved, record, onFinish, onQuit, review, drawer
     <header className="qtop"><div className="qbar">
       <button className="back" onClick={onQuit} title="Ta progression est sauvegardée">← Quitter</button>
       <span className="meta"><b>{title}</b><span>Question {i + 1} sur {qs.length} · {answered} répondue{answered > 1 ? 's' : ''}</span></span>
-      {!exam && <span className="pill">Série {streak}</span>}
+      {!exam && <span key={streak} className={`pill${streak >= 3 ? ' hot' : ''}`}>Série {streak}</span>}
       {exam && <span className={`pill clock${left < 5 * 60e3 ? ' warn' : ''}`} role="timer" aria-label="Temps restant">{mm}:{ss}</span>}
     </div>
     <div className="track"><i style={{ width: `${answered / qs.length * 100}%` }} /></div></header>
 
     <div className="qlayout">
-      <div className="card">
+      <div className="card" key={i}>
         <div className="qhead"><span className="qnum">Q{i + 1}</span><span className={`lvl l${q.d}`}>{LEVELS[q.d]}</span><span className="qcat">{q.cat}{q.s && ` · ${q.s}`}</span>
           {exam && <button className={`flagbtn${flags[i] ? ' on' : ''}`} aria-pressed={!!flags[i]}
             onClick={() => setFlags(f => { const n = [...f]; n[i] = !n[i]; return n; })}>⚑ {flags[i] ? 'Marquée' : 'À revoir'}</button>}</div>
@@ -287,6 +287,18 @@ function Quiz({ qs, mode, title, saved, record, onFinish, onQuit, review, drawer
   </section>;
 }
 
+// score ticks up from 0 on the result page
+function CountUp({ to }) {
+  const [v, setV] = useState(matchMedia('(prefers-reduced-motion: reduce)').matches ? to : 0);
+  useEffect(() => {
+    const t0 = performance.now(); let id;
+    const tick = t => { const k = Math.min(1, (t - t0) / 900); setV(to * (1 - (1 - k) ** 3)); if (k < 1) id = requestAnimationFrame(tick); };
+    id = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(id);
+  }, [to]);
+  return v.toFixed(1).replace('.0', '');
+}
+
 function Result({ title, qs, answers, onHome, start, review }) {
   const [all, setAll] = useState(false);
   const byId = new Map(answers.map(a => [a.q.id, a]));
@@ -309,7 +321,7 @@ function Result({ title, qs, answers, onHome, start, review }) {
         <p>{good} bonnes réponses sur {qs.length}{answers.length < qs.length && ` · ${qs.length - answers.length} sans réponse`}.</p>
       </div>
       <div className="score">
-        <span className="big">{note.toFixed(1).replace('.0', '')}<small>/20</small></span>
+        <span className="big"><CountUp to={note} /><small>/20</small></span>
         <span className={`stamp ${pass ? 'ok' : 'ko'}`}>{pass ? 'ADMIS' : 'À REVOIR'}</span>
       </div>
     </div>
