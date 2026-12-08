@@ -41,7 +41,19 @@ export default function App() {
     addEventListener('hashchange', onHash);
     return () => removeEventListener('hashchange', onHash);
   }, []);
-  const markRead = useCallback(id => setStats(s => (s.read[id] ? s : { ...s, read: { ...s.read, [id]: 1 } })), []);
+  // one celebration overlay (confetti + message) shared by every screen
+  const [party, setParty] = useState(null);
+  const celebrate = useCallback(msg => setParty({ msg, key: Date.now() }), []);
+  useEffect(() => { if (party) { const t = setTimeout(() => setParty(null), 2400); return () => clearTimeout(t); } }, [party]);
+  const markRead = id => {
+    if (stats.read[id]) return;
+    const read = { ...stats.read, [id]: 1 };
+    setStats(s => ({ ...s, read: { ...s.read, [id]: 1 } }));
+    const l = LESSONS.find(x => x.id === id), n = LESSONS.filter(x => read[x.id]).length;
+    celebrate(n === LESSONS.length ? 'Tous les cours lus, chapeau !'
+      : LESSONS.filter(x => x.cat === l.cat).every(x => read[x.id]) ? `Tous les cours « ${cats.find(c => c.id === l.cat)?.name} » lus !`
+      : `Cours terminé ! ${n}/${LESSONS.length}`);
+  };
   const closeDrawer = useCallback(() => setDrawer(null), []);
 
   const all = useMemo(() => (cats || []).flatMap(c => c.questions), [cats]);
@@ -67,15 +79,16 @@ export default function App() {
       </div>
     </div></nav>}
     <main>
-      {view.name === 'home' && <Home cats={cats} all={all} stats={stats} start={start} run={run} resume={resume} openCourses={() => go('cours')} />}
+      {view.name === 'home' && <Home cats={cats} all={all} stats={stats} start={start} run={run} resume={resume} celebrate={celebrate} openCourses={() => go('cours')} />}
       {view.name === 'courses' && <Courses cats={cats} read={stats.read} open={id => go('cours-' + id)} />}
       {view.name === 'lesson' && <LessonPage id={view.id} cats={cats} all={all} markRead={markRead}
         open={id => go('cours-' + id)} back={() => go('cours')} practise={(l, qs) => start(shuffle(qs), 'learn', l.title)} />}
-      {view.name === 'quiz' && <Quiz key={view.key} qs={view.qs} mode={view.mode} title={view.title} saved={view.saved} record={record} onQuit={() => go('')}
+      {view.name === 'quiz' && <Quiz key={view.key} qs={view.qs} mode={view.mode} title={view.title} saved={view.saved} record={record} celebrate={celebrate} onQuit={() => go('')}
         review={review} drawerOpen={!!drawer}
         onFinish={answers => clearRun() || setView({ name: 'result', title: view.title, qs: view.qs, answers })} />}
       {view.name === 'result' && <Result {...view} onHome={() => go('')} start={start} review={review} />}
     </main>
+    {party && <div key={party.key}><Confetti /><div className="toast" role="status">{party.msg}</div></div>}
     {drawer && <LessonDrawer lesson={drawer} onClose={closeDrawer} />}
     {view.name !== 'quiz' && <footer className="band"><div className="wrap">
       API JSON ouverte (fichiers statiques) : <code>api/categories.json</code> · <code>api/questions/{'{id}'}.json</code> · <code>api/all.json</code>.
@@ -85,12 +98,24 @@ export default function App() {
   </>;
 }
 
-function Home({ cats, all, stats, start, run, resume, openCourses }) {
+function Home({ cats, all, stats, start, run, resume, celebrate, openCourses }) {
   const [term, setTerm] = useState('');
   const [msg, setMsg] = useState('');
   const seen = all.filter(q => q.id in stats.r);
   const ok = seen.filter(q => stats.r[q.id] === 1).length;
   const wrong = all.filter(q => stats.r[q.id] === 0);
+
+  // celebrate, once each, a subject whose 10 bubbles just filled up and a new best streak
+  useEffect(() => {
+    let seen = {};
+    try { seen = JSON.parse(localStorage.getItem('qcm-cheer')) || {}; } catch { /* first visit */ }
+    const full = cats.filter(c => Math.round(c.questions.filter(q => stats.r[q.id] === 1).length / c.count * 10) === 10).map(c => c.id);
+    const fresh = full.find(id => !seen.cats?.includes(id));
+    const msg = fresh ? `Matière maîtrisée : ${cats.find(c => c.id === fresh).name} !`
+      : stats.best >= 5 && stats.best > (seen.best ?? 0) ? `Nouveau record : série de ${stats.best} !` : '';
+    try { localStorage.setItem('qcm-cheer', JSON.stringify({ cats: full, best: stats.best })); } catch { /* storage unavailable */ }
+    if (msg) celebrate(msg);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const practice = c => {
     // unseen and missed questions first, so practice always moves forward
@@ -151,7 +176,7 @@ function Home({ cats, all, stats, start, run, resume, openCourses }) {
   </section>;
 }
 
-function Quiz({ qs, mode, title, saved, record, onFinish, onQuit, review, drawerOpen }) {
+function Quiz({ qs, mode, title, saved, record, celebrate, onFinish, onQuit, review, drawerOpen }) {
   const exam = mode === 'exam';
   // picks[k] = the options ticked for question k: a draft in exam mode, the validated answer in learn mode
   const [picks, setPicks] = useState(() => saved?.picks ?? saved?.answers?.map(a => a.sel) ?? []);
@@ -166,7 +191,6 @@ function Quiz({ qs, mode, title, saved, record, onFinish, onQuit, review, drawer
   const [gain, setGain] = useState(null);
   const [jokers, setJokers] = useState(saved?.jokers ?? 3);
   const [cut, setCut] = useState([]);
-  const [party, setParty] = useState(null);
   const end = useRef(Date.now() + (saved?.left ?? EXAM_MS));
   const fbRef = useRef(null), dlg = useRef(null);
   const q = qs[i];
@@ -212,7 +236,15 @@ function Quiz({ qs, mode, title, saved, record, onFinish, onQuit, review, drawer
 
   useEffect(() => { saveRun({ qs, mode, title, picks, flags, i, streak, pts, jokers, left: end.current - Date.now() }); }, [picks, flags, i]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (done) fbRef.current?.scrollIntoView({ block: 'nearest' }); }, [done]);
-  useEffect(() => { if (party) { const t = setTimeout(() => setParty(null), 2200); return () => clearTimeout(t); } }, [party]);
+  // exam: no right/wrong until the end, so cheer progress instead (each milestone once)
+  const peak = useRef(answered);
+  useEffect(() => {
+    if (!exam || answered <= peak.current) return;
+    peak.current = answered;
+    const msg = answered === qs.length ? 'Tout est répondu ! Relis tes marques puis rends ta copie.'
+      : answered === Math.ceil(qs.length / 2) ? 'À mi-chemin, courage !' : answered % 10 === 0 ? `${answered} réponses, continue !` : '';
+    if (msg) celebrate(msg);
+  }, [answered]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { confirm ? dlg.current?.showModal() : dlg.current?.close(); }, [confirm]);
 
   const setPick = v => setPicks(p => { const n = [...p]; n[i] = v; return n; });
@@ -224,7 +256,7 @@ function Quiz({ qs, mode, title, saved, record, onFinish, onQuit, review, drawer
     if (!ok) return;
     const n = 10 + Math.min(s - 1, 5) * 2; // streak bonus, capped
     setPts(p => p + n); setGain({ n, key: Date.now() });
-    if (cheer(s)) setParty({ msg: cheer(s), key: Date.now() });
+    if (cheer(s)) celebrate(cheer(s));
   }
   // 50/50 joker: hide wrong options until one wrong and the right one remain
   const wrongs = q.o.map((_, k) => k).filter(k => !q.a.includes(k));
@@ -303,7 +335,6 @@ function Quiz({ qs, mode, title, saved, record, onFinish, onQuit, review, drawer
         {exam && <button className="go wide" onClick={() => setConfirm(true)}>Rendre la copie</button>}
       </aside>
     </div>
-    {party && <div key={party.key}><Confetti /><div className="toast" role="status">{party.msg}</div></div>}
     <p className="keys">Clavier : A–H ou 1–8 pour cocher · Entrée pour {exam ? 'passer à la suivante · ← → pour naviguer' : 'valider'}</p>
 
     {exam && <dialog ref={dlg} className="modal" onClose={() => setConfirm(false)}>

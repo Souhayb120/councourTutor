@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { LESSONS, questionsFor } from './lessons.js';
 import { subnet, parseBase } from './netcalc.js';
 
@@ -129,7 +129,16 @@ export function Courses({ cats, read, open }) {
 
 export function LessonPage({ id, cats, all, open, back, practise, markRead }) {
   const i = LESSONS.findIndex(l => l.id === id), lesson = LESSONS[i];
-  useEffect(() => { if (lesson) markRead(lesson.id); }, [lesson, markRead]);
+  // a lesson counts as read (and is celebrated) once its end comes into view
+  const endRef = useRef(null), mark = useRef(markRead);
+  mark.current = markRead;
+  useEffect(() => {
+    const el = endRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { mark.current(lesson.id); io.disconnect(); } });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [lesson]);
   if (!lesson) return <p className="band">Fiche introuvable. <button className="back" onClick={back}>← Cours</button></p>;
   const qs = questionsFor(lesson, all);
   const cat = cats.find(c => c.id === lesson.cat);
@@ -140,7 +149,7 @@ export function LessonPage({ id, cats, all, open, back, practise, markRead }) {
     <h1>{lesson.title}</h1>
     <p className="lead">{lesson.summary}</p>
     <LessonBody lesson={lesson} />
-    <div className="practice">
+    <div className="practice" ref={endRef}>
       <div><b>Prêt ?</b><span>{qs.length} questions de concours sur ce sujet, corrigées une par une.</span></div>
       <button className="go" onClick={() => practise(lesson, qs)}>S'entraîner</button>
     </div>
