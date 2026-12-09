@@ -5,6 +5,7 @@ import { Courses, LessonPage, LessonDrawer } from './Learn.jsx';
 import { Drill } from './Drill.jsx';
 import { EcritList, EcritPage } from './Ecrit.jsx';
 import { Roadmap } from './Roadmap.jsx';
+import { About } from './About.jsx';
 import { roadmapState } from './roadmap.js';
 import { loadEcrit } from './ecrit.js';
 
@@ -25,7 +26,7 @@ const EXAM_MS = 90 * 60e3;
 
 // Plain #name routes so courses can be bookmarked and the back button works: #cours, #cours-<lesson id>.
 const parseHash = h => (h === 'cours' ? { name: 'courses' } : h.startsWith('cours-') ? { name: 'lesson', id: h.slice(6) }
-  : h === 'parcours' ? { name: 'roadmap' } : h.startsWith('exercices') ? { name: 'drill', kind: h.slice(10) || 'mix' } : h === 'ecrit' ? { name: 'ecrit' } : h.startsWith('ecrit-') ? { name: 'ecritPage', id: h.slice(6) }
+  : h === 'parcours' ? { name: 'roadmap' } : h === 'apropos' ? { name: 'about' } : h.startsWith('exercices') ? { name: 'drill', kind: h.slice(10) || 'mix' } : h === 'ecrit' ? { name: 'ecrit' } : h.startsWith('ecrit-') ? { name: 'ecritPage', id: h.slice(6) }
   : { name: 'home' });
 
 export default function App() {
@@ -106,6 +107,7 @@ export default function App() {
     </div></nav>}
     <main>
       {view.name === 'home' && <Home cats={cats} all={all} stats={stats} start={start} run={run} resume={resume} celebrate={celebrate} openCourses={() => go('cours')} openDrill={() => go('exercices')} openEcrit={() => go('ecrit')} road={road} act={act} openRoad={() => go('parcours')} />}
+      {view.name === 'about' && <About back={() => go('')} stats={{ questions: all.length, subjects: cats.length, lessons: LESSONS.length }} />}
       {view.name === 'roadmap' && <Roadmap state={road} examDate={stats.examDate} setExamDate={setExamDate} act={act} />}
       {view.name === 'ecrit' && <EcritList open={id => go('ecrit-' + id)} back={() => go('')} />}
       {view.name === 'ecritPage' && <EcritPage key={view.id} id={view.id} back={() => go('ecrit')} celebrate={celebrate} />}
@@ -125,6 +127,8 @@ export default function App() {
     {party && <div key={party.key}><Confetti /><div className="toast" role="status">{party.msg}</div></div>}
     {drawer && <LessonDrawer lesson={drawer} onClose={closeDrawer} />}
     {view.name !== 'quiz' && <footer className="band"><div className="wrap">
+      <p className="credit"><b>PrépaConcours</b> · créé par Souhayb Hadi, développeur web full stack ·{' '}
+        <button className="linkbtn" onClick={() => go('apropos')}>À propos</button></p>
       API JSON ouverte (fichiers statiques) : <code>api/categories.json</code> · <code>api/questions/{'{id}'}.json</code> · <code>api/all.json</code>.
       Format d'une question : <code>{'{"q","o":[options],"a":[index bonnes réponses],"e":"explication","s":"source","code"?}'}</code>.
       La progression est enregistrée dans ce navigateur uniquement.
