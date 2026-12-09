@@ -4,9 +4,10 @@ import { DRILLS, makeDrill } from './drills.js';
 const KINDS = { mix: 'Mélange', ...DRILLS };
 
 // Typed-answer calculation practice: a fresh exercise every time, corrected with the full method.
-export function Drill({ back, celebrate }) {
-  const [kind, setKind] = useState('mix');
-  const [ex, setEx] = useState(() => makeDrill('mix'));
+export function Drill({ back, celebrate, onRight, initial = 'mix' }) {
+  const start = KINDS[initial] ? initial : 'mix';
+  const [kind, setKind] = useState(start);
+  const [ex, setEx] = useState(() => makeDrill(start));
   const [text, setText] = useState('');
   const [res, setRes] = useState(null); // null | 'ok' | 'ko'
   const [score, setScore] = useState({ ok: 0, n: 0, streak: 0 });
@@ -21,6 +22,7 @@ export function Drill({ back, celebrate }) {
     if (!text.trim()) return;
     const ok = ex.check(text), streak = ok ? score.streak + 1 : 0;
     setRes(ok ? 'ok' : 'ko');
+    if (ok) onRight(ex.kind);
     setScore(s => ({ ok: s.ok + ok, n: s.n + 1, streak }));
     if (ok && streak && streak % 5 === 0) celebrate(`${streak} calculs justes d'affilée !`);
   }

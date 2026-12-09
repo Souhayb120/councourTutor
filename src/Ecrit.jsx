@@ -1,11 +1,8 @@
 import { useEffect, useState } from 'react';
-import { ECRIT } from './ecrit.js';
+import { ECRIT, ecritTotal as total, ecritScore as scoreOf, loadEcrit as load } from './ecrit.js';
 
 // Your drafts and self-marking, kept in this browser like the rest of the progress.
 const KEY = 'qcm-ecrit';
-const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
-const total = e => e.parts.reduce((t, p) => t + p.check.length, 0);
-const scoreOf = (e, saved) => e.parts.reduce((t, p, k) => t + (saved[`${e.id}.${k}`]?.checks || []).filter(Boolean).length, 0);
 
 export function EcritList({ open, back }) {
   const saved = load();

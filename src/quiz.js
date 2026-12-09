@@ -41,8 +41,8 @@ export const loadStats = () => {
     const s = JSON.parse(localStorage.getItem(KEY)) || {}, r = s.r || {};
     // first load with spaced repetition: every question already missed is due now
     const due = s.due || Object.fromEntries(Object.keys(r).filter(id => r[id] === 0).map(id => [id, { lvl: 0, at: 0 }]));
-    return { r, best: s.best || 0, read: s.read || {}, due };
-  } catch { return { r: {}, best: 0, read: {}, due: {} }; }
+    return { r, best: s.best || 0, read: s.read || {}, due, exams: s.exams || [], drill: s.drill || {}, examDate: s.examDate || '' };
+  } catch { return { r: {}, best: 0, read: {}, due: {}, exams: [], drill: {}, examDate: '' }; }
 };
 
 // Spaced repetition: a missed question comes back tomorrow, then after 3, 7, 14 and 30 days of right answers.
@@ -82,3 +82,9 @@ export function dailySession(cats, stats, now = Date.now(), n = 20) {
   const more = shuffle(all.filter(q => !taken.has(q.id))).slice(0, n - taken.size);
   return { qs: [...review, ...weak, ...fresh, ...more], review: review.length, weakest: weak.length ? weakest : null };
 }
+
+// Practising a subject: unseen and missed questions first, so practice always moves forward.
+export const practiceOrder = (c, stats) => {
+  const done = q => stats.r[q.id] === 1;
+  return shuffle(c.questions.filter(q => !done(q))).concat(shuffle(c.questions.filter(done)));
+};

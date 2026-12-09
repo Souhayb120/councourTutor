@@ -252,3 +252,9 @@ SR4 : 192.168.10.192  hôtes .193 à .254   broadcast 192.168.10.255`,
   ],
 },
 ];
+
+// self-marking score of one exercise, from the saved checklists ({ "<id>.<part>": { checks: [bool] } })
+export const ecritTotal = e => e.parts.reduce((t, p) => t + p.check.length, 0);
+export const ecritScore = (e, saved) => e.parts.reduce((t, p, k) => t + (saved[`${e.id}.${k}`]?.checks || []).filter(Boolean).length, 0);
+export const ecritRatio = (e, saved) => ecritScore(e, saved) / ecritTotal(e);
+export const loadEcrit = () => { try { return JSON.parse(localStorage.getItem('qcm-ecrit')) || {}; } catch { return {}; } };

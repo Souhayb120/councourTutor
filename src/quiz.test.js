@@ -165,3 +165,34 @@ console.log(`lessons.js OK (${LESSONS.length} lessons)`);
   }
   console.log(`ecrit.js OK (${Object.keys(sqlAnswers).length} SQL answers run${jdk ? ', Java compiled and run' : ', no JDK: Java skipped'})`);
 }
+
+// study roadmap: every step points to real content, and progress is read from the saved stats
+{
+  const { ROADMAP, roadmapState, stepStatus } = await import('./roadmap.js');
+  const { ECRIT } = await import('./ecrit.js');
+  const ids = new Set(cats.map(c => c.id));
+  const steps = ROADMAP.flatMap(p => p.steps);
+  for (const s of steps) {
+    if (s.kind === 'lesson') assert.ok(LESSONS.some(l => l.id === s.id), s.id);
+    if (s.kind === 'practice') assert.ok(ids.has(s.cat), s.cat);
+    if (s.kind === 'ecrit') assert.ok(ECRIT.some(e => e.id === s.id), s.id);
+  }
+  // every lesson and every subject appears somewhere in the plan
+  for (const l of LESSONS) assert.ok(steps.some(s => s.kind === 'lesson' && s.id === l.id), `lesson ${l.id} missing from roadmap`);
+  for (const id of ids) assert.ok(steps.some(s => s.kind === 'practice' && s.cat === id), `subject ${id} missing from roadmap`);
+
+  const ctxCats = cats.map(c => ({ ...c, questions: c.questions.map((q, i) => ({ ...q, id: `${c.id}-${i + 1}` })) }));
+  const empty = { r: {}, read: {}, exams: [], drill: {} };
+  let st = roadmapState({ stats: empty, cats: ctxCats });
+  assert.equal(st.progress, 0); assert.equal(st.current, 0); assert.equal(st.next.id, 'binaire'); assert.ok(!st.finished);
+  st = roadmapState({ stats: { ...empty, read: { binaire: 1 } }, cats: ctxCats });
+  assert.equal(st.next.id, 'unites');                                          // next step moves on
+  const gen = ctxCats.find(c => c.id === 'general');
+  const r = Object.fromEntries(gen.questions.slice(0, 20).map((q, i) => [q.id, i < 14 ? 1 : 0])); // 14/20 = 70 %
+  assert.ok(stepStatus({ kind: 'practice', cat: 'general', n: 20, rate: 0.7 }, { stats: { ...empty, r }, cats: ctxCats }).done);
+  r[gen.questions[0].id] = 0;                                                   // 13/20: not yet
+  assert.ok(!stepStatus({ kind: 'practice', cat: 'general', n: 20, rate: 0.7 }, { stats: { ...empty, r }, cats: ctxCats }).done);
+  assert.ok(stepStatus({ kind: 'exam', n: 2, note: 12 }, { stats: { ...empty, exams: [{ note: 13 }, { note: 12 }] }, cats: ctxCats }).done);
+  assert.ok(!stepStatus({ kind: 'exam', n: 2, note: 12 }, { stats: { ...empty, exams: [{ note: 13 }, { note: 9 }] }, cats: ctxCats }).done);
+  console.log(`roadmap.js OK (${ROADMAP.length} phases, ${steps.length} steps)`);
+}

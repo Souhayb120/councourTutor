@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { LETTERS, LEVELS, shuffle, prep, isRight, pickExam, byLevel, loadStats, saveStats, loadRun, saveRun, clearRun, schedule, dueNow, nextDue, dailySession } from './quiz.js';
+import { LETTERS, LEVELS, shuffle, prep, isRight, pickExam, byLevel, loadStats, saveStats, loadRun, saveRun, clearRun, schedule, dueNow, nextDue, dailySession, practiceOrder } from './quiz.js';
 import { LESSONS, lessonFor } from './lessons.js';
 import { Courses, LessonPage, LessonDrawer } from './Learn.jsx';
 import { Drill } from './Drill.jsx';
 import { EcritList, EcritPage } from './Ecrit.jsx';
+import { Roadmap } from './Roadmap.jsx';
+import { roadmapState } from './roadmap.js';
+import { loadEcrit } from './ecrit.js';
 
 const PRAISE = ['Juste !', 'Bien vu !', 'Parfait !', 'Exact !', 'Bravo !', 'Excellent !', 'Tu gères !'];
 const OOPS = ['Pas tout à fait…', 'Presque !', 'Question piège, celle-là.', 'Raté, mais tu vas la retenir.', 'Pas grave, on apprend en se trompant.'];
@@ -22,7 +25,7 @@ const EXAM_MS = 90 * 60e3;
 
 // Plain #name routes so courses can be bookmarked and the back button works: #cours, #cours-<lesson id>.
 const parseHash = h => (h === 'cours' ? { name: 'courses' } : h.startsWith('cours-') ? { name: 'lesson', id: h.slice(6) }
-  : h === 'exercices' ? { name: 'drill' } : h === 'ecrit' ? { name: 'ecrit' } : h.startsWith('ecrit-') ? { name: 'ecritPage', id: h.slice(6) }
+  : h === 'parcours' ? { name: 'roadmap' } : h.startsWith('exercices') ? { name: 'drill', kind: h.slice(10) || 'mix' } : h === 'ecrit' ? { name: 'ecrit' } : h.startsWith('ecrit-') ? { name: 'ecritPage', id: h.slice(6) }
   : { name: 'home' });
 
 export default function App() {
@@ -61,6 +64,15 @@ export default function App() {
   const closeDrawer = useCallback(() => setDrawer(null), []);
 
   const all = useMemo(() => (cats || []).flatMap(c => c.questions), [cats]);
+  // study plan, re-read on every screen change (written-test marks live outside stats)
+  const road = useMemo(() => cats && roadmapState({ stats, cats, ecrit: loadEcrit() }), [cats, stats, view]);
+  const phasesDone = road ? road.phases.filter(p => p.done).length : null, prevDone = useRef(null);
+  useEffect(() => {
+    if (phasesDone === null) return;
+    if (prevDone.current !== null && phasesDone > prevDone.current)
+      celebrate(road.finished ? 'Parcours terminé : tu es prêt pour le concours !' : `Phase terminée : ${road.phases[phasesDone - 1].title} !`);
+    prevDone.current = phasesDone;
+  }, [phasesDone]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (error) return <p className="band">Impossible de charger api/all.json. Lance <code>npm run dev</code>.</p>;
   if (!cats) return <p className="band">Chargement…</p>;
@@ -74,27 +86,40 @@ export default function App() {
   const review = q => setDrawer(lessonFor(q));
   const resume = r => setView({ name: 'quiz', qs: r.qs, mode: r.mode, title: r.title, saved: r, key: Date.now() });
   const run = view.name === 'home' && loadRun();
-  const tab = view.name === 'courses' || view.name === 'lesson' ? 'cours' : 'qcm';
+  const tab = view.name === 'courses' || view.name === 'lesson' ? 'cours' : view.name === 'roadmap' ? 'parcours' : 'qcm';
+  // open whatever a roadmap step points to
+  const act = st => st.kind === 'lesson' ? go('cours-' + st.id)
+    : st.kind === 'practice' ? (c => start(practiceOrder(c, stats), 'learn', c.name))(cats.find(c => c.id === st.cat))
+    : st.kind === 'drill' ? go('exercices-' + st.drill) : st.kind === 'ecrit' ? go('ecrit-' + st.id)
+    : start(pickExam(cats), 'exam', 'Examen blanc');
+  const drillRight = k => setStats(s => ({ ...s, drill: { ...s.drill, [k]: (s.drill[k] || 0) + 1 } }));
+  const setExamDate = d => setStats(s => ({ ...s, examDate: d }));
 
   return <>
     {view.name !== 'quiz' && <nav className="nav"><div className="wrap">
       <button className="brand" onClick={() => go('')}><i />QCM Concours</button>
       <div className="tabs">
+        <button className={tab === 'parcours' ? 'on' : ''} onClick={() => go('parcours')}>Parcours <small>{Math.round(road.progress * 100)}%</small></button>
         <button className={tab === 'qcm' ? 'on' : ''} onClick={() => go('')}>S'entraîner</button>
         <button className={tab === 'cours' ? 'on' : ''} onClick={() => go('cours')}>Cours <small>{LESSONS.length}</small></button>
       </div>
     </div></nav>}
     <main>
-      {view.name === 'home' && <Home cats={cats} all={all} stats={stats} start={start} run={run} resume={resume} celebrate={celebrate} openCourses={() => go('cours')} openDrill={() => go('exercices')} openEcrit={() => go('ecrit')} />}
+      {view.name === 'home' && <Home cats={cats} all={all} stats={stats} start={start} run={run} resume={resume} celebrate={celebrate} openCourses={() => go('cours')} openDrill={() => go('exercices')} openEcrit={() => go('ecrit')} road={road} act={act} openRoad={() => go('parcours')} />}
+      {view.name === 'roadmap' && <Roadmap state={road} examDate={stats.examDate} setExamDate={setExamDate} act={act} />}
       {view.name === 'ecrit' && <EcritList open={id => go('ecrit-' + id)} back={() => go('')} />}
       {view.name === 'ecritPage' && <EcritPage key={view.id} id={view.id} back={() => go('ecrit')} celebrate={celebrate} />}
-      {view.name === 'drill' && <Drill back={() => go('')} celebrate={celebrate} />}
+      {view.name === 'drill' && <Drill key={view.kind} initial={view.kind} back={() => go('')} celebrate={celebrate} onRight={drillRight} />}
       {view.name === 'courses' && <Courses cats={cats} read={stats.read} open={id => go('cours-' + id)} />}
       {view.name === 'lesson' && <LessonPage id={view.id} cats={cats} all={all} markRead={markRead}
         open={id => go('cours-' + id)} back={() => go('cours')} practise={(l, qs) => start(shuffle(qs), 'learn', l.title)} />}
       {view.name === 'quiz' && <Quiz key={view.key} qs={view.qs} mode={view.mode} title={view.title} saved={view.saved} record={record} celebrate={celebrate} onQuit={() => go('')}
         review={review} drawerOpen={!!drawer}
-        onFinish={answers => clearRun() || setView({ name: 'result', title: view.title, qs: view.qs, mode: view.mode, answers })} />}
+        onFinish={answers => {
+          clearRun();
+          if (view.mode === 'exam') setStats(s => ({ ...s, exams: [...s.exams, { at: Date.now(), note: answers.filter(a => a.ok).length / view.qs.length * 20 }] }));
+          setView({ name: 'result', title: view.title, qs: view.qs, mode: view.mode, answers });
+        }} />}
       {view.name === 'result' && <Result {...view} onHome={() => go('')} start={start} review={review} />}
     </main>
     {party && <div key={party.key}><Confetti /><div className="toast" role="status">{party.msg}</div></div>}
@@ -107,7 +132,7 @@ export default function App() {
   </>;
 }
 
-function Home({ cats, all, stats, start, run, resume, celebrate, openCourses, openDrill, openEcrit }) {
+function Home({ cats, all, stats, start, run, resume, celebrate, openCourses, openDrill, openEcrit, road, act, openRoad }) {
   const [term, setTerm] = useState('');
   const [msg, setMsg] = useState('');
   const seen = all.filter(q => q.id in stats.r);
@@ -130,11 +155,7 @@ function Home({ cats, all, stats, start, run, resume, celebrate, openCourses, op
     if (msg) celebrate(msg);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const practice = c => {
-    // unseen and missed questions first, so practice always moves forward
-    const done = q => stats.r[q.id] === 1;
-    start(shuffle(c.questions.filter(q => !done(q))).concat(shuffle(c.questions.filter(done))), 'learn', c.name);
-  };
+  const practice = c => start(practiceOrder(c, stats), 'learn', c.name);
   const search = e => {
     e.preventDefault();
     const t = term.trim().toLowerCase();
@@ -151,6 +172,15 @@ function Home({ cats, all, stats, start, run, resume, celebrate, openCourses, op
       <h1>Feuille de révision · Concours technicien développement informatique</h1>
       <p>QCM tirés des concours Finances, Santé, Équipement et autres ministères, plus les classiques qui reviennent chaque année, et une matière Culture générale & Maroc pour l'épreuve théorique. Questions en français, corrections expliquées en anglais.</p>
       <div className="stats">{tiles.map(([v, l]) => <div key={l}><b>{v}</b><span>{l}</span></div>)}</div>
+      <div className="roadcta">
+        <div><small>Ton parcours · phase {road.current + 1}/7 · {Math.round(road.progress * 100)} %</small>
+          <b>{road.next ? `Prochaine étape : ${road.next.title}` : 'Parcours terminé, bravo !'}</b>
+          <span className="readbar"><i style={{ width: `${road.progress * 100}%` }} /></span></div>
+        <div className="roadbtns">
+          {road.next && <button className="go" onClick={() => act(road.next)}>{road.progress ? 'Continuer' : 'Commencer'}</button>}
+          <button className="ghost" onClick={openRoad}>Voir le parcours</button>
+        </div>
+      </div>
     </div></div>
     <div className="band"><div className="wrap home">
       <div>
