@@ -1,4 +1,4 @@
-# Concours Tutor — QCM Développement informatique (Maroc)
+# PrépaConcours — QCM Développement informatique (Maroc)
 
 Practice app for the Moroccan *Technicien 3ème grade — Développement informatique* concours (Finances, Santé, Intérieur, Équipement, Justice…).
 

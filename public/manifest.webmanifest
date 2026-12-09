@@ -1,6 +1,6 @@
 {
-  "name": "QCM Concours Informatique",
-  "short_name": "QCM Concours",
+  "name": "PrépaConcours · Développement informatique",
+  "short_name": "PrépaConcours",
   "description": "QCM et cours pour le concours technicien développement informatique, même hors ligne.",
   "lang": "fr",
   "start_url": "./",

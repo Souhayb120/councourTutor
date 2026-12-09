@@ -97,7 +97,7 @@ export default function App() {
 
   return <>
     {view.name !== 'quiz' && <nav className="nav"><div className="wrap">
-      <button className="brand" onClick={() => go('')}><i />QCM Concours</button>
+      <button className="brand" onClick={() => go('')}><i />PrépaConcours</button>
       <div className="tabs">
         <button className={tab === 'parcours' ? 'on' : ''} onClick={() => go('parcours')}>Parcours <small>{Math.round(road.progress * 100)}%</small></button>
         <button className={tab === 'qcm' ? 'on' : ''} onClick={() => go('')}>S'entraîner</button>
