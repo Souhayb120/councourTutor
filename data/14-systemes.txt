@@ -420,3 +420,111 @@ D: 3
 + Toutes les propositions sont fausses
 E: The right command is iptables -t nat -F. iptables -F alone flushes only the default table (filter), not the nat table; "clear" is not an iptables option.
 S: Santé (QCM informatique)
+
+Q: Quelle est la différence principale entre un conteneur (Docker) et une machine virtuelle ?
+D: 2
++ Le conteneur partage le noyau du système hôte, alors que la VM embarque son propre système d'exploitation complet
+- Le conteneur a besoin d'un hyperviseur de type 1, la VM non
+- La VM démarre toujours plus vite qu'un conteneur
+- Il n'y a aucune différence, ce sont deux noms pour la même chose
+E: A container isolates processes but shares the host's kernel: it is light and starts in seconds. A VM emulates a whole machine with its own OS on top of a hypervisor: heavier, slower to start, stronger isolation.
+S: Thème récent (infrastructure)
+
+Q: Dans Docker, lesquelles de ces affirmations sont vraies ? (plusieurs réponses)
+D: 2
++ Une image est un modèle en lecture seule à partir duquel on lance des conteneurs
++ Un Dockerfile décrit les étapes pour construire une image
++ La commande docker run crée et démarre un conteneur à partir d'une image
+- Un conteneur arrêté perd obligatoirement son image
+E: Dockerfile → docker build → image (read-only template) → docker run → container (a running instance). Stopping or deleting a container does not delete its image.
+S: Thème récent (infrastructure)
+
+Q: Quelle commande Docker affiche la liste des conteneurs en cours d'exécution ?
+D: 1
++ docker ps
+- docker images
+- docker build
+- docker pull
+E: docker ps lists running containers (docker ps -a also shows stopped ones). docker images lists images, docker build builds one, docker pull downloads one from a registry.
+S: Thème récent (infrastructure)
+
+Q: Un hyperviseur de type 1 (bare metal) :
+D: 2
++ S'installe directement sur le matériel, sans système d'exploitation hôte (ex. VMware ESXi, Hyper-V, Proxmox)
+- S'installe comme une application sur un Windows ou un Linux existant (ex. VirtualBox)
+- Est un émulateur de console de jeux
+- Ne peut faire tourner qu'une seule machine virtuelle
+E: Type 1 runs on the bare hardware: used in data centres for performance. Type 2 (VirtualBox, VMware Workstation) runs as an application on a host OS: handy on a PC for tests.
+S: Thème récent (infrastructure)
+
+Q: Dans un domaine Windows, le serveur qui héberge l'annuaire Active Directory et authentifie les utilisateurs s'appelle :
+D: 1
++ Un contrôleur de domaine
+- Un serveur DHCP
+- Un serveur proxy
+- Une passerelle par défaut
+E: The domain controller (DC) runs Active Directory Domain Services: it stores accounts, groups and computers and checks logins. DHCP gives IP addresses; a proxy relays web traffic.
+S: Thème récent (infrastructure)
+
+Q: Dans Active Directory, à quoi sert une GPO (Group Policy Object, stratégie de groupe) ?
+D: 2
++ Appliquer de façon centralisée des paramètres et des règles aux utilisateurs et ordinateurs (mot de passe, fond d'écran, logiciels…)
+- Attribuer automatiquement des adresses IP
+- Sauvegarder les bases de données SQL Server
+- Remplacer le pare-feu
+E: GPOs push settings to users and computers of a domain, site or OU: password policy, lock screen, mapped drives, software installation, restrictions.
+S: Thème récent (infrastructure)
+
+Q: Dans Active Directory, lesquels de ces objets peut-on créer ? (plusieurs réponses)
+D: 2
++ Des comptes utilisateurs
++ Des groupes
++ Des unités d'organisation (OU)
+- Des adresses MAC
+E: AD stores objects: users, groups, computers, printers, and OUs (containers to organise them and target GPOs). MAC addresses belong to network cards, not to the directory.
+S: Thème récent (infrastructure)
+
+Q: Active Directory s'appuie sur quel service réseau pour localiser les contrôleurs de domaine ?
+D: 3
++ DNS
+- DHCP
+- FTP
+- SNMP
+E: Clients find domain controllers through DNS records (SRV records). Without a working DNS, joining or logging into the domain fails.
+S: Thème récent (infrastructure)
+
+Q: Une sauvegarde différentielle copie :
+D: 2
++ Les fichiers modifiés depuis la dernière sauvegarde complète
+- Uniquement les fichiers modifiés depuis la dernière sauvegarde, quelle qu'elle soit
+- Tous les fichiers à chaque fois
+- Uniquement les fichiers supprimés
+E: Differential = changes since the last FULL backup: it grows every day, but a restore only needs the full backup + the last differential. Incremental = changes since the last backup of any type.
+S: Thème récent (infrastructure)
+
+Q: La règle de sauvegarde « 3-2-1 » recommande : (plusieurs réponses)
+D: 2
++ 3 copies des données
++ Sur 2 supports différents
++ Dont 1 copie hors site
+- 1 seule sauvegarde par an
+E: 3 copies (the original + 2 backups), on 2 types of media, with 1 copy off-site (or offline) so a fire, theft or ransomware cannot destroy everything.
+S: Thème récent (infrastructure)
+
+Q: Dans le cloud, lesquelles de ces affirmations sont vraies ? (plusieurs réponses)
+D: 2
++ En IaaS, le client gère le système d'exploitation de ses machines virtuelles
++ En SaaS, le client utilise directement une application hébergée (ex. messagerie en ligne)
++ En PaaS, le fournisseur gère l'OS et le client déploie son application
+- En SaaS, le client doit installer et mettre à jour le serveur lui-même
+E: IaaS = rent infrastructure (VMs, storage), you manage the OS and above. PaaS = a platform to deploy code, the provider runs the OS. SaaS = a finished application, the provider runs everything.
+S: Thème récent (infrastructure)
+
+Q: Un administrateur veut faire tourner plusieurs serveurs sur une seule machine physique pour réduire les coûts. Quelles solutions conviennent ? (plusieurs réponses)
+D: 2
++ La virtualisation avec un hyperviseur
++ La conteneurisation (Docker) pour des applications
+- Un switch non administrable
+- Un câble croisé
+E: Virtualisation (several VMs on one host) and containers (several isolated apps on one OS) both consolidate servers. A switch or a cable only connects machines.
+S: Thème récent (infrastructure)

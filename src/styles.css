@@ -297,3 +297,14 @@ body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:n
 .drillcard .tinput:focus{outline:2px solid var(--sheet);outline-offset:1px}
 .tinput.ok{border-color:var(--ok);background:var(--okbg)}.tinput.ko{border-color:var(--bad);background:var(--badbg)}
 .drillcard .qhead .pts{margin-left:auto}
+
+/* written test */
+.epart{margin-top:32px;padding-top:8px;border-top:1px solid var(--line)}
+.epart h2{font-size:20px;margin-bottom:12px;line-height:1.35}
+.epart textarea{width:100%;font:15px/1.5 "JetBrains Mono",monospace;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);resize:vertical;margin-bottom:12px}
+.epart textarea:focus{outline:2px solid var(--sheet);outline-offset:1px}
+.corrige{border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:var(--paper);animation:rise .3s backwards}
+.corrige .en{font-size:13px;font-weight:700;color:var(--muted);margin:6px 0 4px}
+.crit{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:16px;cursor:pointer;min-height:36px}
+.crit input{width:20px;height:20px;margin-top:2px;accent-color:var(--ok);flex:none}
+.crit input:checked+span{color:var(--ok)}

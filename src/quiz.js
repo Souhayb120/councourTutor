@@ -28,7 +28,11 @@ export const byLevel = qs => [...qs].sort((a, b) => (a.d || 2) - (b.d || 2));
 // Mock exam: every category represented in proportion to its size, ordered from easy to hard.
 export const pickExam = (cats, n = 60) => {
   const total = cats.reduce((t, c) => t + c.count, 0);
-  return byLevel(shuffle(cats.flatMap(c => shuffle(c.questions).slice(0, Math.max(2, Math.round(n * c.count / total))))).slice(0, n));
+  const picked = cats.flatMap(c => shuffle(c.questions).slice(0, Math.max(2, Math.round(n * c.count / total))));
+  // rounding can leave the exam a few questions short: top it up from the rest
+  const ids = new Set(picked.map(q => q.id));
+  const extra = shuffle(cats.flatMap(c => c.questions).filter(q => !ids.has(q.id))).slice(0, Math.max(0, n - picked.length));
+  return byLevel(shuffle([...picked, ...extra]).slice(0, n));
 };
 
 const KEY = 'qcm-st';

@@ -580,3 +580,48 @@ D: 1
 - Un protocole de réception des e-mails
 E: Spam = unsolicited bulk e-mail (advertising, scams). It is not necessarily a virus, but it can carry phishing links or infected attachments.
 S: QCM concours (questions de cours)
+
+Q: Dans Excel, la formule =B2*$E$1 est recopiée de C2 vers C3. Que devient-elle ?
+D: 2
++ =B3*$E$1
+- =B3*$E$2
+- =B2*$E$1
+- =C3*$F$1
+E: Relative references (B2) move with the copy: B2 → B3. Absolute references ($E$1) stay fixed. $E1 would fix only the column, E$1 only the row.
+S: Thème récent (bureautique)
+
+Q: Quelle fonction Excel cherche une valeur dans la première colonne d'un tableau et renvoie la valeur d'une autre colonne sur la même ligne ?
+D: 2
++ RECHERCHEV
+- SOMME.SI
+- CONCATENER
+- ARRONDI
+E: RECHERCHEV(valeur; tableau; n°colonne; FAUX) = VLOOKUP: e.g. find a CIN in a list and return the name. FAUX asks for an exact match. Recent versions also have RECHERCHEX.
+S: Thème récent (bureautique)
+
+Q: Quelle formule Excel compte le nombre de cellules de A1 à A20 contenant une valeur supérieure à 10 ?
+D: 2
++ =NB.SI(A1:A20;">10")
+- =SOMME(A1:A20>10)
+- =NB(A1:A20;10)
+- =SI(A1:A20>10)
+E: NB.SI(plage; critère) counts the cells that meet one criterion (COUNTIF). SOMME.SI adds them up instead, NB.SI.ENS / SOMME.SI.ENS accept several criteria.
+S: Thème récent (bureautique)
+
+Q: Lesquelles de ces formules Excel sont correctes et renvoient la somme de B2 à B10 ? (plusieurs réponses)
+D: 1
++ =SOMME(B2:B10)
++ =SOMME(B2:B5;B6:B10)
+- =SOMME(B2-B10)
+- =ADDITION(B2:B10)
+E: A range is written with ":" and separate arguments with ";" in French Excel. B2-B10 is a subtraction, and ADDITION is not an Excel function.
+S: Thème récent (bureautique)
+
+Q: Dans un tableur, que signifie l'erreur #DIV/0! ?
+D: 1
++ La formule divise par zéro ou par une cellule vide
+- La colonne est trop étroite pour afficher le nombre
+- Le nom de la fonction est mal écrit
+- La référence de cellule n'existe plus
+E: #DIV/0! = division by zero (or by an empty cell). ##### = column too narrow, #NOM? = unknown function name, #REF! = invalid (deleted) reference.
+S: Thème récent (bureautique)

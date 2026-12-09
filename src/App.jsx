@@ -3,6 +3,7 @@ import { LETTERS, LEVELS, shuffle, prep, isRight, pickExam, byLevel, loadStats, 
 import { LESSONS, lessonFor } from './lessons.js';
 import { Courses, LessonPage, LessonDrawer } from './Learn.jsx';
 import { Drill } from './Drill.jsx';
+import { EcritList, EcritPage } from './Ecrit.jsx';
 
 const PRAISE = ['Juste !', 'Bien vu !', 'Parfait !', 'Exact !', 'Bravo !', 'Excellent !', 'Tu gères !'];
 const OOPS = ['Pas tout à fait…', 'Presque !', 'Question piège, celle-là.', 'Raté, mais tu vas la retenir.', 'Pas grave, on apprend en se trompant.'];
@@ -21,7 +22,8 @@ const EXAM_MS = 90 * 60e3;
 
 // Plain #name routes so courses can be bookmarked and the back button works: #cours, #cours-<lesson id>.
 const parseHash = h => (h === 'cours' ? { name: 'courses' } : h.startsWith('cours-') ? { name: 'lesson', id: h.slice(6) }
-  : h === 'exercices' ? { name: 'drill' } : { name: 'home' });
+  : h === 'exercices' ? { name: 'drill' } : h === 'ecrit' ? { name: 'ecrit' } : h.startsWith('ecrit-') ? { name: 'ecritPage', id: h.slice(6) }
+  : { name: 'home' });
 
 export default function App() {
   const [cats, setCats] = useState(null);
@@ -83,14 +85,16 @@ export default function App() {
       </div>
     </div></nav>}
     <main>
-      {view.name === 'home' && <Home cats={cats} all={all} stats={stats} start={start} run={run} resume={resume} celebrate={celebrate} openCourses={() => go('cours')} openDrill={() => go('exercices')} />}
+      {view.name === 'home' && <Home cats={cats} all={all} stats={stats} start={start} run={run} resume={resume} celebrate={celebrate} openCourses={() => go('cours')} openDrill={() => go('exercices')} openEcrit={() => go('ecrit')} />}
+      {view.name === 'ecrit' && <EcritList open={id => go('ecrit-' + id)} back={() => go('')} />}
+      {view.name === 'ecritPage' && <EcritPage key={view.id} id={view.id} back={() => go('ecrit')} celebrate={celebrate} />}
       {view.name === 'drill' && <Drill back={() => go('')} celebrate={celebrate} />}
       {view.name === 'courses' && <Courses cats={cats} read={stats.read} open={id => go('cours-' + id)} />}
       {view.name === 'lesson' && <LessonPage id={view.id} cats={cats} all={all} markRead={markRead}
         open={id => go('cours-' + id)} back={() => go('cours')} practise={(l, qs) => start(shuffle(qs), 'learn', l.title)} />}
       {view.name === 'quiz' && <Quiz key={view.key} qs={view.qs} mode={view.mode} title={view.title} saved={view.saved} record={record} celebrate={celebrate} onQuit={() => go('')}
         review={review} drawerOpen={!!drawer}
-        onFinish={answers => clearRun() || setView({ name: 'result', title: view.title, qs: view.qs, answers })} />}
+        onFinish={answers => clearRun() || setView({ name: 'result', title: view.title, qs: view.qs, mode: view.mode, answers })} />}
       {view.name === 'result' && <Result {...view} onHome={() => go('')} start={start} review={review} />}
     </main>
     {party && <div key={party.key}><Confetti /><div className="toast" role="status">{party.msg}</div></div>}
@@ -103,7 +107,7 @@ export default function App() {
   </>;
 }
 
-function Home({ cats, all, stats, start, run, resume, celebrate, openCourses, openDrill }) {
+function Home({ cats, all, stats, start, run, resume, celebrate, openCourses, openDrill, openEcrit }) {
   const [term, setTerm] = useState('');
   const [msg, setMsg] = useState('');
   const seen = all.filter(q => q.id in stats.r);
@@ -182,6 +186,8 @@ function Home({ cats, all, stats, start, run, resume, celebrate, openCourses, op
           <b>Mes erreurs ({wrong.length})</b><span>Rejoue seulement les questions ratées</span></button>
         <button className="mode" onClick={openDrill}>
           <b>Exercices de calcul</b><span>Sous-réseaux et conversions binaire / hexa, avec des valeurs nouvelles à chaque fois</span></button>
+        <button className="mode" onClick={openEcrit}>
+          <b>Épreuve écrite</b><span>Requêtes SQL, MCD → MLD, algorithmes, plan d'adressage : rédige puis compare au corrigé</span></button>
         <button className="mode" onClick={openCourses}>
           <b>Cours express</b><span>{LESSONS.length} fiches courtes : binaire, sous-réseaux, SQL, Merise…</span></button>
         <form className="search" onSubmit={search}>
@@ -386,12 +392,14 @@ function CountUp({ to }) {
   return v.toFixed(1).replace('.0', '');
 }
 
-function Result({ title, qs, answers, onHome, start, review }) {
+function Result({ title, qs, mode, answers, onHome, start, review }) {
   const [all, setAll] = useState(false);
   const byId = new Map(answers.map(a => [a.q.id, a]));
   const good = answers.filter(a => a.ok).length;
   const missed = qs.filter(q => !byId.get(q.id)?.ok);
   const note = good / qs.length * 20, pass = note >= 10;
+  // some concours take points off wrong answers: show what this paper would score with -0.25
+  const malus = Math.max(0, (good - 0.25 * (answers.length - good)) / qs.length * 20);
   const fmt = (q, ks) => ks.map(k => `${LETTERS[k]}) ${q.o[k]}`).join(' · ');
   const cats = Object.values(qs.reduce((m, q) => {
     const c = m[q.cat] ??= { name: q.cat, n: 0, ok: 0 };
@@ -409,6 +417,8 @@ function Result({ title, qs, answers, onHome, start, review }) {
         <p>{good} bonnes réponses sur {qs.length}{answers.length < qs.length && ` · ${qs.length - answers.length} sans réponse`}.</p>
         <p className="verdict">{note >= 16 ? 'Excellent ! Tu es prêt pour le concours.' : note >= 10 ? 'Bien joué ! Encore un effort sur les matières en rouge.'
           : note >= 5 ? 'Bon début. Lis les corrections : chaque erreur comprise est un point gagné.' : 'Courage ! On recommence doucement, les cours sont là pour t\'aider.'}</p>
+        {mode === 'exam' && answers.length > good && <p className="note">Avec un barème à points négatifs (−0,25 par réponse fausse, utilisé par certains concours) :
+          <b> {malus.toFixed(1).replace('.0', '')}/20</b>. Une question sans réponse ne coûte rien : en cas de vrai doute, mieux vaut parfois la laisser.</p>}
       </div>
       <div className="score">
         <span className="big"><CountUp to={note} /><small>/20</small></span>

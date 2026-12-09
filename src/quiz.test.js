@@ -105,3 +105,63 @@ console.log(`lessons.js OK (${LESSONS.length} lessons)`);
   assert.equal(b.answer, '11001010'); assert.ok(b.check(' 11001010 ')); assert.ok(!b.check('11001011'));
   console.log('drills.js OK');
 }
+
+// written-test model answers: every SQL answer runs on a small database and gives the expected rows,
+// the Java answer compiles (skipped when no JDK), the subnet plan matches netcalc
+{
+  const { ECRIT } = await import('./ecrit.js');
+  const { DatabaseSync } = await import('node:sqlite');
+  const db = new DatabaseSync(':memory:');
+  db.exec(`
+    CREATE TABLE FILIERE (codeFil TEXT PRIMARY KEY, libelle TEXT);
+    CREATE TABLE ETUDIANT (numEtu INT PRIMARY KEY, nom TEXT, prenom TEXT, ville TEXT, codeFil TEXT REFERENCES FILIERE);
+    CREATE TABLE MATIERE (codeMat TEXT PRIMARY KEY, libelle TEXT, coef INT);
+    CREATE TABLE NOTE (numEtu INT REFERENCES ETUDIANT, codeMat TEXT REFERENCES MATIERE, note REAL, PRIMARY KEY (numEtu, codeMat));
+    INSERT INTO FILIERE VALUES ('DI','Développement'),('RS','Réseaux'),('VID','Filière vide');
+    INSERT INTO ETUDIANT VALUES (1,'Zahi','Ali','Rabat','DI'),(2,'Amrani','Sara','Rabat','DI'),(3,'Bennani','Omar','Fès','RS'),(4,'Idrissi','Nora','Rabat','RS');
+    INSERT INTO MATIERE VALUES ('BD','Bases de données',3),('ALG','Algorithmique',1);
+    INSERT INTO NOTE VALUES (1,'BD',14),(1,'ALG',10),(2,'BD',19.5),(2,'ALG',8),(3,'BD',20),(3,'ALG',11);
+    CREATE TABLE CLIENT (idClient INT PRIMARY KEY, nom TEXT, ville TEXT);
+    CREATE TABLE PRODUIT (idProduit INT PRIMARY KEY, designation TEXT, prix REAL);
+    CREATE TABLE COMMANDE (idCmd INT PRIMARY KEY, dateCmd TEXT, idClient INT REFERENCES CLIENT);
+    CREATE TABLE LIGNE (idCmd INT REFERENCES COMMANDE, idProduit INT REFERENCES PRODUIT, qte INT, PRIMARY KEY (idCmd, idProduit));
+    INSERT INTO CLIENT VALUES (1,'Atlas','Rabat'),(2,'Sahara','Agadir');
+    INSERT INTO PRODUIT VALUES (1,'Clavier',100),(2,'Écran',1500),(3,'Serveur',1500),(4,'Souris',50);
+    INSERT INTO COMMANDE VALUES (1,'2026-01-05',1),(2,'2026-01-06',1),(3,'2026-02-01',1),(4,'2026-02-02',2);
+    INSERT INTO LIGNE VALUES (1,1,2),(1,2,1),(2,4,3),(3,1,1),(4,2,2);`);
+  const rows = sql => db.prepare(sql).all().map(r => Object.values(r).join('|'));
+  const sqlAnswers = Object.fromEntries(ECRIT.flatMap(e => e.parts.filter(p => p.sql).map((p, k) => [`${e.id}.${k}`, p.sql])));
+  const expected = {
+    'sql-notes.0': ['Amrani|Sara', 'Idrissi|Nora', 'Zahi|Ali'],
+    'sql-notes.1': ['Développement|2', 'Réseaux|2', 'Filière vide|0'],
+    'sql-notes.2': ['Bases de données|17.833333333333332'],
+    'sql-notes.3': ['Idrissi|Nora'],
+    'sql-notes.4': ['1|Zahi|13', '2|Amrani|16.625', '3|Bennani|17.75'],
+    'sql-commandes.0': ['1|1700', '2|150', '3|100', '4|3000'],
+    'sql-commandes.1': ['Serveur'],
+    'sql-commandes.2': ['Atlas|3'],
+    'sql-commandes.3': ['Écran|1500', 'Serveur|1500'],
+  };
+  for (const [k, want] of Object.entries(expected)) assert.deepEqual(rows(sqlAnswers[k]).sort(), want.sort(), k);
+  db.exec(sqlAnswers['sql-notes.5']); // UPDATE: +1 in BD without going over 20
+  assert.deepEqual(rows("SELECT numEtu, note FROM NOTE WHERE codeMat = 'BD' ORDER BY numEtu"), ['1|15', '2|19.5', '3|20']);
+  assert.equal(Object.keys(sqlAnswers).length, Object.keys(expected).length + 1, 'every SQL answer is checked');
+
+  const { subnet } = await import('./netcalc.js');
+  const plan = ECRIT.find(e => e.id === 'reseau-plan').parts[1].text;
+  for (const n of [0, 64, 128, 192]) { const s = subnet(`192.168.10.${n}/26`); assert.ok(plan.includes(s.net) && plan.includes(s.bc), s.net); }
+
+  const { execSync } = await import('node:child_process');
+  const fs = await import('node:fs'), os = await import('node:os'), path = await import('node:path');
+  let jdk = true; try { execSync('javac -version', { stdio: 'ignore' }); } catch { jdk = false; }
+  if (jdk) {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ecrit-'));
+    const java = ECRIT.find(e => e.id === 'java-compte').parts;
+    fs.writeFileSync(path.join(dir, 'Compte.java'), java[0].text);
+    fs.writeFileSync(path.join(dir, 'CompteEpargne.java'), java[1].text);
+    fs.writeFileSync(path.join(dir, 'T.java'), 'public class T { public static void main(String[] a) { CompteEpargne c = new CompteEpargne(1, 1000, 0.05); if (c.retirer(5000)) throw new RuntimeException("overdraft"); c.ajouterInterets(); if (c.getSolde() != 1050) throw new RuntimeException("" + c.getSolde()); } }');
+    execSync(`javac Compte.java CompteEpargne.java T.java && java -cp . T`, { cwd: dir, stdio: 'pipe' });
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+  console.log(`ecrit.js OK (${Object.keys(sqlAnswers).length} SQL answers run${jdk ? ', Java compiled and run' : ', no JDK: Java skipped'})`);
+}

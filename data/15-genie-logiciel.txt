@@ -506,3 +506,48 @@ D: 1
 - de n'utiliser qu'une seule classe
 E: Each piece of knowledge should exist in one place: put repeated code in a function, class or constant, so a change is made once.
 S: Prépa 100 QCM
+
+Q: La commande git pull :
+D: 2
++ Récupère les nouveaux commits du dépôt distant et les fusionne dans la branche courante
+- Envoie les commits locaux vers le dépôt distant
+- Supprime la branche courante
+- Crée un nouveau dépôt vide
+E: git pull = git fetch (download) + git merge (integrate). git push does the opposite: it sends local commits to the remote.
+S: Thème récent (Git)
+
+Q: Lors d'un git merge, Git signale un « conflit ». Cela signifie :
+D: 2
++ Les deux branches ont modifié les mêmes lignes d'un fichier et Git ne sait pas quelle version garder
+- Le dépôt distant est inaccessible
+- Le fichier .gitignore est invalide
+- Le commit a été supprimé
+E: A conflict appears when both branches changed the same lines. You edit the file (between the <<<<<<< ======= >>>>>>> markers), then git add and git commit to finish the merge.
+S: Thème récent (Git)
+
+Q: À quoi sert le fichier .gitignore ?
+D: 1
++ Lister les fichiers et dossiers que Git ne doit pas suivre (ex. node_modules, fichiers de mots de passe)
+- Lister les développeurs interdits d'accès au dépôt
+- Annuler le dernier commit
+- Ignorer les conflits de fusion
+E: .gitignore tells Git which files never to track: build outputs, dependencies, logs, and secrets such as .env files.
+S: Thème récent (Git)
+
+Q: Lesquelles de ces commandes Git modifient le dépôt distant ? (plusieurs réponses)
+D: 3
++ git push
++ git push origin --delete ma-branche
+- git commit
+- git status
+E: Only push talks to the remote to change it (send commits, delete a remote branch). commit saves locally; status only shows the state of the working directory.
+S: Thème récent (Git)
+
+Q: Dans une démarche DevOps, que désigne l'intégration continue (CI) ?
+D: 2
++ Compiler et tester automatiquement le code à chaque modification poussée sur le dépôt
+- Écrire toute la documentation avant de coder
+- Livrer le logiciel une seule fois à la fin du projet
+- Interdire les tests automatisés
+E: CI = every push triggers an automatic build and tests (Jenkins, GitLab CI, GitHub Actions), so errors are found early. CD (continuous delivery/deployment) then automates the release.
+S: Thème récent (DevOps)
