@@ -42,6 +42,13 @@ export default function App() {
       setCats(d);
     }).catch(() => setError(true));
   }, []);
+  // fade out the index.html splash once the questions are in (shown at least ~1 s so it doesn't just flash)
+  useEffect(() => {
+    const el = document.getElementById('splash');
+    if (!el || (!cats && !error)) return;
+    const t = setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 500); }, Math.max(0, 1000 - performance.now()));
+    return () => clearTimeout(t);
+  }, [cats, error]);
   useEffect(() => { saveStats(stats); }, [stats]);
   useEffect(() => { scrollTo(0, 0); }, [view]);
   useEffect(() => {
@@ -76,7 +83,7 @@ export default function App() {
   }, [phasesDone]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (error) return <p className="band">Impossible de charger api/all.json. Lance <code>npm run dev</code>.</p>;
-  if (!cats) return <p className="band">Chargement…</p>;
+  if (!cats) return null; // the splash in index.html covers the wait
 
   const go = h => { if (location.hash.slice(1) !== h) location.hash = h; setView(parseHash(h)); };
   // every run goes from easy to hard

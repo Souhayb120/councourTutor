@@ -11,8 +11,43 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* first-load splash: plain HTML/CSS so it shows before the JS bundle and the questions arrive */
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;color-scheme:light dark;
+  background:radial-gradient(60% 50% at 15% 10%,light-dark(#f3d9c8,#3a2419) 0,transparent 70%),radial-gradient(50% 45% at 90% 95%,light-dark(#f1e0c2,#33281a) 0,transparent 70%),light-dark(#efece3,#1c1c1a);
+  color:light-dark(#1f1e1d,#f0eee6);font-family:Inter,system-ui,sans-serif;transition:opacity .45s ease,visibility .45s}
+#splash.out{opacity:0;visibility:hidden}
+#splash .box{display:grid;justify-items:center;gap:22px;padding:24px;text-align:center}
+#splash .sheet{display:flex;gap:14px;padding:18px 22px;border-radius:20px;background:light-dark(#fff,#262624);border:1px solid light-dark(#dcd7ca,#3a3a36);box-shadow:0 18px 50px light-dark(rgb(120 80 50/.15),rgb(0 0 0/.45));animation:sp-rise .7s cubic-bezier(.2,.8,.2,1) both}
+#splash .b{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 15px "JetBrains Mono",ui-monospace,monospace;color:light-dark(#6b6a63,#b5b3a8);border:2px solid light-dark(#dcd7ca,#4a4a45);animation:sp-scan 2.6s ease-in-out infinite}
+#splash .b:nth-child(2){animation-delay:.15s}#splash .b:nth-child(3){animation-delay:.3s}#splash .b:nth-child(4){animation-delay:.45s}
+#splash .b span{position:relative;z-index:1;transition:color .2s}
+#splash .b.c::before{content:"";position:absolute;inset:3px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e88a68,#c96442 70%);transform:scale(0);animation:sp-fill 2.6s cubic-bezier(.3,1.5,.5,1) infinite}
+#splash .b.c span{animation:sp-ink 2.6s infinite}
+#splash .b.c::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid #d97757;opacity:0;animation:sp-ring 2.6s ease-out infinite}
+#splash h1{margin:0;font:600 clamp(30px,8vw,44px)/1 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;animation:sp-rise .7s .12s cubic-bezier(.2,.8,.2,1) both}
+#splash h1 i{font-style:normal;color:light-dark(#b8552f,#d97757)}
+#splash p{margin:-8px 0 0;font-size:15px;color:light-dark(#6b6a63,#b5b3a8);animation:sp-rise .7s .22s cubic-bezier(.2,.8,.2,1) both}
+#splash .bar{width:180px;height:4px;border-radius:4px;overflow:hidden;background:light-dark(#e2ddd0,#33332f);animation:sp-rise .7s .3s both}
+#splash .bar::before{content:"";display:block;width:40%;height:100%;border-radius:4px;background:linear-gradient(90deg,#c96442,#e0a458);animation:sp-bar 1.3s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes sp-rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes sp-scan{0%,100%{transform:none}8%{transform:translateY(-5px);border-color:#d97757}16%{transform:none}}
+@keyframes sp-fill{0%,22%{transform:scale(0)}36%,85%{transform:scale(1)}100%{transform:scale(0)}}
+@keyframes sp-ink{0%,26%,92%,100%{color:inherit}34%,86%{color:#fff}}
+@keyframes sp-ring{0%,32%{opacity:0;transform:scale(.7)}38%{opacity:.9}62%,100%{opacity:0;transform:scale(1.35)}}
+@keyframes sp-bar{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+@media(prefers-reduced-motion:reduce){#splash *,#splash *::before,#splash *::after{animation:none!important}#splash .b.c::before{transform:scale(1)}#splash .b.c span{color:#fff}}
+</style>
 </head>
 <body>
+<div id="splash" role="status" aria-label="Chargement de PrépaConcours">
+  <div class="box">
+    <div class="sheet" aria-hidden="true"><b class="b"><span>A</span></b><b class="b"><span>B</span></b><b class="b c"><span>C</span></b><b class="b"><span>D</span></b></div>
+    <h1>Prépa<i>Concours</i></h1>
+    <p>Préparation de tes questions…</p>
+    <div class="bar"></div>
+  </div>
+</div>
 <div id="root"></div>
 <script type="module" src="./src/main.jsx"></script>
 </body>
