@@ -133,7 +133,7 @@ pre{overflow-x:auto;background:var(--soft);border-left:4px solid var(--sheet);bo
   .qlayout{grid-template-columns:minmax(0,1fr)}
   .omr{position:static;order:-1;padding:12px}
   .omr-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:34px;overflow-x:auto;max-height:none}
-  .omr .wide{display:none}}
+}
 @media(max-width:600px){
   .quiz .actions{position:sticky;bottom:0;background:var(--paper);margin:22px -18px -18px;padding:12px 18px;border-top:1px solid var(--line);border-radius:0 0 12px 12px}
   .quiz .actions>*{flex:1}
@@ -360,3 +360,52 @@ body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:n
 .about ul{padding-left:20px}.about li{margin:4px 0}
 .credit{margin:0 0 10px;color:var(--ink)}
 .linkbtn{border:0;background:none;padding:0;color:var(--sheet);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:24px}
+
+/* ---- phones and touch ---- */
+button{-webkit-tap-highlight-color:transparent}
+:not(pre)>code,footer{overflow-wrap:anywhere}
+.toast{max-width:calc(100vw - 32px);white-space:normal;text-align:center}
+.seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}
+.seg button{white-space:nowrap;flex:none}
+/* touch screens: no sticky hover effects, no keyboard hint */
+@media(hover:none){
+  .opt:hover:not(:disabled){transform:none;background:none;border-color:var(--line)}
+  .opt.sel:hover:not(:disabled){border-color:var(--lead)}
+  .mode:hover:not(:disabled),.lcard:hover,.omr-grid>button:hover{transform:none;box-shadow:none}
+  .keys{display:none}}
+@media(max-width:600px){
+  /* menu: icon-only brand, compact tabs */
+  .nav .wrap{padding:6px 12px}
+  .tabs{gap:2px}.tabs button{padding:8px 12px;font-size:15px;white-space:nowrap}
+  .tabs small{display:none}
+  /* quiz header: actions on the first line, title and counter on a full second line */
+  .qbar{flex-wrap:wrap;gap:0 12px}
+  .qbar .back{margin-right:auto}
+  .meta{order:3;flex-basis:100%;flex-direction:row;gap:8px;align-items:baseline;padding-bottom:4px}
+  .meta b{font-size:16px;max-width:55%}.meta span{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* answer sheet: one compact scrolling strip */
+  .qlayout{margin-top:14px;gap:14px}
+  .omr{padding:10px 12px;border-radius:14px}
+  .omr-head{margin-bottom:6px}.omr .legend{display:none}
+  .omr-grid{grid-auto-columns:32px;scrollbar-width:none;padding:4px}.omr-grid::-webkit-scrollbar{display:none}
+  .omr .wide{margin-top:8px;min-height:40px;padding:6px 16px}
+  .card{padding:18px 16px;border-radius:16px}
+  .qtext{font-size:18px}
+  .opt{padding:12px 14px}
+  /* the action bar sticks to the bottom, above the iPhone home bar */
+  .quiz .actions{margin:20px -16px -18px;padding:12px 16px max(12px,env(safe-area-inset-bottom));box-shadow:0 -8px 20px rgb(0 0 0/.12);border-radius:0 0 16px 16px;z-index:2}
+  .quiz{padding-bottom:max(24px,env(safe-area-inset-bottom))}
+  /* result */
+  .score{gap:14px;flex-wrap:wrap}.stamp{font-size:20px;padding:4px 12px;border-width:3px}
+  /* roadmap steps: label + button on top, title underneath */
+  .steps-r li{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center}
+  .steps-r .kind{justify-self:start}
+  .steps-r .st{grid-column:1/-1;grid-row:2}
+  .phead h2{font-size:19px}.phead p{font-size:14px}
+  .nextstep{padding:16px}
+  /* text fields at 16px so iPhone does not zoom in */
+  .epart textarea,.examdate input,.search input{font-size:16px}
+  .drill .seg button{padding:8px 12px;font-size:14px}}
+@media(max-width:400px){
+  .bname{display:none}
+  .tabs button{padding:8px 10px;font-size:14px}}

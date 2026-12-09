@@ -98,7 +98,7 @@ export default function App() {
 
   return <>
     {view.name !== 'quiz' && <nav className="nav"><div className="wrap">
-      <button className="brand" onClick={() => go('')}><i />PrépaConcours</button>
+      <button className="brand" onClick={() => go('')} aria-label="PrépaConcours, accueil"><i /><span className="bname">PrépaConcours</span></button>
       <div className="tabs">
         <button className={tab === 'parcours' ? 'on' : ''} onClick={() => go('parcours')}>Parcours <small>{Math.round(road.progress * 100)}%</small></button>
         <button className={tab === 'qcm' ? 'on' : ''} onClick={() => go('')}>S'entraîner</button>
@@ -251,7 +251,12 @@ function Quiz({ qs, mode, title, saved, record, celebrate, onFinish, onQuit, rev
   const [cut, setCut] = useState([]);
   const [unsure, setUnsure] = useState(false);
   const end = useRef(Date.now() + (saved?.left ?? EXAM_MS));
-  const fbRef = useRef(null), dlg = useRef(null);
+  const fbRef = useRef(null), dlg = useRef(null), omrRef = useRef(null);
+  // keep the current question visible in the answer-sheet strip (a horizontal scroller on phones)
+  useEffect(() => {
+    const g = omrRef.current, c = g?.children[i];
+    if (g && c && g.scrollWidth > g.clientWidth) g.scrollLeft = c.offsetLeft - g.clientWidth / 2 + c.clientWidth / 2;
+  }, [i]);
   const q = qs[i];
   const done = !exam && !!picks[i];
   const cur = exam || done ? picks[i] || [] : sel;
@@ -389,7 +394,7 @@ function Quiz({ qs, mode, title, saved, record, celebrate, onFinish, onQuit, rev
 
       <aside className="omr" aria-label="Feuille de réponses">
         <div className="omr-head"><b>Feuille de réponses</b><span>{answered}/{qs.length}</span></div>
-        <div className="omr-grid">{qs.map((_, k) => exam
+        <div className="omr-grid" ref={omrRef}>{qs.map((_, k) => exam
           ? <button key={k} className={cell(k)} aria-current={k === i} aria-label={`Question ${k + 1}`} onClick={() => { setI(k); setSel([]); }}>{k + 1}</button>
           : <span key={k} className={cell(k)}>{k + 1}</span>)}</div>
         <div className="legend">{exam
@@ -448,7 +453,7 @@ function Result({ title, qs, mode, answers, onHome, start, review }) {
     <div className="reshead">
       <div>
         <h1>{title}</h1>
-        <p>{good} bonnes réponses sur {qs.length}{answers.length < qs.length && ` · ${qs.length - answers.length} sans réponse`}.</p>
+        <p>{good} bonne{good > 1 ? 's' : ''} réponse{good > 1 ? 's' : ''} sur {qs.length}{answers.length < qs.length && ` · ${qs.length - answers.length} sans réponse`}.</p>
         <p className="verdict">{note >= 16 ? 'Excellent ! Tu es prêt pour le concours.' : note >= 10 ? 'Bien joué ! Encore un effort sur les matières en rouge.'
           : note >= 5 ? 'Bon début. Lis les corrections : chaque erreur comprise est un point gagné.' : 'Courage ! On recommence doucement, les cours sont là pour t\'aider.'}</p>
         {mode === 'exam' && answers.length > good && <p className="note">Avec un barème à points négatifs (−0,25 par réponse fausse, utilisé par certains concours) :
